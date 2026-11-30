@@ -1,25 +1,25 @@
 {
-  "updated_at": "2026-11-29T13:31:43+00:00",
+  "updated_at": "2026-11-30T13:52:44+00:00",
   "metrics": {
     "vix": {
-      "value": 23.81,
-      "date": "2026-11-27",
+      "value": 23.86,
+      "date": "2026-11-30",
       "source": "Yahoo Finance · CBOE VIX (delayed)",
       "unit": "index"
     },
     "dxy": {
-      "value": 104.01,
-      "date": "2026-11-27",
+      "value": 104.366,
+      "date": "2026-11-30",
       "source": "Yahoo Finance · DX-Y.NYB (delayed)",
       "unit": "index",
-      "change_5d_pct": 0.106
+      "change_5d_pct": 0.536
     },
     "us10y": {
-      "value": 4.936,
-      "date": "2026-11-27",
+      "value": 4.934,
+      "date": "2026-11-30",
       "source": "Yahoo Finance · CBOE 10Y yield index (delayed)",
       "unit": "%",
-      "change_5d": -0.116
+      "change_5d": 0.022
     },
     "hyspread": {
       "value": 3.72,
@@ -42,6 +42,7 @@
     }
   },
   "errors": {
-    "hyspread": "FRED BAMLH0A0HYM2 unavailable: The read operation timed out | The read operation timed out | The read operation timed out"
+    "hyspread": "FRED BAMLH0A0HYM2 unavailable: The read operation timed out | The read operation timed out | The read operation timed out",
+    "foreign": "TWSE institutional flow unavailable: 2026-11-30: Remote end closed connection without response; 2026-11-27: Remote end closed connection without response; 2026-11-26: <urlopen error [Errno -5] No address associated with hostname>"
   }
 }
