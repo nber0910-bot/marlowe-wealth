@@ -118,6 +118,7 @@ MARKET_SECURITIES = [
     ("VOO", "VOO"),
     ("NVDA", "NVDA"),
     ("KO", "KO"),
+    ("SGOV", "SGOV"),
 ]
 
 for asset_id, symbol in MARKET_SECURITIES:

@@ -83,6 +83,11 @@
       "value": 96.764999,
       "date": "2026-11-30",
       "source": "Yahoo Finance daily close (delayed)"
+    },
+    "SGOV": {
+      "value": 100.71,
+      "date": "2026-11-27",
+      "source": "元大證券資產總覽截圖參考價（非即時）"
     }
   },
   "indices": {
