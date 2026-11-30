@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-11-30T04:40:38+00:00",
+  "updated_at": "2026-11-30T06:32:41+00:00",
   "fx": {
-    "value": 32.931,
+    "value": 32.985001,
     "date": "2026-11-30",
     "source": "Yahoo Finance daily close (delayed)"
   },
   "prices": {
     "009816": {
-      "value": 14.26,
+      "value": 14.21,
       "date": "2026-11-30",
       "source": "Yahoo Finance daily close (delayed)"
     },
@@ -17,7 +17,7 @@
       "source": "Yahoo Finance daily close (delayed)"
     },
     "00713": {
-      "value": 59.950001,
+      "value": 60.0,
       "date": "2026-11-30",
       "source": "Yahoo Finance daily close (delayed)"
     },
@@ -32,16 +32,16 @@
       "source": "Yahoo Finance daily close (delayed)"
     },
     "BTC": {
-      "value": 1982470.56894,
+      "value": 1981963.158087,
       "date": "2026-11-30",
       "source": "Coinbase Exchange USD spot · USD/TWD converted",
-      "retrieved_at": "2026-11-30T04:40:23+00:00",
-      "quote_time": "2026-11-30T04:40:22.691619+00:00",
+      "retrieved_at": "2026-11-30T06:32:30+00:00",
+      "quote_time": "2026-11-30T06:32:30.532961+00:00",
       "quote_type": "usd_spot_converted",
       "currency": "TWD",
       "pair": "btc_twd",
-      "usd_price": 60200.74,
-      "usd_twd": 32.931,
+      "usd_price": 60086.8,
+      "usd_twd": 32.985001,
       "fx_date": "2026-11-30",
       "usd_source": "Coinbase Exchange USD spot"
     },
@@ -66,16 +66,16 @@
       "source": "富邦投信官方基金淨值 · 107A"
     },
     "ETH": {
-      "value": 55181.81808,
+      "value": 55190.503673,
       "date": "2026-11-30",
       "source": "Coinbase Exchange USD spot · USD/TWD converted",
-      "retrieved_at": "2026-11-30T04:40:23+00:00",
-      "quote_time": "2026-11-30T04:40:22.020879+00:00",
+      "retrieved_at": "2026-11-30T06:32:30+00:00",
+      "quote_time": "2026-11-30T06:32:28.499641+00:00",
       "quote_type": "usd_spot_converted",
       "currency": "TWD",
       "pair": "eth_twd",
-      "usd_price": 1675.68,
-      "usd_twd": 32.931,
+      "usd_price": 1673.2,
+      "usd_twd": 32.985001,
       "fx_date": "2026-11-30",
       "usd_source": "Coinbase Exchange USD spot"
     },
@@ -87,10 +87,10 @@
   },
   "indices": {
     "TWII": {
-      "value": 41113.089844,
+      "value": 41119.550781,
       "date": "2026-11-30",
       "source": "Yahoo Finance daily close (delayed)",
-      "change_pct": 4.592
+      "change_pct": 4.6084
     },
     "SP500": {
       "value": 7297.490234,
