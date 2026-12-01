@@ -1,25 +1,25 @@
 {
-  "updated_at": "2026-11-30T13:52:44+00:00",
+  "updated_at": "2026-12-01T14:37:56+00:00",
   "metrics": {
     "vix": {
-      "value": 23.86,
-      "date": "2026-11-30",
+      "value": 21.1,
+      "date": "2026-12-01",
       "source": "Yahoo Finance · CBOE VIX (delayed)",
       "unit": "index"
     },
     "dxy": {
-      "value": 104.366,
-      "date": "2026-11-30",
+      "value": 104.415,
+      "date": "2026-12-01",
       "source": "Yahoo Finance · DX-Y.NYB (delayed)",
       "unit": "index",
-      "change_5d_pct": 0.536
+      "change_5d_pct": 0.091
     },
     "us10y": {
-      "value": 4.934,
-      "date": "2026-11-30",
+      "value": 4.996,
+      "date": "2026-12-01",
       "source": "Yahoo Finance · CBOE 10Y yield index (delayed)",
       "unit": "%",
-      "change_5d": 0.022
+      "change_5d": 0.078
     },
     "hyspread": {
       "value": 3.72,
@@ -34,15 +34,14 @@
       "unit": "%"
     },
     "foreign": {
-      "value": -296.28,
-      "date": "2026-11-27",
+      "value": 17.61,
+      "date": "2026-12-01",
       "source": "TWSE · 三大法人買賣金額統計表",
       "unit": "億元",
-      "sum_5d": -2818.02
+      "sum_5d": -1664.49
     }
   },
   "errors": {
-    "hyspread": "FRED BAMLH0A0HYM2 unavailable: The read operation timed out | The read operation timed out | The read operation timed out",
-    "foreign": "TWSE institutional flow unavailable: 2026-11-30: Remote end closed connection without response; 2026-11-27: Remote end closed connection without response; 2026-11-26: <urlopen error [Errno -5] No address associated with hostname>"
+    "hyspread": "FRED BAMLH0A0HYM2 unavailable: The read operation timed out | The read operation timed out | The read operation timed out"
   }
 }
