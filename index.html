@@ -646,6 +646,8 @@ body.risk-mode #market-risk{padding-top:12px;}
 @media(prefers-reduced-motion:reduce){.market-ticker-track{animation:none!important}}
 
 #valuationHero .hero-actions{gap:2px!important;position:relative!important}#heroUpdatedAt{font-size:9px;line-height:1.2;color:#9aadc3;white-space:nowrap;position:absolute;top:100%;right:0;margin-top:3px;font-variant-numeric:tabular-nums}#pnlCalendarCard .calendar-cell.positive-day{background:#36191f}#pnlCalendarCard .calendar-cell.negative-day{background:#102d25}#pnlCalendarCard .calendar-amount.negative{color:#ff737d}#pnlCalendarCard .calendar-amount.positive{color:#68d7a0}
+</style><style>
+#heroTrendWrap[hidden],#heroModeSwitch[hidden],#heroSummary[hidden]{display:none!important}#heroViewTitle{cursor:pointer}#valuationHero #assetTrendCard{margin:4px 0 0!important;padding:0!important;background:none!important;border:0!important}#valuationHero #assetTrendCard .trend-plot svg{height:49px!important;margin:0!important}#valuationHero #assetTrendCard .trend-compact-title{font-size:10px}#valuationHero #assetTrendCard .trend-footer{margin:0!important}#valuationHero #assetTrendCard .trend-controls button{padding:3px 5px}#valuationHero #assetTrendCard .trend-date-row{margin:0!important}.portfolio-position{cursor:pointer}#assetDetailDialog{width:min(90vw,440px);box-sizing:border-box;background:#131e2e;color:#e8f0fc;border:1px solid #405572;border-radius:16px;padding:16px}#assetDetailDialog::backdrop{background:#0009}#assetDetailDialog svg{width:100%;height:110px}
 </style></head>
 
 <body>
@@ -659,9 +661,9 @@ body.risk-mode #market-risk{padding-top:12px;}
 <section id="overview">
 <div class="card" id="valuationHero">
 <div class="hero-topline"><div><b class="hero-label" id="heroViewTitle">個人總資產</b> </div><div class="hero-actions"><button type="button" id="overviewRefreshButton" class="mini-refresh">↻ 更新</button><span id="heroUpdatedAt">尚未更新</span></div></div>
-<div id="heroOverviewContent"><div class="hero-total" id="heroModeSwitch" role="button" tabindex="0" aria-label="切換個人總資產與個人總存款"><strong id="total">—</strong></div>
+<div id="heroOverviewContent"><div class="hero-total" id="heroModeSwitch" role="button" tabindex="0" aria-label="切換總資產、走勢與20萬計畫"><strong id="total">—</strong></div>
 <div class="hero-summary" id="heroSummary"><button type="button" id="heroToggleView" class="summary-click" aria-label="切換期間盈虧"><small>預估損益 ›</small><strong id="heroPnlValue">—</strong></button><div><small>報酬率</small><strong id="heroReturn">—</strong></div><div><small>總投入成本</small><strong id="heroCost">—</strong></div></div>
-<div id="heroSavingsProgress" hidden><div id="heroSavingsProgressFill"></div></div><div class="hero-summary" id="heroSavingsSummary" hidden><div><small>儲蓄目標</small><strong>$200,000</strong></div><div><small>完成進度</small><strong id="heroSavingsPercent">0.00%</strong></div><div><small>尚需儲蓄</small><strong id="heroSavingsRemaining">—</strong></div></div><div class="hero-period-view" id="heroPeriodView" hidden><div class="period-metrics"><div class="period-metric" id="periodTodayReturn" role="button" tabindex="0" aria-label="點擊今日盈虧返回總覽"><small>今日盈虧 ↩</small><strong id="periodToday">—</strong><span id="periodTodayHint">—</span></div><div class="period-metric"><small>7 日累積盈虧</small><strong id="period7">—</strong><span id="period7Hint">—</span></div><div class="period-metric"><small>30 日累積盈虧</small><strong id="period30">—</strong><span id="period30Hint">—</span></div></div></div></div>
+<div id="heroSavingsProgress" hidden><div id="heroSavingsProgressFill"></div></div><div class="hero-summary" id="heroSavingsSummary" hidden><div><small>資產目標</small><strong>$200,000</strong></div><div><small>完成進度</small><strong id="heroSavingsPercent">0.00%</strong></div><div><small>本月平均每日投入</small><strong id="heroSavingsRemaining">—</strong></div></div><div id="heroTrendWrap" hidden><div id="assetTrendCard" class="trend-card"><div class="trend-compact-title"><b id="trendPeriodTitle">資產走勢（30 日）</b><span id="trendObservationCount" class="trend-count">—</span></div><div class="trend-plot" id="assetTrendPlot"></div><div class="trend-footer"><small id="assetTrendCaption">使用實際歷史快照，不補造資料</small><div class="trend-controls"><button type="button" data-days="7">7 日</button><button type="button" data-days="30" class="selected">30 日</button><button type="button" data-days="90">90 日</button></div></div><svg id="miniTrendSvg" hidden></svg><span id="miniTrendHint" hidden></span></div></div><div class="hero-period-view" id="heroPeriodView" hidden><div class="period-metrics"><div class="period-metric" id="periodTodayReturn" role="button" tabindex="0" aria-label="點擊今日盈虧返回總覽"><small>今日盈虧 ↩</small><strong id="periodToday">—</strong><span id="periodTodayHint">—</span></div><div class="period-metric"><small>7 日累積盈虧</small><strong id="period7">—</strong><span id="period7Hint">—</span></div><div class="period-metric"><small>30 日累積盈虧</small><strong id="period30">—</strong><span id="period30Hint">—</span></div></div></div></div>
 <div class="hero-data-note" id="heroDataNote" hidden><span id="overviewRefreshNote"></span><span id="pnl"></span><span id="coverage"></span><span id="periodFootnote"></span><span id="progresslabel"></span><div id="progress"></div></div>
 </div>
 
@@ -673,11 +675,10 @@ body.risk-mode #market-risk{padding-top:12px;}
 <div class="asset-card" data-asset-type="us" aria-expanded="true"><div class="asset-heading"><span>◈ 美股／ETF <small id="uscount"></small></span><span class="category-totals"><b id="ustotal">—</b><span id="uspnl"></span></span><span class="asset-indicator">⌄</span></div><div class="asset-details" id="usdetails"></div></div>
 <div class="asset-card" data-asset-type="bond" aria-expanded="true"><div class="asset-heading"><span>◈ 債券 ETF <small id="bondcount"></small></span><span class="category-totals"><b id="bondtotal">—</b><span id="bondpnl"></span></span><span class="asset-indicator">⌄</span></div><div class="asset-details" id="bonddetails"></div></div>
 <div class="asset-card" data-asset-type="crypto" aria-expanded="true"><div class="asset-heading"><span>₿ 加密貨幣 <small id="cryptocount"></small></span><span class="category-totals"><b id="cryptototal">—</b><span id="cryptopnl"></span></span><span class="asset-indicator">⌄</span></div><div class="asset-details" id="cryptodetails"></div></div>
-<div class="asset-card savings-asset-card" data-asset-type="savings" aria-expanded="true"><div class="asset-heading"><span>▣ 存款 <small>(1)</small></span><span class="category-totals"><b id="savingstotal">NT$0.00</b><span class="savings-category-caption">長期儲蓄 · 投資自己</span></span><span class="asset-indicator">⌄</span></div><div class="asset-details" id="savingsdetails"><div class="savings-asset-row"><span>個人存款<small>SAVINGS · TWD</small></span><strong id="savingsrowtotal">NT$0.00</strong></div></div></div>
 <p class="portfolio-disclaimer">依目前已確認持倉及最新可用行情估值；不同市場的報價日期可能不同。紅漲綠跌，金額均為新台幣。</p>
 </div>
 
-<div id="assetTrendCard" class="trend-card"><div class="trend-compact-title"><b id="trendPeriodTitle">資產走勢（30 日）</b><span id="trendObservationCount" class="trend-count">—</span></div><div class="trend-plot" id="assetTrendPlot"></div><div class="trend-footer"><small id="assetTrendCaption">使用實際歷史快照，不補造資料</small><div class="trend-controls"><button type="button" data-days="7">7 日</button><button type="button" data-days="30" class="selected">30 日</button><button type="button" data-days="90">90 日</button></div></div><svg id="miniTrendSvg" hidden></svg><span id="miniTrendHint" hidden></span></div>
+
 <div class="card" id="allocationCard">
 <h2>資產配置</h2>
 <small>依目前可估值資產計算</small>
@@ -716,22 +717,7 @@ body.risk-mode #market-risk{padding-top:12px;}
 <h2>我的持倉</h2>
 <div id="holdlist"></div>
 </div>
-<!-- SAVINGS: stored independently from investment ledger -->
-<section id="savingsHoldingsPanel" class="savings-panel card">
-  <div class="savings-panel-head"><div><small class="savings-eyebrow">SAVINGS · TWD</small><h2>存款管理</h2></div><span class="savings-panel-icon">▣</span></div>
-  <div class="savings-balance-label">目前存款總額</div>
-  <div id="savingsBalance" class="savings-balance">NT$0.00</div>
-  <p class="hint">只記錄真正留存的個人儲蓄，不包含生活費、收入中轉金或待繳款項。與投資持倉分開計算。</p>
-  <form id="savingsForm" class="savings-form">
-    <label>操作<select id="savingsAction"><option value="deposit">新增存款</option><option value="withdraw">提領存款</option></select></label>
-    <label>金額（新台幣）<input id="savingsAmount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="例如：10000" required></label>
-    <label>日期<input id="savingsDate" type="date" required></label>
-    <label>備註（選填）<input id="savingsNote" type="text" maxlength="120" placeholder="例如：12 月儲蓄"></label>
-    <button type="submit" class="savings-submit">儲存存款紀錄</button>
-  </form>
-  <div class="savings-history-title"><h3>存款紀錄</h3><small id="savingsRecordCount">0 筆</small></div>
-  <div id="savingsHistory" class="savings-history"><p class="hint">尚無存款紀錄</p></div>
-</section>
+
 </section>
 
 <!-- TRADE -->
@@ -976,12 +962,12 @@ BTC/TWD 請輸入一枚 BTC 的台幣價格。
 <button data-tab="settings">設定</button>
 </nav>
 
-<script src="app.js?v=261201001000"></script>
+<script src="app.js?v=261203003000"></script>
 <script src="risk.js?v=261121201500"></script>
 <script>
 if('serviceWorker' in navigator){
-  navigator.serviceWorker.register('./sw.js?v=261121201500');
+  navigator.serviceWorker.register('./sw.js?v=261203003000');
 }
 </script>
-</body>
+<dialog id="assetDetailDialog"><button type="button" onclick="this.closest('dialog').close()">返回</button><div id="assetDetailBody"></div></dialog></body>
 </html>
