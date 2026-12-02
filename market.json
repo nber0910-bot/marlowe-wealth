@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-02T08:55:30+00:00",
+  "updated_at": "2026-12-02T11:28:05+00:00",
   "fx": {
     "value": 32.973999,
     "date": "2026-12-02",
@@ -32,27 +32,27 @@
       "source": "Yahoo Finance daily close (delayed)"
     },
     "BTC": {
-      "value": 1978680.979933,
+      "value": 1970447.702122,
       "date": "2026-12-02",
       "source": "Coinbase Exchange USD spot · USD/TWD converted",
-      "retrieved_at": "2026-12-02T08:55:10+00:00",
-      "quote_time": "2026-12-02T08:55:09.200038+00:00",
+      "retrieved_at": "2026-12-02T11:27:51+00:00",
+      "quote_time": "2026-12-02T11:27:50.051383+00:00",
       "quote_type": "usd_spot_converted",
       "currency": "TWD",
       "pair": "btc_twd",
-      "usd_price": 60007.31,
+      "usd_price": 59757.62,
       "usd_twd": 32.973999,
       "fx_date": "2026-12-02",
       "usd_source": "Coinbase Exchange USD spot"
     },
     "YUANTA_NEW": {
-      "value": 126.05,
-      "date": "2026-12-01",
+      "value": 123.37,
+      "date": "2026-12-02",
       "source": "MoneyDJ published fund NAV"
     },
     "YUANTA_DIV": {
-      "value": 40.91,
-      "date": "2026-12-01",
+      "value": 39.5,
+      "date": "2026-12-02",
       "source": "MoneyDJ published fund NAV"
     },
     "FUBON_SP500": {
@@ -66,15 +66,15 @@
       "source": "富邦投信官方基金淨值 · 107A"
     },
     "ETH": {
-      "value": 55328.062142,
+      "value": 55133.185808,
       "date": "2026-12-02",
       "source": "Coinbase Exchange USD spot · USD/TWD converted",
-      "retrieved_at": "2026-12-02T08:55:10+00:00",
-      "quote_time": "2026-12-02T08:55:03.072426+00:00",
+      "retrieved_at": "2026-12-02T11:27:51+00:00",
+      "quote_time": "2026-12-02T11:27:47.506173+00:00",
       "quote_type": "usd_spot_converted",
       "currency": "TWD",
       "pair": "eth_twd",
-      "usd_price": 1677.93,
+      "usd_price": 1672.02,
       "usd_twd": 32.973999,
       "fx_date": "2026-12-02",
       "usd_source": "Coinbase Exchange USD spot"
