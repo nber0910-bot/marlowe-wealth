@@ -1,23 +1,23 @@
 {
-  "updated_at": "2026-12-03T05:26:59+00:00",
+  "updated_at": "2026-12-03T08:48:06+00:00",
   "fx": {
-    "value": 32.959,
+    "value": 32.959999,
     "date": "2026-12-03",
     "source": "Yahoo Finance daily close (delayed)"
   },
   "prices": {
     "009816": {
-      "value": 14.51,
+      "value": 14.52,
       "date": "2026-12-03",
       "source": "Yahoo Finance daily close (delayed)"
     },
     "00646": {
-      "value": 77.0,
+      "value": 77.050003,
       "date": "2026-12-03",
       "source": "Yahoo Finance daily close (delayed)"
     },
     "00713": {
-      "value": 60.0,
+      "value": 59.900002,
       "date": "2026-12-03",
       "source": "Yahoo Finance daily close (delayed)"
     },
@@ -32,27 +32,27 @@
       "source": "Yahoo Finance daily close (delayed)"
     },
     "BTC": {
-      "value": 1902557.61582,
+      "value": 1842317.601704,
       "date": "2026-12-03",
       "source": "Coinbase Exchange USD spot · USD/TWD converted",
-      "retrieved_at": "2026-12-03T05:26:40+00:00",
-      "quote_time": "2026-12-03T05:26:40.028867+00:00",
+      "retrieved_at": "2026-12-03T08:47:51+00:00",
+      "quote_time": "2026-12-03T08:47:50.485202+00:00",
       "quote_type": "usd_spot_converted",
       "currency": "TWD",
       "pair": "btc_twd",
-      "usd_price": 57724.98,
-      "usd_twd": 32.959,
+      "usd_price": 55895.56,
+      "usd_twd": 32.959999,
       "fx_date": "2026-12-03",
       "usd_source": "Coinbase Exchange USD spot"
     },
     "YUANTA_NEW": {
-      "value": 123.37,
-      "date": "2026-12-02",
+      "value": 129.55,
+      "date": "2026-12-03",
       "source": "MoneyDJ published fund NAV"
     },
     "YUANTA_DIV": {
-      "value": 39.5,
-      "date": "2026-12-02",
+      "value": 41.11,
+      "date": "2026-12-03",
       "source": "MoneyDJ published fund NAV"
     },
     "FUBON_SP500": {
@@ -66,16 +66,16 @@
       "source": "富邦投信官方基金淨值 · 107A"
     },
     "ETH": {
-      "value": 53362.59854,
+      "value": 51679.630432,
       "date": "2026-12-03",
       "source": "Coinbase Exchange USD spot · USD/TWD converted",
-      "retrieved_at": "2026-12-03T05:26:40+00:00",
-      "quote_time": "2026-12-03T05:26:39.484079+00:00",
+      "retrieved_at": "2026-12-03T08:47:51+00:00",
+      "quote_time": "2026-12-03T08:47:50.257164+00:00",
       "quote_type": "usd_spot_converted",
       "currency": "TWD",
       "pair": "eth_twd",
-      "usd_price": 1619.06,
-      "usd_twd": 32.959,
+      "usd_price": 1567.95,
+      "usd_twd": 32.959999,
       "fx_date": "2026-12-03",
       "usd_source": "Coinbase Exchange USD spot"
     },
@@ -92,10 +92,10 @@
   },
   "indices": {
     "TWII": {
-      "value": 42034.320312,
+      "value": 42043.089844,
       "date": "2026-12-03",
       "source": "Yahoo Finance daily close (delayed)",
-      "change_pct": 1.8964
+      "change_pct": 1.9177
     },
     "SP500": {
       "value": 7401.259766,
