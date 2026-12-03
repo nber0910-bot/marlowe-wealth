@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-03T08:48:06+00:00",
+  "updated_at": "2026-12-03T11:34:27+00:00",
   "fx": {
-    "value": 32.959999,
+    "value": 32.944,
     "date": "2026-12-03",
     "source": "Yahoo Finance daily close (delayed)"
   },
@@ -32,16 +32,16 @@
       "source": "Yahoo Finance daily close (delayed)"
     },
     "BTC": {
-      "value": 1842317.601704,
+      "value": 1736523.70272,
       "date": "2026-12-03",
       "source": "Coinbase Exchange USD spot · USD/TWD converted",
-      "retrieved_at": "2026-12-03T08:47:51+00:00",
-      "quote_time": "2026-12-03T08:47:50.485202+00:00",
+      "retrieved_at": "2026-12-03T11:34:17+00:00",
+      "quote_time": "2026-12-03T11:34:17.451279+00:00",
       "quote_type": "usd_spot_converted",
       "currency": "TWD",
       "pair": "btc_twd",
-      "usd_price": 55895.56,
-      "usd_twd": 32.959999,
+      "usd_price": 52711.38,
+      "usd_twd": 32.944,
       "fx_date": "2026-12-03",
       "usd_source": "Coinbase Exchange USD spot"
     },
@@ -66,16 +66,16 @@
       "source": "富邦投信官方基金淨值 · 107A"
     },
     "ETH": {
-      "value": 51679.630432,
+      "value": 50072.90336,
       "date": "2026-12-03",
       "source": "Coinbase Exchange USD spot · USD/TWD converted",
-      "retrieved_at": "2026-12-03T08:47:51+00:00",
-      "quote_time": "2026-12-03T08:47:50.257164+00:00",
+      "retrieved_at": "2026-12-03T11:34:17+00:00",
+      "quote_time": "2026-12-03T11:34:16.473867+00:00",
       "quote_type": "usd_spot_converted",
       "currency": "TWD",
       "pair": "eth_twd",
-      "usd_price": 1567.95,
-      "usd_twd": 32.959999,
+      "usd_price": 1519.94,
+      "usd_twd": 32.944,
       "fx_date": "2026-12-03",
       "usd_source": "Coinbase Exchange USD spot"
     },
