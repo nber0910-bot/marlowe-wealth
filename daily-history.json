@@ -1395,6 +1395,104 @@
       },
       "kind": "latest_available_observation",
       "note": "Mixed quote dates; NOT verified synchronized closing P&L."
+    },
+    {
+      "date": "2026-12-03",
+      "captured_at": "2026-12-03T23:45:58.309087+08:00",
+      "market_updated_at": "2026-12-03T14:30:31+00:00",
+      "fx": {
+        "value": 32.938,
+        "date": "2026-12-03",
+        "source": "Yahoo Finance daily close (delayed)"
+      },
+      "prices": {
+        "009816": {
+          "value": 14.52,
+          "date": "2026-12-03",
+          "source": "Yahoo Finance daily close (delayed)"
+        },
+        "00646": {
+          "value": 77.050003,
+          "date": "2026-12-03",
+          "source": "Yahoo Finance daily close (delayed)"
+        },
+        "00713": {
+          "value": 59.900002,
+          "date": "2026-12-03",
+          "source": "Yahoo Finance daily close (delayed)"
+        },
+        "VOO": {
+          "value": 674.460022,
+          "date": "2026-12-03",
+          "source": "Yahoo Finance daily close (delayed)"
+        },
+        "NVDA": {
+          "value": 146.375,
+          "date": "2026-12-03",
+          "source": "Yahoo Finance daily close (delayed)"
+        },
+        "BTC": {
+          "value": 1747770.9781,
+          "date": "2026-12-03",
+          "source": "Coinbase Exchange USD spot · USD/TWD converted",
+          "retrieved_at": "2026-12-03T14:30:22+00:00",
+          "quote_time": "2026-12-03T14:30:21.088355+00:00",
+          "quote_type": "usd_spot_converted",
+          "currency": "TWD",
+          "pair": "btc_twd",
+          "usd_price": 53062.45,
+          "usd_twd": 32.938,
+          "fx_date": "2026-12-03",
+          "usd_source": "Coinbase Exchange USD spot"
+        },
+        "YUANTA_NEW": {
+          "value": 129.55,
+          "date": "2026-12-03",
+          "source": "MoneyDJ published fund NAV"
+        },
+        "YUANTA_DIV": {
+          "value": 41.11,
+          "date": "2026-12-03",
+          "source": "MoneyDJ published fund NAV"
+        },
+        "FUBON_SP500": {
+          "value": 11.53,
+          "date": "2026-12-02",
+          "source": "富邦投信官方基金淨值 · 106A"
+        },
+        "FUBON_NASDAQ100": {
+          "value": 11.22,
+          "date": "2026-12-02",
+          "source": "富邦投信官方基金淨值 · 107A"
+        },
+        "ETH": {
+          "value": 51773.26592,
+          "date": "2026-12-03",
+          "source": "Coinbase Exchange USD spot · USD/TWD converted",
+          "retrieved_at": "2026-12-03T14:30:22+00:00",
+          "quote_time": "2026-12-03T14:30:21.058519+00:00",
+          "quote_type": "usd_spot_converted",
+          "currency": "TWD",
+          "pair": "eth_twd",
+          "usd_price": 1571.84,
+          "usd_twd": 32.938,
+          "fx_date": "2026-12-03",
+          "usd_source": "Coinbase Exchange USD spot"
+        },
+        "KO": {
+          "value": 93.695,
+          "date": "2026-12-03",
+          "source": "Yahoo Finance daily close (delayed)"
+        },
+        "SGOV": {
+          "value": 100.43,
+          "date": "2026-12-03",
+          "source": "Yahoo Finance daily close (delayed)"
+        }
+      },
+      "kind": "latest_available_observation",
+      "note": "Mixed quote dates; NOT verified synchronized closing P&L.",
+      "formal": false
     }
   ]
 }
