@@ -119,6 +119,12 @@ MARKET_SECURITIES = [
     ("NVDA", "NVDA"),
     ("KO", "KO"),
     ("SGOV", "SGOV"),
+    ("GLDM", "GLDM"),
+    ("QQQM", "QQQM"),
+    ("TSLA", "TSLA"),
+    ("AAPL", "AAPL"),
+    ("DIS", "DIS"),
+    ("COKE", "COKE"),
 ]
 
 for asset_id, symbol in MARKET_SECURITIES:
