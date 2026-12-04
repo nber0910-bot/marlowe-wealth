@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T14:49:19+00:00",
+  "updated_at": "2026-12-04T16:16:04+00:00",
   "fx": {
     "value": 33.02,
     "date": "2026-12-04",
@@ -22,25 +22,25 @@
       "source": "Yahoo Finance daily close (delayed)"
     },
     "VOO": {
-      "value": 673.329102,
+      "value": 671.909973,
       "date": "2026-12-04",
       "source": "Yahoo Finance daily close (delayed)"
     },
     "NVDA": {
-      "value": 138.75,
+      "value": 137.940002,
       "date": "2026-12-04",
       "source": "Yahoo Finance daily close (delayed)"
     },
     "BTC": {
-      "value": 1689571.3224,
+      "value": 1695487.846,
       "date": "2026-12-04",
       "source": "Coinbase Exchange USD spot · USD/TWD converted",
-      "retrieved_at": "2026-12-04T14:49:08+00:00",
-      "quote_time": "2026-12-04T14:49:07.501444+00:00",
+      "retrieved_at": "2026-12-04T16:15:51+00:00",
+      "quote_time": "2026-12-04T16:15:49.651915+00:00",
       "quote_type": "usd_spot_converted",
       "currency": "TWD",
       "pair": "btc_twd",
-      "usd_price": 51168.12,
+      "usd_price": 51347.3,
       "usd_twd": 33.02,
       "fx_date": "2026-12-04",
       "usd_source": "Coinbase Exchange USD spot"
@@ -66,56 +66,56 @@
       "source": "富邦投信官方基金淨值 · 107A"
     },
     "ETH": {
-      "value": 51502.945,
+      "value": 51592.7594,
       "date": "2026-12-04",
       "source": "Coinbase Exchange USD spot · USD/TWD converted",
-      "retrieved_at": "2026-12-04T14:49:08+00:00",
-      "quote_time": "2026-12-04T14:49:06.815831+00:00",
+      "retrieved_at": "2026-12-04T16:15:51+00:00",
+      "quote_time": "2026-12-04T16:15:50.174665+00:00",
       "quote_type": "usd_spot_converted",
       "currency": "TWD",
       "pair": "eth_twd",
-      "usd_price": 1559.75,
+      "usd_price": 1562.47,
       "usd_twd": 33.02,
       "fx_date": "2026-12-04",
       "usd_source": "Coinbase Exchange USD spot"
     },
     "KO": {
-      "value": 95.139999,
+      "value": 95.260002,
       "date": "2026-12-04",
       "source": "Yahoo Finance daily close (delayed)"
     },
     "SGOV": {
-      "value": 100.462898,
+      "value": 100.462402,
       "date": "2026-12-04",
       "source": "Yahoo Finance daily close (delayed)"
     },
     "GLDM": {
-      "value": 73.669998,
+      "value": 74.254997,
       "date": "2026-12-04",
       "source": "Yahoo Finance daily close (delayed)"
     },
     "QQQM": {
-      "value": 270.899994,
+      "value": 270.570007,
       "date": "2026-12-04",
       "source": "Yahoo Finance daily close (delayed)"
     },
     "TSLA": {
-      "value": 414.230713,
+      "value": 412.200012,
       "date": "2026-12-04",
       "source": "Yahoo Finance daily close (delayed)"
     },
     "AAPL": {
-      "value": 349.390106,
+      "value": 347.970001,
       "date": "2026-12-04",
       "source": "Yahoo Finance daily close (delayed)"
     },
     "DIS": {
-      "value": 130.690002,
+      "value": 130.645004,
       "date": "2026-12-04",
       "source": "Yahoo Finance daily close (delayed)"
     },
     "COKE": {
-      "value": 221.75,
+      "value": 220.410004,
       "date": "2026-12-04",
       "source": "Yahoo Finance daily close (delayed)"
     }
@@ -128,28 +128,28 @@
       "change_pct": -2.5679
     },
     "SP500": {
-      "value": 7333.27002,
+      "value": 7322.680176,
       "date": "2026-12-04",
       "source": "Yahoo Finance daily close (delayed)",
-      "change_pct": -0.985
+      "change_pct": -1.1248
     },
     "NASDAQ": {
-      "value": 24287.693359,
+      "value": 24241.736328,
       "date": "2026-12-04",
       "source": "Yahoo Finance daily close (delayed)",
-      "change_pct": -1.9591
+      "change_pct": -2.1303
     },
     "SOX": {
-      "value": 9392.382812,
+      "value": 9375.643555,
       "date": "2026-12-04",
       "source": "Yahoo Finance daily close (delayed)",
-      "change_pct": -6.0977
+      "change_pct": -6.265
     },
     "DJI": {
-      "value": 51190.570312,
+      "value": 51124.96875,
       "date": "2026-12-04",
       "source": "Yahoo Finance daily close (delayed)",
-      "change_pct": 0.0659
+      "change_pct": -0.0644
     }
   },
   "update_status": {
