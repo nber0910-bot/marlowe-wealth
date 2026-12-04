@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-04T16:16:04+00:00",
+  "updated_at": "2026-12-04T17:22:30+00:00",
   "fx": {
-    "value": 33.02,
+    "value": 33.023998,
     "date": "2026-12-04",
     "source": "Yahoo Finance daily close (delayed)"
   },
@@ -22,26 +22,26 @@
       "source": "Yahoo Finance daily close (delayed)"
     },
     "VOO": {
-      "value": 671.909973,
+      "value": 672.460022,
       "date": "2026-12-04",
       "source": "Yahoo Finance daily close (delayed)"
     },
     "NVDA": {
-      "value": 137.940002,
+      "value": 138.360001,
       "date": "2026-12-04",
       "source": "Yahoo Finance daily close (delayed)"
     },
     "BTC": {
-      "value": 1695487.846,
+      "value": 1671335.952541,
       "date": "2026-12-04",
       "source": "Coinbase Exchange USD spot · USD/TWD converted",
-      "retrieved_at": "2026-12-04T16:15:51+00:00",
-      "quote_time": "2026-12-04T16:15:49.651915+00:00",
+      "retrieved_at": "2026-12-04T17:22:18+00:00",
+      "quote_time": "2026-12-04T17:22:17.655683+00:00",
       "quote_type": "usd_spot_converted",
       "currency": "TWD",
       "pair": "btc_twd",
-      "usd_price": 51347.3,
-      "usd_twd": 33.02,
+      "usd_price": 50609.74,
+      "usd_twd": 33.023998,
       "fx_date": "2026-12-04",
       "usd_source": "Coinbase Exchange USD spot"
     },
@@ -66,56 +66,56 @@
       "source": "富邦投信官方基金淨值 · 107A"
     },
     "ETH": {
-      "value": 51592.7594,
+      "value": 51305.092573,
       "date": "2026-12-04",
       "source": "Coinbase Exchange USD spot · USD/TWD converted",
-      "retrieved_at": "2026-12-04T16:15:51+00:00",
-      "quote_time": "2026-12-04T16:15:50.174665+00:00",
+      "retrieved_at": "2026-12-04T17:22:19+00:00",
+      "quote_time": "2026-12-04T17:22:18.586710+00:00",
       "quote_type": "usd_spot_converted",
       "currency": "TWD",
       "pair": "eth_twd",
-      "usd_price": 1562.47,
-      "usd_twd": 33.02,
+      "usd_price": 1553.57,
+      "usd_twd": 33.023998,
       "fx_date": "2026-12-04",
       "usd_source": "Coinbase Exchange USD spot"
     },
     "KO": {
-      "value": 95.260002,
+      "value": 95.404999,
       "date": "2026-12-04",
       "source": "Yahoo Finance daily close (delayed)"
     },
     "SGOV": {
-      "value": 100.462402,
+      "value": 100.464996,
       "date": "2026-12-04",
       "source": "Yahoo Finance daily close (delayed)"
     },
     "GLDM": {
-      "value": 74.254997,
+      "value": 74.559998,
       "date": "2026-12-04",
       "source": "Yahoo Finance daily close (delayed)"
     },
     "QQQM": {
-      "value": 270.570007,
+      "value": 271.144989,
       "date": "2026-12-04",
       "source": "Yahoo Finance daily close (delayed)"
     },
     "TSLA": {
-      "value": 412.200012,
+      "value": 412.157715,
       "date": "2026-12-04",
       "source": "Yahoo Finance daily close (delayed)"
     },
     "AAPL": {
-      "value": 347.970001,
+      "value": 348.549988,
       "date": "2026-12-04",
       "source": "Yahoo Finance daily close (delayed)"
     },
     "DIS": {
-      "value": 130.645004,
+      "value": 130.770004,
       "date": "2026-12-04",
       "source": "Yahoo Finance daily close (delayed)"
     },
     "COKE": {
-      "value": 220.410004,
+      "value": 218.990005,
       "date": "2026-12-04",
       "source": "Yahoo Finance daily close (delayed)"
     }
@@ -128,28 +128,28 @@
       "change_pct": -2.5679
     },
     "SP500": {
-      "value": 7322.680176,
+      "value": 7327.819824,
       "date": "2026-12-04",
       "source": "Yahoo Finance daily close (delayed)",
-      "change_pct": -1.1248
+      "change_pct": -1.0581
     },
     "NASDAQ": {
-      "value": 24241.736328,
+      "value": 24293.724609,
       "date": "2026-12-04",
       "source": "Yahoo Finance daily close (delayed)",
-      "change_pct": -2.1303
+      "change_pct": -1.9347
     },
     "SOX": {
-      "value": 9375.643555,
+      "value": 9476.459961,
       "date": "2026-12-04",
       "source": "Yahoo Finance daily close (delayed)",
-      "change_pct": -6.265
+      "change_pct": -5.2571
     },
     "DJI": {
-      "value": 51124.96875,
+      "value": 51092.421875,
       "date": "2026-12-04",
       "source": "Yahoo Finance daily close (delayed)",
-      "change_pct": -0.0644
+      "change_pct": -0.1269
     }
   },
   "update_status": {
