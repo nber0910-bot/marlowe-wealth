@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-04T14:30:59+00:00",
+  "updated_at": "2026-12-04T14:49:19+00:00",
   "fx": {
-    "value": 33.030998,
+    "value": 33.02,
     "date": "2026-12-04",
     "source": "Yahoo Finance daily close (delayed)"
   },
@@ -22,26 +22,26 @@
       "source": "Yahoo Finance daily close (delayed)"
     },
     "VOO": {
-      "value": 674.119995,
+      "value": 673.329102,
       "date": "2026-12-04",
       "source": "Yahoo Finance daily close (delayed)"
     },
     "NVDA": {
-      "value": 140.360001,
+      "value": 138.75,
       "date": "2026-12-04",
       "source": "Yahoo Finance daily close (delayed)"
     },
     "BTC": {
-      "value": 1706659.477683,
+      "value": 1689571.3224,
       "date": "2026-12-04",
       "source": "Coinbase Exchange USD spot · USD/TWD converted",
-      "retrieved_at": "2026-12-04T14:30:47+00:00",
-      "quote_time": "2026-12-04T14:30:46.253994+00:00",
+      "retrieved_at": "2026-12-04T14:49:08+00:00",
+      "quote_time": "2026-12-04T14:49:07.501444+00:00",
       "quote_type": "usd_spot_converted",
       "currency": "TWD",
       "pair": "btc_twd",
-      "usd_price": 51668.42,
-      "usd_twd": 33.030998,
+      "usd_price": 51168.12,
+      "usd_twd": 33.02,
       "fx_date": "2026-12-04",
       "usd_source": "Coinbase Exchange USD spot"
     },
@@ -66,26 +66,56 @@
       "source": "富邦投信官方基金淨值 · 107A"
     },
     "ETH": {
-      "value": 52338.937571,
+      "value": 51502.945,
       "date": "2026-12-04",
       "source": "Coinbase Exchange USD spot · USD/TWD converted",
-      "retrieved_at": "2026-12-04T14:30:47+00:00",
-      "quote_time": "2026-12-04T14:30:47.031392+00:00",
+      "retrieved_at": "2026-12-04T14:49:08+00:00",
+      "quote_time": "2026-12-04T14:49:06.815831+00:00",
       "quote_type": "usd_spot_converted",
       "currency": "TWD",
       "pair": "eth_twd",
-      "usd_price": 1584.54,
-      "usd_twd": 33.030998,
+      "usd_price": 1559.75,
+      "usd_twd": 33.02,
       "fx_date": "2026-12-04",
       "usd_source": "Coinbase Exchange USD spot"
     },
     "KO": {
-      "value": 95.245003,
+      "value": 95.139999,
       "date": "2026-12-04",
       "source": "Yahoo Finance daily close (delayed)"
     },
     "SGOV": {
-      "value": 100.459999,
+      "value": 100.462898,
+      "date": "2026-12-04",
+      "source": "Yahoo Finance daily close (delayed)"
+    },
+    "GLDM": {
+      "value": 73.669998,
+      "date": "2026-12-04",
+      "source": "Yahoo Finance daily close (delayed)"
+    },
+    "QQQM": {
+      "value": 270.899994,
+      "date": "2026-12-04",
+      "source": "Yahoo Finance daily close (delayed)"
+    },
+    "TSLA": {
+      "value": 414.230713,
+      "date": "2026-12-04",
+      "source": "Yahoo Finance daily close (delayed)"
+    },
+    "AAPL": {
+      "value": 349.390106,
+      "date": "2026-12-04",
+      "source": "Yahoo Finance daily close (delayed)"
+    },
+    "DIS": {
+      "value": 130.690002,
+      "date": "2026-12-04",
+      "source": "Yahoo Finance daily close (delayed)"
+    },
+    "COKE": {
+      "value": 221.75,
       "date": "2026-12-04",
       "source": "Yahoo Finance daily close (delayed)"
     }
@@ -98,28 +128,28 @@
       "change_pct": -2.5679
     },
     "SP500": {
-      "value": 7347.879883,
+      "value": 7333.27002,
       "date": "2026-12-04",
       "source": "Yahoo Finance daily close (delayed)",
-      "change_pct": -0.7845
+      "change_pct": -0.985
     },
     "NASDAQ": {
-      "value": 24392.337891,
+      "value": 24287.693359,
       "date": "2026-12-04",
       "source": "Yahoo Finance daily close (delayed)",
-      "change_pct": -1.5367
+      "change_pct": -1.9591
     },
     "SOX": {
-      "value": 9473.000977,
+      "value": 9392.382812,
       "date": "2026-12-04",
       "source": "Yahoo Finance daily close (delayed)",
-      "change_pct": -5.2917
+      "change_pct": -6.0977
     },
     "DJI": {
-      "value": 51216.488281,
+      "value": 51190.570312,
       "date": "2026-12-04",
       "source": "Yahoo Finance daily close (delayed)",
-      "change_pct": 0.1165
+      "change_pct": 0.0659
     }
   },
   "update_status": {
@@ -127,13 +157,19 @@
       "00646",
       "00713",
       "009816",
+      "AAPL",
       "BTC",
+      "COKE",
+      "DIS",
       "ETH",
       "FUBON_NASDAQ100",
       "FUBON_SP500",
+      "GLDM",
       "KO",
       "NVDA",
+      "QQQM",
       "SGOV",
+      "TSLA",
       "VOO",
       "YUANTA_DIV",
       "YUANTA_NEW"
