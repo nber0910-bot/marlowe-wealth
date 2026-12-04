@@ -1493,6 +1493,104 @@
       "kind": "latest_available_observation",
       "note": "Mixed quote dates; NOT verified synchronized closing P&L.",
       "formal": false
+    },
+    {
+      "date": "2026-12-04",
+      "captured_at": "2026-12-04T22:32:23.323464+08:00",
+      "market_updated_at": "2026-12-04T14:30:59+00:00",
+      "fx": {
+        "value": 33.030998,
+        "date": "2026-12-04",
+        "source": "Yahoo Finance daily close (delayed)"
+      },
+      "prices": {
+        "009816": {
+          "value": 14.15,
+          "date": "2026-12-04",
+          "source": "Yahoo Finance daily close (delayed)"
+        },
+        "00646": {
+          "value": 76.150002,
+          "date": "2026-12-04",
+          "source": "Yahoo Finance daily close (delayed)"
+        },
+        "00713": {
+          "value": 59.549999,
+          "date": "2026-12-04",
+          "source": "Yahoo Finance daily close (delayed)"
+        },
+        "VOO": {
+          "value": 674.119995,
+          "date": "2026-12-04",
+          "source": "Yahoo Finance daily close (delayed)"
+        },
+        "NVDA": {
+          "value": 140.360001,
+          "date": "2026-12-04",
+          "source": "Yahoo Finance daily close (delayed)"
+        },
+        "BTC": {
+          "value": 1706659.477683,
+          "date": "2026-12-04",
+          "source": "Coinbase Exchange USD spot · USD/TWD converted",
+          "retrieved_at": "2026-12-04T14:30:47+00:00",
+          "quote_time": "2026-12-04T14:30:46.253994+00:00",
+          "quote_type": "usd_spot_converted",
+          "currency": "TWD",
+          "pair": "btc_twd",
+          "usd_price": 51668.42,
+          "usd_twd": 33.030998,
+          "fx_date": "2026-12-04",
+          "usd_source": "Coinbase Exchange USD spot"
+        },
+        "YUANTA_NEW": {
+          "value": 125.21,
+          "date": "2026-12-04",
+          "source": "MoneyDJ published fund NAV"
+        },
+        "YUANTA_DIV": {
+          "value": 39.57,
+          "date": "2026-12-04",
+          "source": "MoneyDJ published fund NAV"
+        },
+        "FUBON_SP500": {
+          "value": 11.51,
+          "date": "2026-12-03",
+          "source": "富邦投信官方基金淨值 · 106A"
+        },
+        "FUBON_NASDAQ100": {
+          "value": 11.3,
+          "date": "2026-12-03",
+          "source": "富邦投信官方基金淨值 · 107A"
+        },
+        "ETH": {
+          "value": 52338.937571,
+          "date": "2026-12-04",
+          "source": "Coinbase Exchange USD spot · USD/TWD converted",
+          "retrieved_at": "2026-12-04T14:30:47+00:00",
+          "quote_time": "2026-12-04T14:30:47.031392+00:00",
+          "quote_type": "usd_spot_converted",
+          "currency": "TWD",
+          "pair": "eth_twd",
+          "usd_price": 1584.54,
+          "usd_twd": 33.030998,
+          "fx_date": "2026-12-04",
+          "usd_source": "Coinbase Exchange USD spot"
+        },
+        "KO": {
+          "value": 95.245003,
+          "date": "2026-12-04",
+          "source": "Yahoo Finance daily close (delayed)"
+        },
+        "SGOV": {
+          "value": 100.459999,
+          "date": "2026-12-04",
+          "source": "Yahoo Finance daily close (delayed)"
+        }
+      },
+      "kind": "latest_available_observation",
+      "note": "Mixed quote dates; NOT verified synchronized closing P&L.",
+      "formal": false
     }
   ]
 }
