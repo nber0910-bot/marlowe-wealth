@@ -1,0 +1,7 @@
+MONO WEALTH 3.0 — V27.1206.004500
+更新前請匯出目前 APP 備份，保留原 GitHub Pages 網址及 localStorage。
+解壓後將 marlowe-wealth-main 內的程式檔覆蓋原 repository，包含 .github/workflows/refresh-prices.yml；若線上行情或歷史 JSON 比本包新，保留線上版本。手動執行 Refresh MARLOWE WEALTH market prices workflow，再重新開啟 APP。
+八大分類、6px 燈號、IGLD 黃金、SGOV 債券、黃金列防守。銀行餘額納入總資產與目標，既有獨立舊存款不自動合併。保留原持倉、交易及歷史資料，不新增交易。
+行情：日線仍供原歷史流程使用；額外 5 分鐘行情與交易日曆寫入獨立欄位。無有效盤中行情則回退原報價。交易日曆缺失或混合市場狀態不一致時隱藏燈號。交易時段為市場日曆推算，非券商即時可交易保證。
+23/5 夜盤未驗證，不預設開啟。前端預留 overnight_verified=true 開關，僅在確認交易制度與標的適用後啟用；目前行情更新不設定此旗標。Yahoo 夜盤 API 未完成線上實測。原日線可能包含當日未完成 K 線，本版不宣稱正式收盤已驗證。
+已執行 JavaScript/Python 語法檢查，未完成 iOS/GitHub 線上部署測試。

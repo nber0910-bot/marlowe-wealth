@@ -120,12 +120,43 @@ MARKET_SECURITIES = [
     ("KO", "KO"),
     ("SGOV", "SGOV"),
     ("GLDM", "GLDM"),
+    ("IGLD", "IGLD"),
     ("QQQM", "QQQM"),
     ("TSLA", "TSLA"),
     ("AAPL", "AAPL"),
     ("DIS", "DIS"),
     ("COKE", "COKE"),
 ]
+
+extended_prices = {}
+market_calendar = {"tw": {}, "us": {}}
+try:
+    import exchange_calendars as xc
+    from zoneinfo import ZoneInfo
+    for kind, name, zone in [("tw", "XTAI", "Asia/Taipei"), ("us", "XNYS", "America/New_York")]:
+        cal = xc.get_calendar(name)
+        today = utc_now().astimezone(ZoneInfo(zone)).date()
+        for offset in range(-2, 8):
+            day = (today + datetime.timedelta(days=offset)).isoformat()
+            if cal.is_session(day):
+                end = cal.session_close(day).tz_convert(zone)
+                market_calendar[kind][day] = end.hour*60+end.minute
+            else:
+                market_calendar[kind][day] = None
+except Exception as exc:
+    print("Calendar unavailable", exc)
+
+def extended_chart(symbol):
+    from zoneinfo import ZoneInfo
+    url = "https://query1.finance.yahoo.com/v8/finance/chart/" + urllib.parse.quote(symbol, safe="") + "?range=1d&interval=5m&includePrePost=true"
+    r = json.loads(download(url))["chart"]["result"][0]
+    valid = [(t,v) for t,v in zip(r["timestamp"],r["indicators"]["quote"][0]["close"]) if isinstance(v,(int,float)) and math.isfinite(v) and v>0]
+    t,v = valid[-1]
+    stamp = datetime.datetime.fromtimestamp(t, UTC)
+    if not 0 <= (utc_now()-stamp).total_seconds() < 7200:
+        raise ValueError("Stale intraday quote")
+    local = stamp.astimezone(ZoneInfo("America/New_York"))
+    return {"value":round(v,6),"date":local.date().isoformat(),"retrieved_at":iso_utc(stamp),"source":"Yahoo Finance 5m delayed intraday (extended where available)"}
 
 for asset_id, symbol in MARKET_SECURITIES:
     try:
@@ -136,6 +167,11 @@ for asset_id, symbol in MARKET_SECURITIES:
     except Exception as exc:
         errors[asset_id] = str(exc)
         print("SECURITY unavailable", asset_id, exc)
+    if not symbol.endswith(".TW"):
+        try:
+            extended_prices[asset_id] = extended_chart(symbol)
+        except Exception as exc:
+            print("Intraday unavailable", asset_id, exc)
     time.sleep(1)
 
 
@@ -364,6 +400,8 @@ payload = {
     "updated_at": iso_utc(utc_now()),
     "fx": fx,
     "prices": prices,
+    "extended_prices": extended_prices,
+    "market_calendar": market_calendar,
     "indices": indices,
     "update_status": {
         "successful_ids": sorted(set(successful)),

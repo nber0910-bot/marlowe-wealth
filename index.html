@@ -668,7 +668,7 @@ body.risk-mode #market-risk{padding-top:12px;}
 #valuationHero #assetTrendCard .trend-controls button{font-size:10px!important;padding:3px 5px!important}
 #valuationHero #heroSavingsSummary small{font-size:clamp(9px,2.6vw,11px)!important;white-space:normal!important}
 </style>
-</head>
+<style>.market-light{display:inline-block;width:6px;height:6px;border-radius:50%;flex:none;vertical-align:middle;margin-left:3px}.market-light[hidden]{display:none}</style></head>
 
 <body>
 <div class="market-ticker" aria-label="主要市場指數與報價"><div class="market-ticker-track" id="marketTicker"><span>市場指數行情讀取中…</span></div></div>
@@ -691,12 +691,12 @@ body.risk-mode #market-risk{padding-top:12px;}
 <div class="portfolio-table-toolbar"><strong>我的投資持倉</strong><label class="portfolio-filter">排序 <select id="portfolioSort" aria-label="持倉排序"><option value="default">原始順序</option><option value="value">市值由高至低</option><option value="valueAsc">市值由低至高</option><option value="pnl">損益由高至低</option><option value="pnlAsc">損益由低至高</option><option value="name">標的名稱</option></select></label></div>
 <div class="portfolio-table-head"><span>標的／分類</span><span>庫存／市值</span><span>損益／報酬率</span></div>
 <div class="asset-card" data-asset-type="fund" aria-expanded="false"><div class="asset-heading"><span class="category-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="4" width="16" height="5" rx="1"/><path d="M4 12h16M4 17h16"/></svg>基金 <small class="category-en">FUNDS</small> <small id="fundcount"></small></span><span class="category-totals"><b id="fundtotal">—</b><span id="fundpnl"></span></span><span class="asset-indicator">⌄</span></div><div class="asset-details" id="funddetails"></div></div>
-<div class="asset-card" data-asset-type="tw" aria-expanded="false"><div class="asset-heading"><span class="category-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 19h18M5 15l5-6 4 3 6-8"/></svg>台股／ETF <small class="category-en">TW EQUITIES</small> <small id="twcount"></small></span><span class="category-totals"><b id="twtotal">—</b><span id="twpnl"></span></span><span class="asset-indicator">⌄</span></div><div class="asset-details" id="twdetails"></div></div>
-<div class="asset-card" data-asset-type="us" aria-expanded="false"><div class="asset-heading"><span class="category-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg>美股／ETF <small class="category-en">US EQUITIES</small> <small id="uscount"></small></span><span class="category-totals"><b id="ustotal">—</b><span id="uspnl"></span></span><span class="asset-indicator">⌄</span></div><div class="asset-details" id="usdetails"></div></div>
-<div class="asset-card" data-asset-type="bond" aria-expanded="false"><div class="asset-heading"><span class="category-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3l8 3v6c0 5-8 9-8 9s-8-4-8-9V6zM8 12l3 3 5-6"/></svg>債券 ETF <small class="category-en">BONDS</small> <small id="bondcount"></small></span><span class="category-totals"><b id="bondtotal">—</b><span id="bondpnl"></span></span><span class="asset-indicator">⌄</span></div><div class="asset-details" id="bonddetails"></div></div>
-<div class="asset-card" data-asset-type="crypto" aria-expanded="false"><div class="asset-heading"><span class="category-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 3v18M13 3v3M13 18v3M6 6h8a3 3 0 010 6H9m5 0a3 3 0 010 6H6"/></svg>加密貨幣 <small class="category-en">CRYPTO</small> <small id="cryptocount"></small></span><span class="category-totals"><b id="cryptototal">—</b><span id="cryptopnl"></span></span><span class="asset-indicator">⌄</span></div><div class="asset-details" id="cryptodetails"></div></div>
-<div class="asset-card" data-asset-type="metal" aria-expanded="false"><div class="asset-heading"><span class="category-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 9h14l3 9H2zM8 9l2-5h4l2 5"/></svg>貴金屬 <small class="category-en">PRECIOUS METALS</small> <small id="metalcount"></small></span><span class="category-totals"><b id="metaltotal">—</b><span id="metalpnl"></span></span><span class="asset-indicator">⌄</span></div><div class="asset-details" id="metaldetails"></div></div>
-<div class="asset-card" data-asset-type="collection" aria-expanded="false"><div class="asset-heading"><span class="category-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 9l4-5h10l4 5-9 11zM3 9h18M7 4l5 16 5-16"/></svg>收藏 <small class="category-en">COLLECTION</small> <small id="collectioncount"></small></span><span class="category-totals"><b id="collectiontotal">—</b><span id="collectionpnl"></span></span><span class="asset-indicator">⌄</span></div><div class="asset-details" id="collectiondetails"></div></div>
+<div class="asset-card" data-asset-type="tw" aria-expanded="false"><div class="asset-heading"><span class="category-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 19h18M5 15l5-6 4 3 6-8"/></svg>台股 <small class="category-en">TW EQUITIES</small><span class="market-light" hidden></span> <small id="twcount"></small></span><span class="category-totals"><b id="twtotal">—</b><span id="twpnl"></span></span><span class="asset-indicator">⌄</span></div><div class="asset-details" id="twdetails"></div></div>
+<div class="asset-card" data-asset-type="us" aria-expanded="false"><div class="asset-heading"><span class="category-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg>美股 <small class="category-en">US EQUITIES</small><span class="market-light" hidden></span> <small id="uscount"></small></span><span class="category-totals"><b id="ustotal">—</b><span id="uspnl"></span></span><span class="asset-indicator">⌄</span></div><div class="asset-details" id="usdetails"></div></div>
+<div class="asset-card" data-asset-type="bond" aria-expanded="false"><div class="asset-heading"><span class="category-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3l8 3v6c0 5-8 9-8 9s-8-4-8-9V6zM8 12l3 3 5-6"/></svg>債券 <small class="category-en">BONDS</small><span class="market-light" hidden></span> <small id="bondcount"></small></span><span class="category-totals"><b id="bondtotal">—</b><span id="bondpnl"></span></span><span class="asset-indicator">⌄</span></div><div class="asset-details" id="bonddetails"></div></div>
+<div class="asset-card" data-asset-type="crypto" aria-expanded="false"><div class="asset-heading"><span class="category-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 3v18M13 3v3M13 18v3M6 6h8a3 3 0 010 6H9m5 0a3 3 0 010 6H6"/></svg>加密貨幣 <small class="category-en">CRYPTO</small><span class="market-light" hidden></span> <small id="cryptocount"></small></span><span class="category-totals"><b id="cryptototal">—</b><span id="cryptopnl"></span></span><span class="asset-indicator">⌄</span></div><div class="asset-details" id="cryptodetails"></div></div>
+<div class="asset-card" data-asset-type="metal" aria-expanded="false"><div class="asset-heading"><span class="category-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 9h14l3 9H2zM8 9l2-5h4l2 5"/></svg>黃金 <small class="category-en">GOLD</small><span class="market-light" hidden></span> <small id="metalcount"></small></span><span class="category-totals"><b id="metaltotal">—</b><span id="metalpnl"></span></span><span class="asset-indicator">⌄</span></div><div class="asset-details" id="metaldetails"></div></div>
+<div class="asset-card" data-asset-type="collection" aria-expanded="false"><div class="asset-heading"><span class="category-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 9l4-5h10l4 5-9 11zM3 9h18M7 4l5 16 5-16"/></svg>收藏 <small class="category-en">COLLECTION</small><span class="market-light" hidden></span> <small id="collectioncount"></small></span><span class="category-totals"><b id="collectiontotal">—</b><span id="collectionpnl"></span></span><span class="asset-indicator">⌄</span></div><div class="asset-details" id="collectiondetails"></div></div>
 <div class="asset-card" data-asset-type="bank" aria-expanded="false"><div class="asset-heading"><span class="category-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 9l9-5 9 5zM5 11v7m7-7v7m7-7v7M3 20h18"/></svg>銀行存款 <small class="category-en">BANK DEPOSITS</small> <small id="bankcount"></small></span><span class="category-totals"><b id="banktotal">—</b><span id="bankpnl"></span></span><span class="asset-indicator">⌄</span></div><div class="asset-details" id="bankdetails"></div></div>
 <p class="portfolio-disclaimer">依目前已確認持倉及最新可用行情估值；不同市場的報價日期可能不同。紅漲綠跌，金額均為新台幣。</p>
 </div>
@@ -722,7 +722,7 @@ body.risk-mode #market-risk{padding-top:12px;}
 未估值資產不計入比例。
 </p>
 </div>
-<div class="card"><h2>攻防配置 <small>STRATEGY</small></h2><small>631 新增資金目標｜股票55%・黃金5%・債券30%・銀行10%</small><div class="strategy-bar"><span style="width:55%;background:#bd6655"></span><span style="width:5%;background:#d4af37"></span><span style="width:30%;background:#85b6f8"></span><span style="width:10%;background:#86d7c0"></span></div><small>實際已估值資產（收藏、黃金、加密貨幣列風險）</small><div id="strategyActual"></div></div><div id="monthlyBudgetPanel" class="monthly-budget-card"></div>
+<div class="card"><h2>攻防配置 <small>STRATEGY</small></h2><small>631 新增資金目標｜股票55%・黃金5%・債券30%・銀行10%</small><div class="strategy-bar"><span style="width:55%;background:#bd6655"></span><span style="width:5%;background:#d4af37"></span><span style="width:30%;background:#85b6f8"></span><span style="width:10%;background:#86d7c0"></span></div><small>實際已估值資產（收藏、加密貨幣列風險；黃金列防守）</small><div id="strategyActual"></div></div><div id="monthlyBudgetPanel" class="monthly-budget-card"></div>
 
 <div class="card" style="display:none">
 <h2>估值覆蓋</h2>
@@ -780,9 +780,9 @@ body.risk-mode #market-risk{padding-top:12px;}
 <label>類別
 <select id="atype">
 <option value="tw">台股</option>
-<option value="us">美股</option><option value="bond">債券 ETF</option>
+<option value="us">美股</option><option value="bond">債券</option>
 <option value="fund">基金</option>
-<option value="crypto">加密貨幣</option><option value="metal">貴金屬</option><option value="collection">收藏</option>
+<option value="crypto">加密貨幣</option><option value="metal">黃金</option><option value="collection">收藏</option>
 </select></label>
 <label>計價幣別
 <select id="acurrency">
@@ -985,11 +985,11 @@ BTC/TWD 請輸入一枚 BTC 的台幣價格。
 <button data-tab="settings">設定</button>
 </nav>
 
-<script src="app.js?v=270000300000"></script>
+<script src="app.js?v=271206004500"></script>
 <script src="risk.js?v=261121201500"></script>
 <script>
 if('serviceWorker' in navigator){
-  navigator.serviceWorker.register('./sw.js?v=270000300000');
+  navigator.serviceWorker.register('./sw.js?v=271206004500');
 }
 </script>
 <dialog id="assetDetailDialog"><button type="button" onclick="this.closest('dialog').close()">返回</button><div id="assetDetailBody"></div></dialog></body>
