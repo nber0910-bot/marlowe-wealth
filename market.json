@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-07T17:16:38+00:00",
+  "updated_at": "2026-12-07T18:18:48+00:00",
   "fx": {
     "value": 32.949001,
     "date": "2026-12-07",
@@ -22,25 +22,25 @@
       "source": "Yahoo Finance daily close (delayed)"
     },
     "VOO": {
-      "value": 663.539978,
+      "value": 662.849976,
       "date": "2026-12-07",
       "source": "Yahoo Finance daily close (delayed)"
     },
     "NVDA": {
-      "value": 130.714996,
+      "value": 130.169998,
       "date": "2026-12-07",
       "source": "Yahoo Finance daily close (delayed)"
     },
     "BTC": {
-      "value": 1563233.721404,
+      "value": 1580571.15624,
       "date": "2026-12-07",
       "source": "Coinbase Exchange USD spot · USD/TWD converted",
-      "retrieved_at": "2026-12-07T17:16:25+00:00",
-      "quote_time": "2026-12-07T17:16:24.144583+00:00",
+      "retrieved_at": "2026-12-07T18:18:33+00:00",
+      "quote_time": "2026-12-07T18:18:33.117625+00:00",
       "quote_type": "usd_spot_converted",
       "currency": "TWD",
       "pair": "btc_twd",
-      "usd_price": 47444.04,
+      "usd_price": 47970.23,
       "usd_twd": 32.949001,
       "fx_date": "2026-12-07",
       "usd_source": "Coinbase Exchange USD spot"
@@ -66,66 +66,66 @@
       "source": "富邦投信官方基金淨值 · 107A"
     },
     "ETH": {
-      "value": 47981.323726,
+      "value": 48414.932579,
       "date": "2026-12-07",
       "source": "Coinbase Exchange USD spot · USD/TWD converted",
-      "retrieved_at": "2026-12-07T17:16:25+00:00",
-      "quote_time": "2026-12-07T17:16:24.491470+00:00",
+      "retrieved_at": "2026-12-07T18:18:33+00:00",
+      "quote_time": "2026-12-07T18:18:32.294992+00:00",
       "quote_type": "usd_spot_converted",
       "currency": "TWD",
       "pair": "eth_twd",
-      "usd_price": 1456.23,
+      "usd_price": 1469.39,
       "usd_twd": 32.949001,
       "fx_date": "2026-12-07",
       "usd_source": "Coinbase Exchange USD spot"
     },
     "KO": {
-      "value": 96.275002,
+      "value": 96.449997,
       "date": "2026-12-07",
       "source": "Yahoo Finance daily close (delayed)"
     },
     "SGOV": {
-      "value": 100.480003,
+      "value": 100.474998,
       "date": "2026-12-07",
       "source": "Yahoo Finance daily close (delayed)"
     },
     "GLDM": {
-      "value": 74.379997,
+      "value": 74.309998,
       "date": "2026-12-07",
       "source": "Yahoo Finance daily close (delayed)"
     },
     "IGLD": {
-      "value": 18.059999,
+      "value": 18.049999,
       "date": "2026-12-07",
       "source": "Yahoo Finance daily close (delayed)"
     },
     "QQQM": {
-      "value": 265.390015,
+      "value": 265.26001,
       "date": "2026-12-07",
       "source": "Yahoo Finance daily close (delayed)"
     },
     "TSLA": {
-      "value": 367.184998,
+      "value": 366.709991,
       "date": "2026-12-07",
       "source": "Yahoo Finance daily close (delayed)"
     },
     "AAPL": {
-      "value": 346.459991,
+      "value": 347.25,
       "date": "2026-12-07",
       "source": "Yahoo Finance daily close (delayed)"
     },
     "DIS": {
-      "value": 132.190002,
+      "value": 132.089996,
       "date": "2026-12-07",
       "source": "Yahoo Finance daily close (delayed)"
     },
     "COKE": {
-      "value": 220.764999,
+      "value": 222.490005,
       "date": "2026-12-07",
       "source": "Yahoo Finance daily close (delayed)"
     },
     "VRIG": {
-      "value": 25.0236,
+      "value": 25.030001,
       "date": "2026-12-07",
       "source": "Yahoo Finance daily close (delayed)"
     },
@@ -135,94 +135,94 @@
       "source": "Yahoo Finance daily close (delayed)"
     },
     "SPSB": {
-      "value": 29.5471,
+      "value": 29.549999,
       "date": "2026-12-07",
       "source": "Yahoo Finance daily close (delayed)"
     }
   },
   "extended_prices": {
     "VOO": {
-      "value": 663.505005,
+      "value": 662.849976,
       "date": "2026-12-07",
-      "retrieved_at": "2026-12-07T17:16:00+00:00",
+      "retrieved_at": "2026-12-07T18:18:08+00:00",
       "source": "Yahoo Finance 5m delayed intraday (extended where available)"
     },
     "NVDA": {
-      "value": 130.770004,
+      "value": 130.169998,
       "date": "2026-12-07",
-      "retrieved_at": "2026-12-07T17:15:58+00:00",
+      "retrieved_at": "2026-12-07T18:18:08+00:00",
       "source": "Yahoo Finance 5m delayed intraday (extended where available)"
     },
     "KO": {
-      "value": 96.275002,
+      "value": 96.449997,
       "date": "2026-12-07",
-      "retrieved_at": "2026-12-07T17:15:58+00:00",
+      "retrieved_at": "2026-12-07T18:18:09+00:00",
       "source": "Yahoo Finance 5m delayed intraday (extended where available)"
     },
     "SGOV": {
-      "value": 100.480003,
+      "value": 100.474998,
       "date": "2026-12-07",
-      "retrieved_at": "2026-12-07T17:16:03+00:00",
+      "retrieved_at": "2026-12-07T18:18:09+00:00",
       "source": "Yahoo Finance 5m delayed intraday (extended where available)"
     },
     "VRIG": {
-      "value": 25.0236,
+      "value": 25.030001,
       "date": "2026-12-07",
-      "retrieved_at": "2026-12-07T17:14:17+00:00",
+      "retrieved_at": "2026-12-07T18:17:03+00:00",
       "source": "Yahoo Finance 5m delayed intraday (extended where available)"
     },
     "FLRN": {
       "value": 30.719999,
       "date": "2026-12-07",
-      "retrieved_at": "2026-12-07T17:15:32+00:00",
+      "retrieved_at": "2026-12-07T18:17:41+00:00",
       "source": "Yahoo Finance 5m delayed intraday (extended where available)"
     },
     "SPSB": {
-      "value": 29.5471,
+      "value": 29.549999,
       "date": "2026-12-07",
-      "retrieved_at": "2026-12-07T17:14:32+00:00",
+      "retrieved_at": "2026-12-07T18:13:14+00:00",
       "source": "Yahoo Finance 5m delayed intraday (extended where available)"
     },
     "GLDM": {
-      "value": 74.379997,
+      "value": 74.309998,
       "date": "2026-12-07",
-      "retrieved_at": "2026-12-07T17:16:05+00:00",
+      "retrieved_at": "2026-12-07T18:18:05+00:00",
       "source": "Yahoo Finance 5m delayed intraday (extended where available)"
     },
     "IGLD": {
-      "value": 18.059999,
+      "value": 18.049999,
       "date": "2026-12-07",
-      "retrieved_at": "2026-12-07T17:12:05+00:00",
+      "retrieved_at": "2026-12-07T18:18:15+00:00",
       "source": "Yahoo Finance 5m delayed intraday (extended where available)"
     },
     "QQQM": {
-      "value": 265.390015,
+      "value": 265.299988,
       "date": "2026-12-07",
-      "retrieved_at": "2026-12-07T17:16:07+00:00",
+      "retrieved_at": "2026-12-07T18:18:20+00:00",
       "source": "Yahoo Finance 5m delayed intraday (extended where available)"
     },
     "TSLA": {
-      "value": 367.184998,
+      "value": 366.649994,
       "date": "2026-12-07",
-      "retrieved_at": "2026-12-07T17:16:12+00:00",
+      "retrieved_at": "2026-12-07T18:18:21+00:00",
       "source": "Yahoo Finance 5m delayed intraday (extended where available)"
     },
     "AAPL": {
-      "value": 346.480011,
+      "value": 347.25,
       "date": "2026-12-07",
-      "retrieved_at": "2026-12-07T17:16:14+00:00",
+      "retrieved_at": "2026-12-07T18:18:21+00:00",
       "source": "Yahoo Finance 5m delayed intraday (extended where available)"
     },
     "DIS": {
-      "value": 132.190002,
+      "value": 132.089996,
       "date": "2026-12-07",
-      "retrieved_at": "2026-12-07T17:16:07+00:00",
+      "retrieved_at": "2026-12-07T18:18:10+00:00",
       "source": "Yahoo Finance 5m delayed intraday (extended where available)"
     },
     "COKE": {
-      "value": 220.764999,
+      "value": 222.490005,
       "date": "2026-12-07",
-      "retrieved_at": "2026-12-07T17:15:14+00:00",
+      "retrieved_at": "2026-12-07T18:18:21+00:00",
       "source": "Yahoo Finance 5m delayed intraday (extended where available)"
     }
   },
@@ -240,37 +240,37 @@
     "SGOV": {
       "last_distribution": 0.33,
       "date": "2026-11-02",
-      "trailing_yield_pct": 3.3190683722411913,
+      "trailing_yield_pct": 3.319233706279845,
       "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-07T17:16:37+00:00"
+      "retrieved_at": "2026-12-07T18:18:47+00:00"
     },
     "VRIG": {
       "last_distribution": 0.094,
       "date": "2026-11-23",
-      "trailing_yield_pct": 4.479771096085296,
+      "trailing_yield_pct": 4.478625470290633,
       "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-07T17:16:37+00:00"
+      "retrieved_at": "2026-12-07T18:18:47+00:00"
     },
     "FLRN": {
       "last_distribution": 0.115,
       "date": "2026-11-02",
       "trailing_yield_pct": 3.8671876258850135,
       "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-07T17:16:37+00:00"
+      "retrieved_at": "2026-12-07T18:18:47+00:00"
     },
     "SPSB": {
       "last_distribution": 0.112,
       "date": "2026-11-02",
-      "trailing_yield_pct": 4.020699154908604,
+      "trailing_yield_pct": 4.02030470457884,
       "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-07T17:16:38+00:00"
+      "retrieved_at": "2026-12-07T18:18:47+00:00"
     },
     "IGLD": {
       "last_distribution": 0.114,
       "date": "2026-11-02",
-      "trailing_yield_pct": 24.87264811033489,
+      "trailing_yield_pct": 24.886427971547256,
       "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-07T17:16:38+00:00"
+      "retrieved_at": "2026-12-07T18:18:48+00:00"
     }
   },
   "indices": {
@@ -281,28 +281,28 @@
       "change_pct": -5.0708
     },
     "SP500": {
-      "value": 7228.140137,
+      "value": 7225.339844,
       "date": "2026-12-07",
       "source": "Yahoo Finance daily close (delayed)",
-      "change_pct": -0.9442
+      "change_pct": -0.983
     },
     "NASDAQ": {
-      "value": 23832.537109,
+      "value": 23826.826172,
       "date": "2026-12-07",
       "source": "Yahoo Finance daily close (delayed)",
-      "change_pct": -1.4646
+      "change_pct": -1.4882
     },
     "SOX": {
-      "value": 9000.767578,
+      "value": 9002.766602,
       "date": "2026-12-07",
       "source": "Yahoo Finance daily close (delayed)",
-      "change_pct": -3.8634
+      "change_pct": -3.8421
     },
     "DJI": {
-      "value": 50514.011719,
+      "value": 50484.160156,
       "date": "2026-12-07",
       "source": "Yahoo Finance daily close (delayed)",
-      "change_pct": -0.4862
+      "change_pct": -0.545
     }
   },
   "update_status": {
