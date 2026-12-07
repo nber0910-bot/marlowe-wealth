@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-07T06:33:09+00:00",
+  "updated_at": "2026-12-07T08:56:28+00:00",
   "fx": {
-    "value": 32.987,
+    "value": 32.945999,
     "date": "2026-12-07",
     "source": "Yahoo Finance daily close (delayed)"
   },
@@ -32,22 +32,22 @@
       "source": "Yahoo Finance daily close (delayed)"
     },
     "BTC": {
-      "value": 1586827.75968,
+      "value": 1598994.526266,
       "date": "2026-12-07",
       "source": "Coinbase Exchange USD spot · USD/TWD converted",
-      "retrieved_at": "2026-12-07T06:32:59+00:00",
-      "quote_time": "2026-12-07T06:32:57.903494+00:00",
+      "retrieved_at": "2026-12-07T08:56:13+00:00",
+      "quote_time": "2026-12-07T08:56:12.148428+00:00",
       "quote_type": "usd_spot_converted",
       "currency": "TWD",
       "pair": "btc_twd",
-      "usd_price": 48104.64,
-      "usd_twd": 32.987,
+      "usd_price": 48533.8,
+      "usd_twd": 32.945999,
       "fx_date": "2026-12-07",
       "usd_source": "Coinbase Exchange USD spot"
     },
     "YUANTA_NEW": {
-      "value": 125.21,
-      "date": "2026-12-04",
+      "value": 116.31,
+      "date": "2026-12-07",
       "source": "MoneyDJ published fund NAV"
     },
     "YUANTA_DIV": {
@@ -66,16 +66,16 @@
       "source": "富邦投信官方基金淨值 · 107A"
     },
     "ETH": {
-      "value": 49155.57805,
+      "value": 49550.453036,
       "date": "2026-12-07",
       "source": "Coinbase Exchange USD spot · USD/TWD converted",
-      "retrieved_at": "2026-12-07T06:32:59+00:00",
-      "quote_time": "2026-12-07T06:32:58.066697+00:00",
+      "retrieved_at": "2026-12-07T08:56:13+00:00",
+      "quote_time": "2026-12-07T08:56:12.107463+00:00",
       "quote_type": "usd_spot_converted",
       "currency": "TWD",
       "pair": "eth_twd",
-      "usd_price": 1490.15,
-      "usd_twd": 32.987,
+      "usd_price": 1503.99,
+      "usd_twd": 32.945999,
       "fx_date": "2026-12-07",
       "usd_source": "Coinbase Exchange USD spot"
     },
@@ -157,35 +157,35 @@
       "date": "2026-11-02",
       "trailing_yield_pct": 3.31939879248135,
       "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-07T06:33:08+00:00"
+      "retrieved_at": "2026-12-07T08:56:28+00:00"
     },
     "VRIG": {
       "last_distribution": 0.094,
       "date": "2026-11-23",
       "trailing_yield_pct": 4.480415667466027,
       "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-07T06:33:08+00:00"
+      "retrieved_at": "2026-12-07T08:56:28+00:00"
     },
     "FLRN": {
       "last_distribution": 0.115,
       "date": "2026-11-02",
       "trailing_yield_pct": 3.8684468859800347,
       "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-07T06:33:09+00:00"
+      "retrieved_at": "2026-12-07T08:56:28+00:00"
     },
     "SPSB": {
       "last_distribution": 0.112,
       "date": "2026-11-02",
       "trailing_yield_pct": 4.02030470457884,
       "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-07T06:33:09+00:00"
+      "retrieved_at": "2026-12-07T08:56:28+00:00"
     },
     "IGLD": {
       "last_distribution": 0.114,
       "date": "2026-11-02",
       "trailing_yield_pct": 24.70847084708471,
       "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-07T06:33:09+00:00"
+      "retrieved_at": "2026-12-07T08:56:28+00:00"
     }
   },
   "indices": {
