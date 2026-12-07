@@ -1,23 +1,23 @@
 {
-  "updated_at": "2026-12-07T01:30:57+00:00",
+  "updated_at": "2026-12-07T02:13:01+00:00",
   "fx": {
-    "value": 33.063,
+    "value": 32.979,
     "date": "2026-12-07",
     "source": "Yahoo Finance daily close (delayed)"
   },
   "prices": {
     "009816": {
-      "value": 13.63,
+      "value": 13.58,
       "date": "2026-12-07",
       "source": "Yahoo Finance daily close (delayed)"
     },
     "00646": {
-      "value": 75.599998,
+      "value": 75.699997,
       "date": "2026-12-07",
       "source": "Yahoo Finance daily close (delayed)"
     },
     "00713": {
-      "value": 58.599998,
+      "value": 58.650002,
       "date": "2026-12-07",
       "source": "Yahoo Finance daily close (delayed)"
     },
@@ -32,16 +32,16 @@
       "source": "Yahoo Finance daily close (delayed)"
     },
     "BTC": {
-      "value": 1524444.33738,
+      "value": 1546002.09402,
       "date": "2026-12-07",
       "source": "Coinbase Exchange USD spot · USD/TWD converted",
-      "retrieved_at": "2026-12-07T01:30:49+00:00",
-      "quote_time": "2026-12-07T01:30:48.616197+00:00",
+      "retrieved_at": "2026-12-07T02:12:41+00:00",
+      "quote_time": "2026-12-07T02:12:41.189324+00:00",
       "quote_type": "usd_spot_converted",
       "currency": "TWD",
       "pair": "btc_twd",
-      "usd_price": 46107.26,
-      "usd_twd": 33.063,
+      "usd_price": 46878.38,
+      "usd_twd": 32.979,
       "fx_date": "2026-12-07",
       "usd_source": "Coinbase Exchange USD spot"
     },
@@ -66,16 +66,16 @@
       "source": "富邦投信官方基金淨值 · 107A"
     },
     "ETH": {
-      "value": 47271.49362,
+      "value": 47902.32729,
       "date": "2026-12-07",
       "source": "Coinbase Exchange USD spot · USD/TWD converted",
-      "retrieved_at": "2026-12-07T01:30:49+00:00",
-      "quote_time": "2026-12-07T01:30:48.190563+00:00",
+      "retrieved_at": "2026-12-07T02:12:41+00:00",
+      "quote_time": "2026-12-07T02:12:39.432281+00:00",
       "quote_type": "usd_spot_converted",
       "currency": "TWD",
       "pair": "eth_twd",
-      "usd_price": 1429.74,
-      "usd_twd": 33.063,
+      "usd_price": 1452.51,
+      "usd_twd": 32.979,
       "fx_date": "2026-12-07",
       "usd_source": "Coinbase Exchange USD spot"
     },
@@ -123,6 +123,21 @@
       "value": 221.539993,
       "date": "2026-12-04",
       "source": "Yahoo Finance daily close (delayed)"
+    },
+    "VRIG": {
+      "value": 25.02,
+      "date": "2026-12-04",
+      "source": "Yahoo Finance daily close (delayed)"
+    },
+    "FLRN": {
+      "value": 30.709999,
+      "date": "2026-12-04",
+      "source": "Yahoo Finance daily close (delayed)"
+    },
+    "SPSB": {
+      "value": 29.549999,
+      "date": "2026-12-04",
+      "source": "Yahoo Finance daily close (delayed)"
     }
   },
   "extended_prices": {},
@@ -136,12 +151,49 @@
       "2026-12-07": 960
     }
   },
+  "etf_income": {
+    "SGOV": {
+      "last_distribution": 0.33,
+      "date": "2026-11-02",
+      "trailing_yield_pct": 3.31939879248135,
+      "source": "Yahoo Finance cash distributions; not SEC yield",
+      "retrieved_at": "2026-12-07T02:13:00+00:00"
+    },
+    "VRIG": {
+      "last_distribution": 0.094,
+      "date": "2026-11-23",
+      "trailing_yield_pct": 4.480415667466027,
+      "source": "Yahoo Finance cash distributions; not SEC yield",
+      "retrieved_at": "2026-12-07T02:13:00+00:00"
+    },
+    "FLRN": {
+      "last_distribution": 0.115,
+      "date": "2026-11-02",
+      "trailing_yield_pct": 3.8684468859800347,
+      "source": "Yahoo Finance cash distributions; not SEC yield",
+      "retrieved_at": "2026-12-07T02:13:00+00:00"
+    },
+    "SPSB": {
+      "last_distribution": 0.112,
+      "date": "2026-11-02",
+      "trailing_yield_pct": 4.02030470457884,
+      "source": "Yahoo Finance cash distributions; not SEC yield",
+      "retrieved_at": "2026-12-07T02:13:01+00:00"
+    },
+    "IGLD": {
+      "last_distribution": 0.114,
+      "date": "2026-11-02",
+      "trailing_yield_pct": 24.70847084708471,
+      "source": "Yahoo Finance cash distributions; not SEC yield",
+      "retrieved_at": "2026-12-07T02:13:01+00:00"
+    }
+  },
   "indices": {
     "TWII": {
-      "value": 39175.238281,
+      "value": 39172.160156,
       "date": "2026-12-07",
       "source": "Yahoo Finance daily close (delayed)",
-      "change_pct": -4.3654
+      "change_pct": -4.3729
     },
     "SP500": {
       "value": 7297.069824,
@@ -178,6 +230,7 @@
       "COKE",
       "DIS",
       "ETH",
+      "FLRN",
       "FUBON_NASDAQ100",
       "FUBON_SP500",
       "GLDM",
@@ -186,8 +239,10 @@
       "NVDA",
       "QQQM",
       "SGOV",
+      "SPSB",
       "TSLA",
       "VOO",
+      "VRIG",
       "YUANTA_DIV",
       "YUANTA_NEW"
     ],
