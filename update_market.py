@@ -119,6 +119,9 @@ MARKET_SECURITIES = [
     ("NVDA", "NVDA"),
     ("KO", "KO"),
     ("SGOV", "SGOV"),
+    ("VRIG", "VRIG"),
+    ("FLRN", "FLRN"),
+    ("SPSB", "SPSB"),
     ("GLDM", "GLDM"),
     ("IGLD", "IGLD"),
     ("QQQM", "QQQM"),
@@ -129,7 +132,7 @@ MARKET_SECURITIES = [
 ]
 
 extended_prices = {}
-market_calendar = {"tw": {}, "us": {}}
+market_calendar = {k: dict(old.get("market_calendar", {}).get(k, {})) for k in ("tw", "us")}
 try:
     import exchange_calendars as xc
     from zoneinfo import ZoneInfo
@@ -395,6 +398,21 @@ except Exception as exc:
     print("Fund NAV update unavailable:", exc)
 
 
+# Actual cash distributions from Yahoo events; trailing yield is not SEC yield.
+etf_income = dict(old.get("etf_income", {}))
+for symbol in ("SGOV", "VRIG", "FLRN", "SPSB", "IGLD"):
+    try:
+        url = "https://query1.finance.yahoo.com/v8/finance/chart/" + symbol + "?range=1y&interval=1d&events=div"
+        result = json.loads(download(url))["chart"]["result"][0]
+        events = sorted(result.get("events", {}).get("dividends", {}).values(), key=lambda x: x["date"])
+        if events:
+            last = events[-1]
+            total = sum(float(x["amount"]) for x in events)
+            price = prices.get(symbol, {}).get("value")
+            etf_income[symbol] = {"last_distribution": float(last["amount"]), "date": datetime.datetime.fromtimestamp(last["date"], UTC).date().isoformat(), "trailing_yield_pct": total / price * 100 if price else None, "source": "Yahoo Finance cash distributions; not SEC yield", "retrieved_at": iso_utc(utc_now())}
+    except Exception as exc:
+        print("ETF distribution unavailable", symbol, exc)
+
 # Write market.json only. All unknown old keys are retained within prices.
 payload = {
     "updated_at": iso_utc(utc_now()),
@@ -402,6 +420,7 @@ payload = {
     "prices": prices,
     "extended_prices": extended_prices,
     "market_calendar": market_calendar,
+    "etf_income": etf_income,
     "indices": indices,
     "update_status": {
         "successful_ids": sorted(set(successful)),
