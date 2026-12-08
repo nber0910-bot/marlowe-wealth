@@ -7,6 +7,7 @@ This script updates market.json only, never holdings or transactions.
 """
 
 import datetime
+from zoneinfo import ZoneInfo
 import json
 import math
 import pathlib
@@ -129,6 +130,7 @@ MARKET_SECURITIES = [
     ("AAPL", "AAPL"),
     ("DIS", "DIS"),
     ("COKE", "COKE"),
+    ("MCD", "MCD"), ("NKE", "NKE"), ("LOGI", "LOGI"), ("2330", "2330.TW"),
 ]
 
 extended_prices = {}
@@ -400,16 +402,16 @@ except Exception as exc:
 
 # Actual cash distributions from Yahoo events; trailing yield is not SEC yield.
 etf_income = dict(old.get("etf_income", {}))
-for symbol in ("SGOV", "VRIG", "FLRN", "SPSB", "IGLD"):
+for asset_id, symbol in MARKET_SECURITIES:
     try:
-        url = "https://query1.finance.yahoo.com/v8/finance/chart/" + symbol + "?range=1y&interval=1d&events=div"
+        url = "https://query1.finance.yahoo.com/v8/finance/chart/" + urllib.parse.quote(symbol, safe="") + "?range=1y&interval=1d&events=div"
         result = json.loads(download(url))["chart"]["result"][0]
         events = sorted(result.get("events", {}).get("dividends", {}).values(), key=lambda x: x["date"])
         if events:
             last = events[-1]
             total = sum(float(x["amount"]) for x in events)
-            price = prices.get(symbol, {}).get("value")
-            etf_income[symbol] = {"last_distribution": float(last["amount"]), "date": datetime.datetime.fromtimestamp(last["date"], UTC).date().isoformat(), "trailing_yield_pct": total / price * 100 if price else None, "source": "Yahoo Finance cash distributions; not SEC yield", "retrieved_at": iso_utc(utc_now())}
+            price = prices.get(asset_id, {}).get("value")
+            etf_income[asset_id] = {"history": [{"ex_date": datetime.datetime.fromtimestamp(x["date"], UTC).astimezone(ZoneInfo(result.get("meta", {}).get("exchangeTimezoneName", "UTC"))).date().isoformat(), "amount": float(x["amount"])} for x in events],"last_distribution": float(last["amount"]), "date": datetime.datetime.fromtimestamp(last["date"], UTC).date().isoformat(), "trailing_yield_pct": total / price * 100 if price else None, "source": "Yahoo Finance cash distributions; not SEC yield", "retrieved_at": iso_utc(utc_now())}
     except Exception as exc:
         print("ETF distribution unavailable", symbol, exc)
 

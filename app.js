@@ -1,5 +1,5 @@
 'use strict';
-// MONO WEALTH V27.1207.100500 — full valuation coverage and header build version.
+// MONO WEALTH V27.1208.102827 — full valuation coverage and header build version.
 // Never change this storage key: existing holdings and trades live here.
 const KEY='marlowe_wealth_v2', BTC_STALE_HOURS=2;
 // V26.1113.09: monthly budget and reliable add-asset; historical contributions and snapshots visible in calendar; preserved storage.
@@ -124,9 +124,9 @@ function renderBtcStatus(){
 function updateBuildVersion(){
   const heading=document.querySelector('h1');if(!heading||!heading.textContent.includes('WEALTH'))return;
   const small=heading.querySelector('small');
-  if(small)small.textContent='V27.1207.100500';
-  else heading.insertAdjacentHTML('beforeend',' <small>V27.1207.100500</small>');
-  document.title='MONO WEALTH V27.1207.100500';
+  if(small)small.textContent='V27.1208.102827';
+  else heading.insertAdjacentHTML('beforeend',' <small>V27.1208.102827</small>');
+  document.title='MONO WEALTH V27.1208.102827';
 }
 
 function position(a){let q=num(a.qty)||0,c=num(a.cost)||0;const trades=state.trades.filter(t=>t.asset===a.id).sort((x,y)=>String(x.date).localeCompare(String(y.date))||(x.created||0)-(y.created||0));for(const t of trades){const tq=num(t.qty)||0,tp=num(t.price)||0,tf=num(t.fee)||0;if(t.side==='buy'){q+=tq;c+=tq*tp+tf;}else if(t.side==='sell'&&tq<=q+1e-8){const avg=q>0?c/q:0;c-=avg*tq;q-=tq;if(Math.abs(q)<1e-8){q=0;c=0;}}}return {q,c};}
@@ -788,11 +788,11 @@ function installAssetTrend(){byId('miniTrendButton')?.addEventListener('click',(
 function installOverviewRefresh(){
  const btn=byId('overviewRefreshButton');if(!btn)return;
  btn.addEventListener('click',async()=>{
-  btn.disabled=true;btn.textContent='↻ 讀取中';const before=feed.updated_at||'';
+  btn.disabled=true;btn.textContent='…';const before=feed.updated_at||'';
   try{await loadFeed(true);await loadDailyMarketArchive();const after=feed.updated_at||'';
    byId('overviewRefreshNote').textContent=feedError?'行情讀取失敗：'+feedError:after===before?'已檢查：行情檔尚未發布新版本（個別報價可能較舊）':'行情檔更新：'+taiwanTime(after)+'（個別標的日期請見設定）';
   }catch(e){byId('overviewRefreshNote').textContent='讀取失敗：'+e.message;}
-  finally{btn.disabled=false;btn.textContent='↻ 更新';}
+  finally{btn.disabled=false;btn.textContent='↻';}
  });
 }
 
@@ -1082,7 +1082,7 @@ function updateHeroAssetMode(){
 }
 function installSavingsHeroSwitch(){const toggle=()=>{monoHeroMode=({assets:'trend',trend:'goal',goal:'assets'})[monoHeroMode];byId('heroPeriodView').hidden=true;updateHeroAssetMode();renderAssetTrend();};for(const el of [byId('heroModeSwitch'),byId('heroViewTitle')]){el.setAttribute('role','button');el.tabIndex=0;el.addEventListener('click',toggle);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}});}}
 function installAssetDetails(){const grid=byId('assetGrid');const open=e=>{const row=e.target.closest('[data-asset-detail]');if(!row)return;const a=state.assets.find(x=>x.id===row.dataset.assetDetail);if(!a)return;const z=valuation(a),cut=new Date(Date.now()-29*86400000).toISOString().slice(0,10),map=new Map();for(const o of dailyMarketArchive.observations||[]){const p=o.prices?.[a.id];if(validQuote(p)&&dateValid(p.date)&&p.date>=cut)map.set(p.date,Number(p.value));}if(validQuote(z.p)&&dateValid(z.p.date)&&z.p.date>=cut)map.set(z.p.date,Number(z.p.value));const points=[...map].sort((x,y)=>x[0].localeCompare(y[0])),values=points.map(x=>x[1]),lo=Math.min(...values),hi=Math.max(...values);const coords=points.map((x,i)=>`${8+i*304/Math.max(1,points.length-1)},${95-(x[1]-lo)/Math.max(hi-lo,1e-9)*85}`).join(' ');byId('assetDetailBody').innerHTML=`<h2>${safe(a.name)} · 30 日走勢</h2><p>${z.p?money(Number(z.p.value),a.currency):'待報價'} · ${safe(z.p?.date||'')}</p>${points.length>1?`<svg viewBox="0 0 320 105"><polyline points="${coords}" fill="none" stroke="#a5cafa" stroke-width="2.5"/></svg><small>${points[0][0]} ～ ${points.at(-1)[0]} · ${points.length} 筆有效報價</small>`:'<p>歷史報價不足，不補造曲線。</p>'}<p>持有 ${fmtQty(z.q)} · 成本 ${z.costTwd===null?'待確認':money(z.costTwd)}</p><p>損益 ${z.value===null||z.costTwd===null?'待確認':money(z.value-z.costTwd)}</p>`;byId('assetDetailDialog').showModal();};grid.addEventListener('click',open);grid.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){if(e.target.closest('[data-asset-detail]')){e.preventDefault();open(e);}}});}
-// SAVINGS V27.1207.100500: separate ledger, never written to marlowe_wealth_v2.
+// SAVINGS V27.1208.102827: separate ledger, never written to marlowe_wealth_v2.
 const SAVINGS_KEY='mono_wealth_savings_v1';
 function savingsRead(){
   try{const x=JSON.parse(localStorage.getItem(SAVINGS_KEY));return x&&Array.isArray(x.entries)?x.entries:[];}
@@ -1161,7 +1161,7 @@ let lastPoll=Date.now();async function pollMarket(){if(Date.now()-lastPoll<55000
 function marketClock(zone,now){const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(now).map(x=>[x.type,x.value]));return {date:`${p.year}-${p.month}-${p.day}`,day:p.weekday,m:Number(p.hour)*60+Number(p.minute)};}
 function marketOpen(kind,now=new Date()){
  if(kind==='crypto')return true;
- const c=marketClock(kind==='tw'?'Asia/Taipei':'America/New_York',now),cal=feed.market_calendar?.[kind]||{};
+ const c=marketClock(kind==='tw'?'Asia/Taipei':'America/New_York',now),cal={...(window.MONO_CALENDAR?.[kind]||{}),...(feed.market_calendar?.[kind]||{})};
  const session=(date,day)=>Object.prototype.hasOwnProperty.call(cal,date)?cal[date]:['Sat','Sun'].includes(day)?null:undefined;
  const close=session(c.date,c.day);
  if(kind==='tw'){if(c.m<540||c.m>=810||close===null)return false;return close===undefined?null:c.m<close;}
@@ -1172,5 +1172,23 @@ function marketOpen(kind,now=new Date()){
  if(close===undefined)return null;
  return c.m<(close===780?1020:1200);
 }
-function updateMarketLights(){for(const type of ['tw','us','bond','metal','crypto','collection']){const dot=document.querySelector(`[data-asset-type="${type}"] .market-light`);if(!dot)continue;const rows=categoryRows(type);const kinds=type==='crypto'?['crypto']:type==='tw'?['tw']:type==='us'?['us']:[...new Set(rows.map(z=>z.asset.currency==='TWD'?'tw':'us'))];const values=kinds.map(k=>marketOpen(k));const value=values.length&&values.every(v=>v===true)?true:values.length&&values.every(v=>v===false)?false:null;dot.hidden=!rows.length;dot.style.background=value===null?'#94a3b8':value?'#22c55e':'#ef4444';dot.title=value===null?'交易日曆待確認':value?'交易所時段（不代表券商或個別標的可交易）':'休市';}}
+function updateMarketLights(){for(const type of ['tw','us','bond','metal','crypto','collection']){const dot=document.querySelector(`[data-asset-type="${type}"] .market-light`);if(!dot)continue;const rows=categoryRows(type);const kinds=type==='crypto'?['crypto']:type==='tw'?['tw']:type==='us'?['us']:[...new Set(rows.map(z=>z.asset.currency==='TWD'?'tw':'us'))];const values=kinds.map(k=>marketOpen(k));const value=values.length&&values.every(v=>v===true)?true:values.length&&values.every(v=>v===false)?false:null;dot.hidden=!rows.length;dot.style.background=value===null?'#94a3b8':value?'#22c55e':'#ef4444';dot.title=value===null?'交易日曆缺少當日資料或分類包含不同市場':value?'交易所時段（不代表券商或個別標的可交易）':'休市';}}
 setInterval(updateMarketLights,15000);
+
+// Dividend records are informational only; never modify positions, cash or trades.
+const DIV_CATALOG={'00713':'元大台灣高息低波','009816':'凱基台灣TOP50','00646':'元大S&P500','VOO':'Vanguard S&P500','SGOV':'核心防守','VRIG':'高息防守候選','FLRN':'高息防守候選','SPSB':'短期公司債候選','IGLD':'黃金收益候選','NVDA':'輝達','KO':'可口可樂','AAPL':'蘋果','TSLA':'特斯拉','DIS':'迪士尼','SPCX':'標的身分待核實','MCD':'麥當勞','2330':'台積電','NKE':'Nike','LOGI':'羅技'};
+let divMode='upcoming';
+function divRecords(){return Array.isArray(state.dividendReceipts)?state.dividendReceipts:[];}
+function renderDividends(){
+ const records=divRecords(), sum=records.reduce((n,r)=>n+Number(r.netTwd||0),0), held=state.assets.find(a=>a.id==='00713'), eligible=held&&Math.abs(position(held).q-128)<1e-8, event={id:'00713:2026-12-21',asset:'00713',ex:'2026-12-21',amount:160};
+ const pending=!records.some(r=>r.id===event.id)&&eligible;
+ byId('dividendSummary').innerHTML=`<p>累計已確認入帳（TWD）</p><h2>${money(sum)}</h2><p>已知待確認配息 ${pending?money(event.amount):'—'}</p><small>不含未公告或未核對事件；不自動計入資產。</small>`;
+ const body=byId('dividendBody');
+ if(divMode==='upcoming'){body.innerHTML=(pending?`<div class="item"><b>00713 元大台灣高息低波</b><p>預計 ${money(event.amount)} · 券商截圖試算</p><p>除息日 ${event.ex}｜發放日 待公告核對</p><small>每股金額及除息資格待核對；未入帳。</small></div>`:'<p>目前無已核對的待領事件。</p>')+'<p class="hint">其他標的未來公告尚未接通，請以券商或發行商為準。</p>';}
+ else if(divMode==='received'){body.innerHTML=records.map(r=>`<div class="item"><b>${safe(r.asset)} · ${safe(r.date)}</b><p>${money(r.netTwd)} 實際入帳</p></div>`).join('')||'<p>尚無已確認入帳紀錄</p>';body.insertAdjacentHTML('beforeend',`<div class="item"><label>標的<select id="divAsset">${Object.keys(DIV_CATALOG).map(k=>`<option>${safe(k)}</option>`).join('')}</select></label><label>除息日期<input id="divEx" type="date"></label><label>實際入帳日期<input id="divPaid" type="date"></label><label>實際到手台幣（已扣稅費）<input id="divNet" type="number" min="0" step="0.01"></label><button id="divSave">確認入帳</button><small>僅記錄股利；銀行餘額另行核對。</small></div>`);byId('divSave').onclick=()=>{const asset=byId('divAsset').value,ex=byId('divEx').value,date=byId('divPaid').value,netTwd=Number(byId('divNet').value),id=asset+':'+ex;if(!dateValid(ex)||!dateValid(date)||date<ex||date>today()||!(netTwd>0)||!Number.isFinite(netTwd))return alert('請確認日期與實際金額');if(records.some(r=>r.id===id))return alert('此配息已登記');state.dividendReceipts=[...records,{id,asset,ex,date,netTwd}];save();renderDividends();};}
+ else {body.innerHTML=Object.entries(DIV_CATALOG).map(([id,name])=>{const a=state.assets.find(x=>x.id===id),q=a?position(a).q:0,d=feed.etf_income?.[id],history=d?.history||[];return `<details class="item"><summary>${safe(id)} ${safe(name)} · ${q>0?'持有':'觀察'} · ${d?'有歷史配息':id==='TSLA'?'一般無配息':'待核對'}</summary><p>最近每股配息：${d?money(d.last_distribution,id==='2330'||/^00/.test(id)?'TWD':'USD'):'待取得'}</p><p>最近除息日：${safe(d?.date||'待取得')}｜下次發放日：待公告</p>${history.slice().reverse().map(h=>`<p>${safe(h.ex_date)} · ${safe(h.amount)}</p>`).join('')}<small>歷史資料來源 Yahoo Finance；非未來配息公告。</small></details>`;}).join('');}
+}
+byId('dividendOpen').onclick=()=>{document.querySelectorAll('main>section').forEach(s=>s.classList.toggle('hidden',s.id!=='dividends'));renderDividends();window.scrollTo(0,0);};
+byId('dividendBack').onclick=()=>document.querySelector('[data-tab="overview"]').click();
+document.querySelectorAll('[data-div-mode]').forEach(b=>b.onclick=()=>{divMode=b.dataset.divMode;renderDividends();});
+window.addEventListener('wealth:feed-loaded',()=>{if(!byId('dividends').classList.contains('hidden'))renderDividends();});
