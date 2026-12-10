@@ -722,7 +722,7 @@ body.risk-mode #market-risk{padding-top:12px;}
 未估值資產不計入比例。
 </p>
 </div>
-<div class="card"><h2>攻防配置 <small>STRATEGY</small></h2><small>631 新增資金目標｜股票55%・黃金5%・債券30%・銀行10%</small><div class="strategy-bar"><span style="width:55%;background:#bd6655"></span><span style="width:5%;background:#d4af37"></span><span style="width:30%;background:#85b6f8"></span><span style="width:10%;background:#86d7c0"></span></div><small>實際已估值資產（收藏、加密貨幣列風險；黃金列防守）</small><div id="strategyActual"></div></div><div id="monthlyBudgetPanel" class="monthly-budget-card"></div>
+<div class="card"><h2>攻防配置 <small>STRATEGY</small></h2><div id="strategyTarget"><small>631 新增資金目標｜股票55%・黃金5%・債券30%・銀行10%</small><div class="strategy-bar"><span style="width:55%;background:#bd6655"></span><span style="width:5%;background:#d4af37"></span><span style="width:30%;background:#85b6f8"></span><span style="width:10%;background:#86d7c0"></span></div></div><small>實際已估值資產（收藏、加密貨幣列風險；黃金列防守）</small><div id="strategyActual"></div></div><div id="monthlyBudgetPanel" class="monthly-budget-card"></div><div id="decemberDecisionPanel" class="monthly-budget-card" hidden></div>
 
 <div class="card" style="display:none">
 <h2>估值覆蓋</h2>
@@ -985,12 +985,12 @@ BTC/TWD 請輸入一枚 BTC 的台幣價格。
 <button data-tab="settings">設定</button>
 </nav>
 
-<script src="market-calendar.js?v=271208102827"></script>
-<script src="app.js?v=271208102827"></script>
+<script src="market-calendar.js?v=271210100000"></script>
+<script src="app.js?v=271210100000"></script>
 <script src="risk.js?v=261121201500"></script>
 <script>
 if('serviceWorker' in navigator){
-  navigator.serviceWorker.register('./sw.js?v=271208102827');
+  navigator.serviceWorker.register('./sw.js?v=271210100000');
 }
 </script>
 <dialog id="assetDetailDialog"><button type="button" onclick="this.closest('dialog').close()">返回</button><div id="assetDetailBody"></div></dialog></body>

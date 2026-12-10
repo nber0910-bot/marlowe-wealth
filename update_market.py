@@ -120,6 +120,8 @@ MARKET_SECURITIES = [
     ("NVDA", "NVDA"),
     ("KO", "KO"),
     ("SGOV", "SGOV"),
+    ("PAAA", "PAAA"),
+    ("IAUM", "IAUM"),
     ("VRIG", "VRIG"),
     ("FLRN", "FLRN"),
     ("SPSB", "SPSB"),
