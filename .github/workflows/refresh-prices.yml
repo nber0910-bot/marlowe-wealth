@@ -7,6 +7,8 @@ on:
     # Every hour at minute 17 (UTC)
     # Taiwan time: 01:17, 02:17 ... 00:17
     - cron: '17 * * * *'
+    # Additional target at 20:00 Asia/Taipei (12:00 UTC).
+    - cron: '0 12 * * *'
 
 permissions:
   contents: write
