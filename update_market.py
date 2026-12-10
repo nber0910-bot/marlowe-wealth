@@ -121,6 +121,7 @@ MARKET_SECURITIES = [
     ("KO", "KO"),
     ("SGOV", "SGOV"),
     ("PAAA", "PAAA"),
+    ("SPHY", "SPHY"),
     ("IAUM", "IAUM"),
     ("VRIG", "VRIG"),
     ("FLRN", "FLRN"),
