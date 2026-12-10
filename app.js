@@ -1,5 +1,5 @@
 'use strict';
-// MONO WEALTH V27.1211.012000 — full valuation coverage and header build version.
+// MONO WEALTH V27.1211.021500 — full valuation coverage and header build version.
 // Never change this storage key: existing holdings and trades live here.
 const KEY='marlowe_wealth_v2', BTC_STALE_HOURS=2;
 // V26.1113.09: monthly budget and reliable add-asset; historical contributions and snapshots visible in calendar; preserved storage.
@@ -213,9 +213,9 @@ function renderBtcStatus(){
 function updateBuildVersion(){
   const heading=document.querySelector('h1');if(!heading||!heading.textContent.includes('WEALTH'))return;
   const small=heading.querySelector('small');
-  if(small)small.textContent='V27.1211.012000';
-  else heading.insertAdjacentHTML('beforeend',' <small>V27.1211.012000</small>');
-  document.title='MONO WEALTH V27.1211.012000';
+  if(small)small.textContent='V27.1211.021500';
+  else heading.insertAdjacentHTML('beforeend',' <small>V27.1211.021500</small>');
+  document.title='MONO WEALTH V27.1211.021500';
 }
 
 function position(a){let q=num(a.qty)||0,c=num(a.cost)||0;const trades=state.trades.filter(t=>t.asset===a.id).sort((x,y)=>String(x.date).localeCompare(String(y.date))||(x.created||0)-(y.created||0));for(const t of trades){const tq=num(t.qty)||0,tp=num(t.price)||0,tf=num(t.fee)||0;if(t.side==='buy'){q+=tq;c+=tq*tp+tf;}else if(t.side==='sell'&&tq<=q+1e-8){const avg=q>0?c/q:0;c-=avg*tq;q-=tq;if(Math.abs(q)<1e-8){q=0;c=0;}}}return {q,c};}
@@ -868,7 +868,7 @@ function render(){
     ${a.id==='BTC'&&held?`<p class="hint">${safe(btcQuoteStatus().detail)}</p>`:''}
     ${a.id==='ETH'&&held&&!quoteOk?'<p class="hint">ETH/TWD 尚無有效報價，請檢查 market.json 是否提供 ETH 行情，或在下方輸入手動參考價。</p>':''}
   </div>`;
-}).join('');byId('holdlist').innerHTML=state.assets.filter(a=>position(a).q>0||!DEFENSIVE_ETFS[a.id]).map(a=>{const z=valuation(a),n=estimatedTrades(a.id).length,s=a.id==='BTC'?btcQuoteStatus():null;return `<div class="item"><div class="between"><b>${safe(a.name)}</b><small>${safe(CATEGORY_INFO[a.type]?.name||a.type)}${n?' · 🟡 含預估 '+n+' 筆':''}</small></div><p class="muted">${safe(a.id)} · ${a.type==='crypto'?z.q.toFixed(8):z.q.toFixed(5)} 單位 · 成本 ${money(z.c,a.currency)}</p><div class="between"><b>${money(z.value)}</b><small>${z.value!==null&&z.costTwd!==null?money(z.value-z.costTwd):'損益待確認'}</small></div><small>${z.p?'報價 '+safe(z.p.automatic?taiwanTime(z.p.retrieved_at):z.p.date||'未知'):'尚未取得價格'} · ${a.verified?'已核對':'期初成本待核對'}${n?' · 預估持倉非券商正式股數':''}</small>${s?`<p class="hint ${s.stale?'negative':'positive'}">${safe(s.label)}</p>`:''}<details><summary>校正期初持倉</summary><label>期初數量<input type="number" step="any" id="q-${safe(a.id)}" value="${a.qty}"></label><label>期初總成本（${a.currency}）<input type="number" step="any" id="c-${safe(a.id)}" value="${a.cost}"></label><button onclick="updateBase('${safe(a.id)}')">儲存校正</button><p class="hint">此處只改期初基準，不會清除後續交易。</p></details></div>`;}).join('');for(const id of ['tradeasset','manualasset']){const el=byId(id),selected=el.value;el.innerHTML=state.assets.map(a=>`<option value="${safe(a.id)}">${safe(a.name)}</option>`).join('');if(state.assets.some(a=>a.id===selected))el.value=selected;}{const stamp=Math.max(Date.parse(feed.updated_at)||0,lastSupplementalRefresh);byId('heroUpdatedAt').textContent=stamp?taiwanTime(new Date(stamp).toISOString()):'尚未更新';}byId('feeddate').textContent=feed.updated_at?'行情檔更新：'+taiwanTime(feed.updated_at):'尚未取得自動行情';byId('feedstatus').textContent=feedError?'行情讀取失敗':feed.updated_at?('行情檔已讀取'+(feed.update_status?.failed_ids?.length?'・'+feed.update_status.failed_ids.length+' 檔更新失敗':'・逐檔核對日期')):'行情未就緒';updateEstimatePreview();renderPendingSummary();renderHistory();renderHistoricalArchive();renderCalendar();renderMonthlyBudget();renderTradeLedger();renderSettlementPlanner();}
+}).join('');byId('holdlist').innerHTML=state.assets.filter(a=>position(a).q>0||!DEFENSIVE_ETFS[a.id]).map(a=>{const z=valuation(a),n=estimatedTrades(a.id).length,s=a.id==='BTC'?btcQuoteStatus():null;return `<div class="item"><div class="between"><b>${safe(a.name)}</b><small>${safe(CATEGORY_INFO[a.type]?.name||a.type)}${n?' · 🟡 含預估 '+n+' 筆':''}</small></div><p class="muted">${safe(a.id)} · ${a.type==='crypto'?z.q.toFixed(8):z.q.toFixed(5)} 單位 · 成本 ${money(z.c,a.currency)}</p><div class="between"><b>${money(z.value)}</b><small>${z.value!==null&&z.costTwd!==null?money(z.value-z.costTwd):'損益待確認'}</small></div><small>${z.p?'報價 '+safe(z.p.automatic?taiwanTime(z.p.retrieved_at):z.p.date||'未知'):'尚未取得價格'} · ${a.verified?'已核對':'期初成本待核對'}${n?' · 預估持倉非券商正式股數':''}</small>${s?`<p class="hint ${s.stale?'negative':'positive'}">${safe(s.label)}</p>`:''}<details><summary>校正期初持倉</summary><label>期初數量<input type="number" step="any" id="q-${safe(a.id)}" value="${a.qty}"></label><label>期初總成本（${a.currency}）<input type="number" step="any" id="c-${safe(a.id)}" value="${a.cost}"></label><button onclick="updateBase('${safe(a.id)}')">儲存校正</button><p class="hint">此處只改期初基準，不會清除後續交易。</p></details></div>`;}).join('');for(const id of ['tradeasset','manualasset']){const el=byId(id),selected=el.value;el.innerHTML=state.assets.map(a=>`<option value="${safe(a.id)}">${safe(a.name)}</option>`).join('');if(state.assets.some(a=>a.id===selected))el.value=selected;}{const stamp=Math.max(Date.parse(feed.updated_at)||0,lastSupplementalRefresh);byId('heroUpdatedAt').textContent=stamp?taiwanTime(new Date(stamp).toISOString()):'尚未更新';}byId('feeddate').textContent=feed.updated_at?'行情檔更新：'+taiwanTime(feed.updated_at):'尚未取得自動行情';byId('feedstatus').textContent=feedError?'行情讀取失敗':feed.updated_at?('行情檔已讀取'+(feed.update_status?.failed_ids?.length?'・'+feed.update_status.failed_ids.length+' 檔更新失敗':'・逐檔核對日期')):'行情未就緒';updateEstimatePreview();renderPendingSummary();renderHistory();renderHistoricalArchive();renderCalendar();renderMonthlyBudget();renderTradeLedger();}
 function updateBase(id){const a=state.assets.find(x=>x.id===id),q=num(byId('q-'+id)?.value),c=num(byId('c-'+id)?.value);if(!a||!Number.isFinite(q)||q<0||!Number.isFinite(c)||c<0)return alert('請填入有效數值');a.qty=q;a.cost=c;a.verified=true;save();render();}
 function showAddAsset(){byId('assetform').classList.toggle('hidden');}
 
@@ -933,39 +933,6 @@ function installOverviewRefresh(){
  });
 }
 
-// Settlement planner is a separate cash-flow ledger. It never changes assets or trades.
-function settlementItems(){if(!Array.isArray(state.settlementItems))state.settlementItems=[];return state.settlementItems;}
-function installSettlementPlanner(){
- const overview=byId('overview');if(!overview||byId('settlementPlanner'))return;
- const card=document.createElement('div');card.className='card';card.id='settlementPlanner';
- card.innerHTML=`<details class="settlement-fold"><summary>🏦 交割資金管理 <span id="settleSummaryCompact">點擊查看交割與現金</span></summary><div class="settlement-fold-body"><p class="hint">重要：台股一般為 T+2 交割；實際扣款日與金額請以券商為準。此處是資金提醒，不會重複計入投資成本。</p>
- <div class="settle-summary"><div><small>未結清交割款</small><strong id="settleUnpaid">—</strong></div><div><small>預計可用現金</small><strong id="settleCashValue">—</strong></div><div><small>預估資金缺口</small><strong id="settleShortfall">—</strong></div></div>
- <label>交割專用可用現金（TWD）<input id="settleCash" type="number" min="0" step="0.01" inputmode="decimal" placeholder="輸入已可用的交割帳戶餘額"></label>
- <button type="button" id="settleSaveCash">更新可用現金</button>
- <details><summary>＋ 新增交割款提醒（不新增股票交易）</summary>
- <label>標的／備註<input id="settleName" placeholder="例如 00713 或 KO"></label>
- <label>預計扣款日期<input id="settleDate" type="date"></label>
- <label>應付金額（新台幣）<input id="settleAmount" type="number" min="0.01" step="0.01" inputmode="decimal"></label>
- <button type="button" id="settleAdd">新增交割提醒</button></details>
- <div id="settleEntries"></div>
- <p class="hint">交割紀錄需要自行確認「已繳款」。現金欄位不會自動扣款，也不會影響總資產；請以銀行與券商餘額為準。</p></div></details>`;
- const portfolio=byId('assetGrid');(portfolio||byId('valuationHero'))?.after(card);
- byId('settleCash').value=state.settlementCash??'';
- byId('settleDate').value=twDate();
- byId('settleSaveCash').addEventListener('click',()=>{const v=byId('settleCash').value.trim();if(v!==''&&(!Number.isFinite(Number(v))||Number(v)<0))return alert('請輸入正確現金金額');state.settlementCash=v===''?null:Number(v);save();renderSettlementPlanner();});
- byId('settleAdd').addEventListener('click',()=>{const name=byId('settleName').value.trim(),date=byId('settleDate').value,amount=Number(byId('settleAmount').value);if(!name||!dateValid(date)||!Number.isFinite(amount)||amount<=0)return alert('請填標的、扣款日期與正確金額');settlementItems().push({id:'s'+Date.now()+'-'+Math.random().toString(36).slice(2,7),name,date,amount,paid:false});save();byId('settleName').value='';byId('settleAmount').value='';renderSettlementPlanner();});
- renderSettlementPlanner();
-}
-function renderSettlementPlanner(){if(!byId('settlementPlanner'))return;const items=settlementItems(),open=items.filter(x=>!x.paid),sum=open.reduce((v,x)=>v+Number(x.amount||0),0),cash=state.settlementCash;
- byId('settleUnpaid').textContent=money(sum);const compact=byId('settleSummaryCompact');if(compact)compact.textContent=sum>0?'待交割 '+money(sum):'目前無待交割款';
- byId('settleCashValue').textContent=cash===null||cash===undefined?'待輸入':money(Number(cash));
- const short= cash===null||cash===undefined?null:Math.max(0,sum-Number(cash));
- byId('settleShortfall').textContent=short===null?'待計算':money(short);
- byId('settleShortfall').style.color=short>0?'#ff7d8d':'#8bd9b9';
- byId('settleEntries').innerHTML=items.length?items.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(x=>`<div class="settle-entry"><div><b>${safe(x.name)}</b><small>${safe(x.date)} · ${x.paid?'已繳款':'待交割'}</small></div><b>${money(Number(x.amount))}</b><button type="button" data-settle-paid="${safe(x.id)}">${x.paid?'改回待繳':'標記已繳'}</button><button type="button" data-settle-remove="${safe(x.id)}">刪除</button></div>`).join(''):'<p class="hint">尚無交割提醒。請依券商已成交訂單新增待付款項。</p>';
- byId('settleEntries').querySelectorAll('[data-settle-paid]').forEach(b=>b.addEventListener('click',()=>{const x=items.find(x=>x.id===b.dataset.settlePaid);if(!x)return;x.paid=!x.paid;save();renderSettlementPlanner();}));
- byId('settleEntries').querySelectorAll('[data-settle-remove]').forEach(b=>b.addEventListener('click',()=>{if(!confirm('確定刪除這筆交割提醒？不會刪除股票交易。'))return;state.settlementItems=items.filter(x=>x.id!==b.dataset.settleRemove);save();renderSettlementPlanner();}));
-}
 function installEthSetup(){
   const section=byId('trade');if(!section||byId('ethSetupPanel'))return;
   const panel=document.createElement('div');panel.className='card';panel.id='ethSetupPanel';
@@ -1219,7 +1186,7 @@ function updateHeroAssetMode(){
 }
 function installSavingsHeroSwitch(){const toggle=()=>{monoHeroMode=({assets:'trend',trend:'goal',goal:'assets'})[monoHeroMode];byId('heroPeriodView').hidden=true;updateHeroAssetMode();renderAssetTrend();};for(const el of [byId('heroModeSwitch'),byId('heroViewTitle')]){el.setAttribute('role','button');el.tabIndex=0;el.addEventListener('click',toggle);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}});}}
 function installAssetDetails(){const grid=byId('assetGrid');const open=e=>{const row=e.target.closest('[data-asset-detail]');if(!row)return;const a=state.assets.find(x=>x.id===row.dataset.assetDetail);if(!a)return;const z=valuation(a),cut=new Date(Date.now()-29*86400000).toISOString().slice(0,10),map=new Map();for(const o of dailyMarketArchive.observations||[]){const p=o.prices?.[a.id];if(validQuote(p)&&dateValid(p.date)&&p.date>=cut)map.set(p.date,Number(p.value));}if(validQuote(z.p)&&dateValid(z.p.date)&&z.p.date>=cut)map.set(z.p.date,Number(z.p.value));const points=[...map].sort((x,y)=>x[0].localeCompare(y[0])),values=points.map(x=>x[1]),lo=Math.min(...values),hi=Math.max(...values);const coords=points.map((x,i)=>`${8+i*304/Math.max(1,points.length-1)},${95-(x[1]-lo)/Math.max(hi-lo,1e-9)*85}`).join(' ');byId('assetDetailBody').innerHTML=`<h2>${safe(a.name)} · 30 日走勢</h2><p>${z.p?money(Number(z.p.value),a.currency):'待報價'} · ${safe(z.p?.date||'')}</p>${points.length>1?`<svg viewBox="0 0 320 105"><polyline points="${coords}" fill="none" stroke="#a5cafa" stroke-width="2.5"/></svg><small>${points[0][0]} ～ ${points.at(-1)[0]} · ${points.length} 筆有效報價</small>`:'<p>歷史報價不足，不補造曲線。</p>'}<p>持有 ${fmtQty(z.q)} · 成本 ${z.costTwd===null?'待確認':money(z.costTwd)}</p><p>損益 ${z.value===null||z.costTwd===null?'待確認':money(z.value-z.costTwd)}</p>`;byId('assetDetailDialog').showModal();};grid.addEventListener('click',open);grid.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){if(e.target.closest('[data-asset-detail]')){e.preventDefault();open(e);}}});}
-// SAVINGS V27.1211.012000: separate ledger, never written to marlowe_wealth_v2.
+// SAVINGS V27.1211.021500: separate ledger, never written to marlowe_wealth_v2.
 const SAVINGS_KEY='mono_wealth_savings_v1';
 function savingsRead(){
   try{const x=JSON.parse(localStorage.getItem(SAVINGS_KEY));return x&&Array.isArray(x.entries)?x.entries:[];}
@@ -1313,7 +1280,7 @@ function installAllocation(){byId('incomeDate').value=twDate();byId('bankDate').
 
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('main>section').forEach(s=>s.classList.toggle('hidden',s.id!==b.dataset.tab));document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));window.scrollTo(0,0);}));
 byId('tradedate').value=today();byId('manualdate').value=today();
-try{updateBuildVersion();installReliableAddAsset();installTradeLedger();installEthSetup();installOverviewRefresh();installAssetTrend();installSettlementPlanner();installEstimatedUI();installSavingsHeroSwitch();installAssetDetails();for(const id of ['estimateFx','estimatePrice'])byId(id)?.addEventListener('input',e=>{e.target.dataset.userEdited='1';});installAssetCardInteractions();installAllocation();const sortEl=byId('portfolioSort');sortEl.value=state.portfolioSort||'default';if(!sortEl.value)sortEl.value='default';sortEl.addEventListener('change',()=>{state.portfolioSort=sortEl.value;save();renderCategoryDetails({});});installCompactPortfolioSort();installCalendar();installHistoryFilters();render();loadHistoricalArchive();loadCalendarBackup();loadDailyMarketArchive();loadFeed();}catch(e){byId('feedstatus').textContent='程式錯誤：'+e.message;alert('WEALTH 啟動失敗：'+e.message);}
+try{updateBuildVersion();installReliableAddAsset();installTradeLedger();installEthSetup();installOverviewRefresh();installAssetTrend();installEstimatedUI();installSavingsHeroSwitch();installAssetDetails();for(const id of ['estimateFx','estimatePrice'])byId(id)?.addEventListener('input',e=>{e.target.dataset.userEdited='1';});installAssetCardInteractions();installAllocation();const sortEl=byId('portfolioSort');sortEl.value=state.portfolioSort||'default';if(!sortEl.value)sortEl.value='default';sortEl.addEventListener('change',()=>{state.portfolioSort=sortEl.value;save();renderCategoryDetails({});});installCompactPortfolioSort();installCalendar();installHistoryFilters();render();loadHistoricalArchive();loadCalendarBackup();loadDailyMarketArchive();loadFeed();}catch(e){byId('feedstatus').textContent='程式錯誤：'+e.message;alert('WEALTH 啟動失敗：'+e.message);}
 
 /* MARKET RISK toggle: tapping active Overview enters risk mode. */
 (function(){const btn=document.querySelector('[data-tab="overview"]');if(!btn)return;let risk=false;const setRisk=on=>{risk=on;document.body.classList.toggle('risk-mode',on);document.querySelectorAll('main>section').forEach(s=>s.classList.toggle('hidden',s.id!==(on?'market-risk':'overview')));if(on&&window.loadMarketRisk)window.loadMarketRisk();window.scrollTo(0,0);};btn.addEventListener('click',function(e){if(risk){e.stopImmediatePropagation();setRisk(false);return;}if(btn.classList.contains('active')&&!document.getElementById('overview').classList.contains('hidden')){e.stopImmediatePropagation();setRisk(true);}},true);document.querySelectorAll('[data-tab]:not([data-tab="overview"])').forEach(b=>b.addEventListener('click',()=>{risk=false;document.body.classList.remove('risk-mode')},true));})();

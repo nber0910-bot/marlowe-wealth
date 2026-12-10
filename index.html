@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#10151f">
 <link rel="manifest" href="manifest.webmanifest">
-<title>MONO WEALTH V27.1211.012000</title>
+<title>MONO WEALTH V27.1211.021500</title>
 <style>
 :root{
   font-family:-apple-system,BlinkMacSystemFont,'Noto Sans TC',sans-serif;
@@ -376,14 +376,6 @@ body{background:#0d0e12}
 #calendarCoveragePanel{background:#18191e!important;border-color:#303139!important}
 @media(max-width:390px){#pnlCalendarCard .calendar-grid{gap:3px}#pnlCalendarCard .calendar-cell{min-height:57px!important}.period-metric small{font-size:10px}}
 
-#settlementPlanner{margin:16px 0;border-color:#486482}
-.settle-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:14px 0}
-.settle-summary>div{padding:12px 8px;background:#1c2533;border-radius:12px;min-width:0}
-.settle-summary small{display:block;font-size:11px;color:#a6b7cd;margin-bottom:8px}
-.settle-summary strong{font-size:clamp(13px,3.4vw,19px);overflow-wrap:anywhere}
-.settle-entry{display:flex;flex-wrap:wrap;align-items:center;gap:8px;border-top:1px solid #34465e;padding:12px 0}
-.settle-entry>div{flex:1;min-width:90px}.settle-entry small{display:block;color:#a6b7cd}
-.settle-entry button{padding:7px 10px;font-size:12px}
 
 /* V26.1119: long-form grouped portfolio, compact refresh, index marquee */
 .market-ticker{height:44px;overflow:hidden;background:#10141c;border-bottom:1px solid #2a2e38;white-space:nowrap;display:flex;align-items:center;color:#dce4f0;font-size:13px;padding:0 14px;position:relative}
@@ -418,7 +410,6 @@ body{background:#0d0e12}
 .portfolio-position .position-pnl.positive b,.portfolio-position .position-pnl.positive small{color:#ff747e}
 .portfolio-position .position-pnl.negative b,.portfolio-position .position-pnl.negative small{color:#63c895}
 .portfolio-disclaimer{color:#8997a9;font-size:10px;line-height:1.7;padding:0 12px 12px}
-#settlementPlanner{border-color:#42536b}
 #valuationHero{padding:17px}
 @media(max-width:390px){.portfolio-position{padding:10px 8px}.portfolio-position b{font-size:11px}.portfolio-table-head{padding:10px 8px}.category-totals b{font-size:11px}}
 
@@ -490,7 +481,7 @@ main>header{margin:4px 0 12px}main>header h1{font-size:18px;margin:0;letter-spac
 @media(max-width:390px){#assetGrid .category-totals{gap:3px}#assetGrid .category-totals b,#assetGrid .category-totals span{font-size:9px}#assetGrid .asset-heading{padding:7px 5px}#assetGrid .portfolio-position{padding:6px 5px}.hero-summary strong{font-size:15px}}
 
 
-/* V26.1121.110000 — compact trend and settlement, Taiwan red-up green-down */
+/* V26.1121.110000 — compact trend, Taiwan red-up green-down */
 #assetTrendCard{margin:10px 0!important;padding:12px 13px!important;min-height:0!important;overflow:hidden}
 #assetTrendCard .trend-compact-title{align-items:center}
 #assetTrendCard .trend-count{font-size:10px;color:#aabbd0}
@@ -502,12 +493,6 @@ main>header{margin:4px 0 12px}main>header h1{font-size:18px;margin:0;letter-spac
 #assetTrendCard .trend-controls button{font-size:10px;padding:5px 7px;border-radius:7px;background:#1b293c;border:1px solid #3c4c62;color:#a9bdd7}
 #assetTrendCard .trend-controls button.selected{background:#a5cafa;color:#102036;border-color:#a5cafa;font-weight:700}
 #assetTrendCard .trend-empty{font-size:12px;color:#a8bad0;min-height:55px;display:flex;align-items:center}
-#settlementPlanner{padding:0!important;margin:10px 0!important;background:#111b29!important;border:1px solid #33465f!important;border-radius:14px!important}
-#settlementPlanner .settlement-fold>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 14px;cursor:pointer;font-size:13px;font-weight:650;color:#e7f0ff}
-#settlementPlanner .settlement-fold>summary::-webkit-details-marker{display:none}
-#settlementPlanner #settleSummaryCompact{font-size:11px;font-weight:400;color:#a5b9d0;text-align:right}
-#settlementPlanner .settlement-fold-body{padding:0 14px 14px}
-#settlementPlanner .settlement-fold-body .hint{font-size:11px}
 
 
 /* V26.1120.130000 — repair chart height and restore allocation */
@@ -997,11 +982,11 @@ BTC/TWD 請輸入一枚 BTC 的台幣價格。
 </nav>
 
 <script src="market-calendar.js?v=271210100000"></script>
-<script src="app.js?v=271211012000"></script>
+<script src="app.js?v=271211021500"></script>
 <script src="risk.js?v=261121201500"></script>
 <script>
 if('serviceWorker' in navigator){
-  navigator.serviceWorker.register('./sw.js?v=271211012000');
+  navigator.serviceWorker.register('./sw.js?v=271211021500');
 }
 </script>
 <dialog id="assetDetailDialog"><button type="button" onclick="this.closest('dialog').close()">返回</button><div id="assetDetailBody"></div></dialog></body>
