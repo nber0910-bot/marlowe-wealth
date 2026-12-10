@@ -1,5 +1,5 @@
 'use strict';
-// MONO WEALTH V27.1210.100000 — full valuation coverage and header build version.
+// MONO WEALTH V27.1210.233500 — full valuation coverage and header build version.
 // Never change this storage key: existing holdings and trades live here.
 const KEY='marlowe_wealth_v2', BTC_STALE_HOURS=2;
 // V26.1113.09: monthly budget and reliable add-asset; historical contributions and snapshots visible in calendar; preserved storage.
@@ -124,9 +124,9 @@ function renderBtcStatus(){
 function updateBuildVersion(){
   const heading=document.querySelector('h1');if(!heading||!heading.textContent.includes('WEALTH'))return;
   const small=heading.querySelector('small');
-  if(small)small.textContent='V27.1210.100000';
-  else heading.insertAdjacentHTML('beforeend',' <small>V27.1210.100000</small>');
-  document.title='MONO WEALTH V27.1210.100000';
+  if(small)small.textContent='V27.1210.233500';
+  else heading.insertAdjacentHTML('beforeend',' <small>V27.1210.233500</small>');
+  document.title='MONO WEALTH V27.1210.233500';
 }
 
 function position(a){let q=num(a.qty)||0,c=num(a.cost)||0;const trades=state.trades.filter(t=>t.asset===a.id).sort((x,y)=>String(x.date).localeCompare(String(y.date))||(x.created||0)-(y.created||0));for(const t of trades){const tq=num(t.qty)||0,tp=num(t.price)||0,tf=num(t.fee)||0;if(t.side==='buy'){q+=tq;c+=tq*tp+tf;}else if(t.side==='sell'&&tq<=q+1e-8){const avg=q>0?c/q:0;c-=avg*tq;q-=tq;if(Math.abs(q)<1e-8){q=0;c=0;}}}return {q,c};}
@@ -150,7 +150,7 @@ function renderCategoryDetails(totals){
   const count=byId(type+'count');if(count)count.textContent='('+rows.length+')';
   const categoryPnl=rows.reduce((s,z)=>s+(z.pnl??0),0);
   const hasUnknown=rows.some(z=>z.pnl===null);
-  const p=byId(type+'pnl');if(p){p.textContent=hasUnknown?'部分損益待確認':(categoryPnl>=0?'+':'')+money(categoryPnl);p.className=hasUnknown?'muted':categoryPnl<0?'negative':'positive';}
+  const p=byId(type+'pnl');if(p){p.textContent=hasUnknown?(rows.some(z=>z.pnl!==null)?'部分 '+(categoryPnl>=0?'+':'')+money(categoryPnl):'損益待確認'):(categoryPnl>=0?'+':'')+money(categoryPnl);p.className=hasUnknown?'muted':categoryPnl<0?'negative':'positive';}
   el.innerHTML=rows.length?rows.map(z=>{
    const a=z.asset,pct=z.pnl!==null&&z.costTwd>0?z.pnl/z.costTwd*100:null;
    const n=z.q<1?fmtQty(z.q):new Intl.NumberFormat('zh-TW',{maximumFractionDigits:6}).format(z.q);
@@ -709,7 +709,28 @@ async function loadHistoricalArchive(){
 }
 function installHistoryFilters(){for(const id of ['recordYearFilter','recordMonthFilter','recordTypeFilter'])byId(id)?.addEventListener('change',renderHistory);}
 
-function render(){ensureSgov();migrateCategories();const totals={tw:0,us:0,bond:0,fund:0,crypto:0},counts={tw:0,us:0,bond:0,fund:0,crypto:0};let v=0,c=0,covered=0,all=0;for(const a of state.assets){const z=valuation(a);if(z.q<=0)continue;all++;if(z.value!==null){totals[a.type]=(totals[a.type]||0)+z.value;counts[a.type]=(counts[a.type]||0)+1;v+=z.value;covered++;if(z.costTwd!==null)c+=z.costTwd;}}totals.bank=bankBalance();window.monoInvestmentValue=v;window.monoTotalValue=v+totals.bank;window.monoInvestmentCovered=covered;updateHeroAssetMode();byId('pnl').textContent=covered===all&&all>0&&state.assets.filter(a=>position(a).q>0).every(a=>fixedCost(a)!==null)&&c>0?'可估值部位未實現損益 '+money(v-c)+'（'+((v/c-1)*100).toFixed(2)+'%）':'損益待確認';byId('pnl').className=covered&&v-c<0?'negative':'positive';const hp=byId('heroPnlValue'),hr=byId('heroReturn'),hc=byId('heroCost');if(hp){hp.textContent=covered===all&&all>0&&state.assets.filter(a=>position(a).q>0).every(a=>fixedCost(a)!==null)&&c>0?money(v-c):'待確認';hp.style.color=v-c<0?'#63c895':'#ff747e';}if(hr){hr.textContent=covered===all&&all>0&&state.assets.filter(a=>position(a).q>0).every(a=>fixedCost(a)!==null)&&c>0?((v/c-1)*100).toFixed(2)+'%':'—';hr.style.color=v-c<0?'#63c895':'#ff747e';}if(hc){const costs=state.assets.filter(a=>position(a).q>0).map(fixedCost);hc.textContent=costs.every(x=>x!==null)?money(costs.reduce((a,b)=>a+b,0)):"待確認";}const estCount=state.trades.filter(t=>t.estimated).length;byId('coverage').textContent=`已估值 ${covered}/${all} 檔持有標的（零持倉不計入）；未估值部位不計入總額。美元成本以實際台幣交割款或成交匯率固定換算；缺少成本者待確認。加密貨幣成本暫估。`+(estCount?` 有 ${estCount} 筆預估入庫，股數及損益可能變動。`:'');for(const type of CATEGORY_ORDER.filter(t=>t!=='bank'))byId(type+'total').textContent=counts[type]?money(totals[type]):categoryRows(type).length?'待估值':money(0);byId('count').textContent=covered+' / '+all;byId('progresslabel').textContent=covered?`${((v+totals.bank)/300000*100).toFixed(1)}%（部分估值${estCount?'・含預估':''}）`:'—';byId('progress').style.width=Math.max(0,Math.min(100,(v+totals.bank)/300000*100))+'%';renderCategoryDetails(totals);updateMarketLights();renderMarketTicker();renderAssetTrend();renderAllocation(totals);renderStrategy(totals);renderDecemberDecision();renderIncomeHistory();renderBtcStatus();renderPeriodMetrics();byId('marketinfo').innerHTML=state.assets.map(a=>{
+function render(){
+ ensureSgov();migrateCategories();
+ const totals={tw:0,us:0,bond:0,fund:0,crypto:0},counts={tw:0,us:0,bond:0,fund:0,crypto:0};
+ let v=0,covered=0,all=0,knownCost=0,costCount=0,pairedValue=0,pairedCost=0,pairedCount=0;
+ for(const a of state.assets){
+   const z=valuation(a);if(z.q<=0)continue;all++;
+   const costKnown=Number.isFinite(z.costTwd),priced=Number.isFinite(z.value);
+   if(costKnown){knownCost+=z.costTwd;costCount++;}
+   if(priced){totals[a.type]=(totals[a.type]||0)+z.value;counts[a.type]=(counts[a.type]||0)+1;v+=z.value;covered++;
+     if(costKnown){pairedValue+=z.value;pairedCost+=z.costTwd;pairedCount++;}
+   }
+ }
+ totals.bank=bankBalance();window.monoInvestmentValue=v;window.monoTotalValue=v+totals.bank;window.monoInvestmentCovered=covered;updateHeroAssetMode();
+ const hasPnl=pairedCount>0,partial=pairedCount<all,pnl=pairedValue-pairedCost;
+ const prefix=partial?'部分 ':'';const ret=pairedCost>0?((pnl/pairedCost)*100).toFixed(2)+'%':null;
+ byId('pnl').textContent=hasPnl?(partial?'部分未實現損益 ':'可估值部位未實現損益 ')+money(pnl)+(ret?'（'+ret+'）':''):'損益待確認';
+ byId('pnl').className=!hasPnl?'muted':pnl<0?'negative':'positive';
+ const hp=byId('heroPnlValue'),hr=byId('heroReturn'),hc=byId('heroCost');
+ if(hp){hp.textContent=hasPnl?prefix+money(pnl):'待確認';hp.style.color=!hasPnl?'':pnl<0?'#63c895':'#ff747e';}
+ if(hr){hr.textContent=ret?prefix+ret:'—';hr.style.color=!ret?'':pnl<0?'#63c895':'#ff747e';}
+ if(hc)hc.textContent=costCount?(costCount<all?'已知小計 ':'')+money(knownCost):all?'待確認':money(0);
+ const estCount=state.trades.filter(t=>t.estimated).length;byId('coverage').textContent=`已估值 ${covered}/${all} 檔持有標的（零持倉不計入）；未估值部位不計入總額。美元成本以實際台幣交割款或成交匯率固定換算；「已知小計」不含缺成本標的，「部分」損益及報酬率只計入同時有市值及成本的標的。加密貨幣成本暫估。`+(estCount?` 有 ${estCount} 筆預估入庫，股數及損益可能變動。`:'');for(const type of CATEGORY_ORDER.filter(t=>t!=='bank'))byId(type+'total').textContent=counts[type]?money(totals[type]):categoryRows(type).length?'待估值':money(0);byId('count').textContent=covered+' / '+all;byId('progresslabel').textContent=covered?`${((v+totals.bank)/300000*100).toFixed(1)}%（部分估值${estCount?'・含預估':''}）`:'—';byId('progress').style.width=Math.max(0,Math.min(100,(v+totals.bank)/300000*100))+'%';renderCategoryDetails(totals);updateMarketLights();renderMarketTicker();renderAssetTrend();renderAllocation(totals);renderStrategy(totals);renderDecemberDecision();renderIncomeHistory();renderBtcStatus();renderPeriodMetrics();byId('marketinfo').innerHTML=state.assets.map(a=>{
   const z=valuation(a),held=z.q>0,p=z.p,quoteOk=validQuote(p);
   const rate=a.currency==='USD'?fx():1;
   const priced=held&&z.value!==null;
@@ -1082,7 +1103,7 @@ function updateHeroAssetMode(){
 }
 function installSavingsHeroSwitch(){const toggle=()=>{monoHeroMode=({assets:'trend',trend:'goal',goal:'assets'})[monoHeroMode];byId('heroPeriodView').hidden=true;updateHeroAssetMode();renderAssetTrend();};for(const el of [byId('heroModeSwitch'),byId('heroViewTitle')]){el.setAttribute('role','button');el.tabIndex=0;el.addEventListener('click',toggle);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}});}}
 function installAssetDetails(){const grid=byId('assetGrid');const open=e=>{const row=e.target.closest('[data-asset-detail]');if(!row)return;const a=state.assets.find(x=>x.id===row.dataset.assetDetail);if(!a)return;const z=valuation(a),cut=new Date(Date.now()-29*86400000).toISOString().slice(0,10),map=new Map();for(const o of dailyMarketArchive.observations||[]){const p=o.prices?.[a.id];if(validQuote(p)&&dateValid(p.date)&&p.date>=cut)map.set(p.date,Number(p.value));}if(validQuote(z.p)&&dateValid(z.p.date)&&z.p.date>=cut)map.set(z.p.date,Number(z.p.value));const points=[...map].sort((x,y)=>x[0].localeCompare(y[0])),values=points.map(x=>x[1]),lo=Math.min(...values),hi=Math.max(...values);const coords=points.map((x,i)=>`${8+i*304/Math.max(1,points.length-1)},${95-(x[1]-lo)/Math.max(hi-lo,1e-9)*85}`).join(' ');byId('assetDetailBody').innerHTML=`<h2>${safe(a.name)} · 30 日走勢</h2><p>${z.p?money(Number(z.p.value),a.currency):'待報價'} · ${safe(z.p?.date||'')}</p>${points.length>1?`<svg viewBox="0 0 320 105"><polyline points="${coords}" fill="none" stroke="#a5cafa" stroke-width="2.5"/></svg><small>${points[0][0]} ～ ${points.at(-1)[0]} · ${points.length} 筆有效報價</small>`:'<p>歷史報價不足，不補造曲線。</p>'}<p>持有 ${fmtQty(z.q)} · 成本 ${z.costTwd===null?'待確認':money(z.costTwd)}</p><p>損益 ${z.value===null||z.costTwd===null?'待確認':money(z.value-z.costTwd)}</p>`;byId('assetDetailDialog').showModal();};grid.addEventListener('click',open);grid.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){if(e.target.closest('[data-asset-detail]')){e.preventDefault();open(e);}}});}
-// SAVINGS V27.1210.100000: separate ledger, never written to marlowe_wealth_v2.
+// SAVINGS V27.1210.233500: separate ledger, never written to marlowe_wealth_v2.
 const SAVINGS_KEY='mono_wealth_savings_v1';
 function savingsRead(){
   try{const x=JSON.parse(localStorage.getItem(SAVINGS_KEY));return x&&Array.isArray(x.entries)?x.entries:[];}
