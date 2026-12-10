@@ -1,5 +1,5 @@
 'use strict';
-// MONO WEALTH V27.1211.011500 — full valuation coverage and header build version.
+// MONO WEALTH V27.1211.012000 — full valuation coverage and header build version.
 // Never change this storage key: existing holdings and trades live here.
 const KEY='marlowe_wealth_v2', BTC_STALE_HOURS=2;
 // V26.1113.09: monthly budget and reliable add-asset; historical contributions and snapshots visible in calendar; preserved storage.
@@ -213,9 +213,9 @@ function renderBtcStatus(){
 function updateBuildVersion(){
   const heading=document.querySelector('h1');if(!heading||!heading.textContent.includes('WEALTH'))return;
   const small=heading.querySelector('small');
-  if(small)small.textContent='V27.1211.011500';
-  else heading.insertAdjacentHTML('beforeend',' <small>V27.1211.011500</small>');
-  document.title='MONO WEALTH V27.1211.011500';
+  if(small)small.textContent='V27.1211.012000';
+  else heading.insertAdjacentHTML('beforeend',' <small>V27.1211.012000</small>');
+  document.title='MONO WEALTH V27.1211.012000';
 }
 
 function position(a){let q=num(a.qty)||0,c=num(a.cost)||0;const trades=state.trades.filter(t=>t.asset===a.id).sort((x,y)=>String(x.date).localeCompare(String(y.date))||(x.created||0)-(y.created||0));for(const t of trades){const tq=num(t.qty)||0,tp=num(t.price)||0,tf=num(t.fee)||0;if(t.side==='buy'){q+=tq;c+=tq*tp+tf;}else if(t.side==='sell'&&tq<=q+1e-8){const avg=q>0?c/q:0;c-=avg*tq;q-=tq;if(Math.abs(q)<1e-8){q=0;c=0;}}}return {q,c};}
@@ -228,6 +228,32 @@ reconcileNov24();
 function estimatedTrades(id){return state.trades.filter(t=>t.asset===id&&t.estimated===true);}
 const CATEGORY_ORDER=['fund','tw','us','bond','metal','crypto','collection','bank'];
 const CATEGORY_INFO={tw:{name:'台股',color:'#83b8ff'},us:{name:'美股',color:'#83d9c1'},bond:{name:'債券',color:'#e2c46e'},fund:{name:'基金',color:'#c5a4ff'},crypto:{name:'加密貨幣',color:'#f2bd74'},metal:{name:'黃金',color:'#d4af37'},collection:{name:'收藏',color:'#d58faf'},bank:{name:'銀行存款',color:'#8295ad'}};
+function installCompactPortfolioSort(){
+ const select=byId('portfolioSort'),holder=byId('compactPortfolioSort');if(!select||!holder)return;
+ const trigger=byId('compactPortfolioSortButton'),menu=byId('compactPortfolioSortMenu');
+ const rows=Array.from(select.options,o=>{
+  const item=document.createElement('button');item.type='button';item.setAttribute('role','menuitemradio');
+  item.tabIndex=-1;item.textContent=o.text;item.addEventListener('click',()=>{select.value=o.value;select.dispatchEvent(new Event('change',{bubbles:true}));close(true);});
+  menu.append(item);return item;
+ });
+ const current=()=>Math.max(0,select.selectedIndex);
+ function sync(){trigger.querySelector('span').textContent=select.options[current()].text;rows.forEach((el,i)=>el.setAttribute('aria-checked',String(i===current())));}
+ function close(focus=false){menu.hidden=true;trigger.setAttribute('aria-expanded','false');if(focus)trigger.focus();}
+ function open(){menu.hidden=false;trigger.setAttribute('aria-expanded','true');rows[current()].focus();}
+ trigger.addEventListener('click',()=>menu.hidden?open():close(true));
+ trigger.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();open();}});
+ menu.addEventListener('keydown',e=>{
+  const index=rows.indexOf(document.activeElement);
+  if(e.key==='Escape'){e.preventDefault();close(true);}
+  else if(e.key==='Tab'){close(true);}
+  else if(['ArrowDown','ArrowUp','Home','End'].includes(e.key)){
+   e.preventDefault();const n=rows.length,j=e.key==='Home'?0:e.key==='End'?n-1:(index+(e.key==='ArrowDown'?1:-1)+n)%n;rows[j].focus();
+  }
+ });
+ document.addEventListener('pointerdown',e=>{if(!holder.contains(e.target))close();});
+ select.addEventListener('change',sync);sync();select.hidden=true;holder.hidden=false;
+}
+
 function categoryRows(type){return state.assets.filter(a=>a.type===type).map(a=>({asset:a,...valuation(a)})).filter(z=>z.q>0);}
 function renderCategoryDetails(totals){
  const sort=byId('portfolioSort')?.value||'default';
@@ -1193,7 +1219,7 @@ function updateHeroAssetMode(){
 }
 function installSavingsHeroSwitch(){const toggle=()=>{monoHeroMode=({assets:'trend',trend:'goal',goal:'assets'})[monoHeroMode];byId('heroPeriodView').hidden=true;updateHeroAssetMode();renderAssetTrend();};for(const el of [byId('heroModeSwitch'),byId('heroViewTitle')]){el.setAttribute('role','button');el.tabIndex=0;el.addEventListener('click',toggle);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}});}}
 function installAssetDetails(){const grid=byId('assetGrid');const open=e=>{const row=e.target.closest('[data-asset-detail]');if(!row)return;const a=state.assets.find(x=>x.id===row.dataset.assetDetail);if(!a)return;const z=valuation(a),cut=new Date(Date.now()-29*86400000).toISOString().slice(0,10),map=new Map();for(const o of dailyMarketArchive.observations||[]){const p=o.prices?.[a.id];if(validQuote(p)&&dateValid(p.date)&&p.date>=cut)map.set(p.date,Number(p.value));}if(validQuote(z.p)&&dateValid(z.p.date)&&z.p.date>=cut)map.set(z.p.date,Number(z.p.value));const points=[...map].sort((x,y)=>x[0].localeCompare(y[0])),values=points.map(x=>x[1]),lo=Math.min(...values),hi=Math.max(...values);const coords=points.map((x,i)=>`${8+i*304/Math.max(1,points.length-1)},${95-(x[1]-lo)/Math.max(hi-lo,1e-9)*85}`).join(' ');byId('assetDetailBody').innerHTML=`<h2>${safe(a.name)} · 30 日走勢</h2><p>${z.p?money(Number(z.p.value),a.currency):'待報價'} · ${safe(z.p?.date||'')}</p>${points.length>1?`<svg viewBox="0 0 320 105"><polyline points="${coords}" fill="none" stroke="#a5cafa" stroke-width="2.5"/></svg><small>${points[0][0]} ～ ${points.at(-1)[0]} · ${points.length} 筆有效報價</small>`:'<p>歷史報價不足，不補造曲線。</p>'}<p>持有 ${fmtQty(z.q)} · 成本 ${z.costTwd===null?'待確認':money(z.costTwd)}</p><p>損益 ${z.value===null||z.costTwd===null?'待確認':money(z.value-z.costTwd)}</p>`;byId('assetDetailDialog').showModal();};grid.addEventListener('click',open);grid.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){if(e.target.closest('[data-asset-detail]')){e.preventDefault();open(e);}}});}
-// SAVINGS V27.1211.011500: separate ledger, never written to marlowe_wealth_v2.
+// SAVINGS V27.1211.012000: separate ledger, never written to marlowe_wealth_v2.
 const SAVINGS_KEY='mono_wealth_savings_v1';
 function savingsRead(){
   try{const x=JSON.parse(localStorage.getItem(SAVINGS_KEY));return x&&Array.isArray(x.entries)?x.entries:[];}
@@ -1287,7 +1313,7 @@ function installAllocation(){byId('incomeDate').value=twDate();byId('bankDate').
 
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('main>section').forEach(s=>s.classList.toggle('hidden',s.id!==b.dataset.tab));document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));window.scrollTo(0,0);}));
 byId('tradedate').value=today();byId('manualdate').value=today();
-try{updateBuildVersion();installReliableAddAsset();installTradeLedger();installEthSetup();installOverviewRefresh();installAssetTrend();installSettlementPlanner();installEstimatedUI();installSavingsHeroSwitch();installAssetDetails();for(const id of ['estimateFx','estimatePrice'])byId(id)?.addEventListener('input',e=>{e.target.dataset.userEdited='1';});installAssetCardInteractions();installAllocation();const sortEl=byId('portfolioSort');sortEl.value=state.portfolioSort||'default';if(!sortEl.value)sortEl.value='default';sortEl.addEventListener('change',()=>{state.portfolioSort=sortEl.value;save();renderCategoryDetails({});});installCalendar();installHistoryFilters();render();loadHistoricalArchive();loadCalendarBackup();loadDailyMarketArchive();loadFeed();}catch(e){byId('feedstatus').textContent='程式錯誤：'+e.message;alert('WEALTH 啟動失敗：'+e.message);}
+try{updateBuildVersion();installReliableAddAsset();installTradeLedger();installEthSetup();installOverviewRefresh();installAssetTrend();installSettlementPlanner();installEstimatedUI();installSavingsHeroSwitch();installAssetDetails();for(const id of ['estimateFx','estimatePrice'])byId(id)?.addEventListener('input',e=>{e.target.dataset.userEdited='1';});installAssetCardInteractions();installAllocation();const sortEl=byId('portfolioSort');sortEl.value=state.portfolioSort||'default';if(!sortEl.value)sortEl.value='default';sortEl.addEventListener('change',()=>{state.portfolioSort=sortEl.value;save();renderCategoryDetails({});});installCompactPortfolioSort();installCalendar();installHistoryFilters();render();loadHistoricalArchive();loadCalendarBackup();loadDailyMarketArchive();loadFeed();}catch(e){byId('feedstatus').textContent='程式錯誤：'+e.message;alert('WEALTH 啟動失敗：'+e.message);}
 
 /* MARKET RISK toggle: tapping active Overview enters risk mode. */
 (function(){const btn=document.querySelector('[data-tab="overview"]');if(!btn)return;let risk=false;const setRisk=on=>{risk=on;document.body.classList.toggle('risk-mode',on);document.querySelectorAll('main>section').forEach(s=>s.classList.toggle('hidden',s.id!==(on?'market-risk':'overview')));if(on&&window.loadMarketRisk)window.loadMarketRisk();window.scrollTo(0,0);};btn.addEventListener('click',function(e){if(risk){e.stopImmediatePropagation();setRisk(false);return;}if(btn.classList.contains('active')&&!document.getElementById('overview').classList.contains('hidden')){e.stopImmediatePropagation();setRisk(true);}},true);document.querySelectorAll('[data-tab]:not([data-tab="overview"])').forEach(b=>b.addEventListener('click',()=>{risk=false;document.body.classList.remove('risk-mode')},true));})();

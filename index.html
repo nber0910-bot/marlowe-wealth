@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#10151f">
 <link rel="manifest" href="manifest.webmanifest">
-<title>MONO WEALTH V27.1211.011500</title>
+<title>MONO WEALTH V27.1211.012000</title>
 <style>
 :root{
   font-family:-apple-system,BlinkMacSystemFont,'Noto Sans TC',sans-serif;
@@ -636,6 +636,17 @@ main>header{margin:4px 0 12px}main>header h1{font-size:18px;margin:0;letter-spac
 #valuationHero .hero-actions{gap:2px!important;position:relative!important}#heroUpdatedAt{font-size:9px;line-height:1.2;color:#9aadc3;white-space:nowrap;position:absolute;top:100%;right:0;margin-top:3px;font-variant-numeric:tabular-nums}#pnlCalendarCard .calendar-cell.positive-day{background:#36191f}#pnlCalendarCard .calendar-cell.negative-day{background:#102d25}#pnlCalendarCard .calendar-amount.negative{color:#ff737d}#pnlCalendarCard .calendar-amount.positive{color:#68d7a0}
 
 .category-title{display:flex;align-items:center;gap:3px;min-width:0;flex-wrap:wrap}.category-title svg{width:15px;height:15px;flex:none}.category-title .category-en{font-size:8px;color:#8293a9;font-weight:500}.strategy-bar{display:flex;height:12px;border-radius:7px;overflow:hidden;margin:10px 0}.strategy-bar span{display:block}.tabs{gap:1px}.tabs button{padding-inline:1px}#heroBankNote{display:block;font-size:10px;color:#a5b5c9}#incomeHistory input[type=checkbox]{display:inline-block;width:auto;margin-right:5px}
+#assetGrid .portfolio-filter{font-size:10px}
+#portfolioSort[hidden],#compactPortfolioSort[hidden],#compactPortfolioSortMenu[hidden]{display:none!important}
+#compactPortfolioSort{position:relative;display:inline-flex}
+#compactPortfolioSort button{font-family:inherit;text-align:left;font-weight:500}
+#compactPortfolioSortButton{display:flex;align-items:center;justify-content:space-between;gap:10px;width:118px;min-height:32px;margin:0;padding:5px 8px;border:1px solid #46586e;border-radius:9px;background:#131e2c;color:#eef4ff;font-size:12px}
+#compactPortfolioSortButton:after{content:'▾';font-size:10px}
+#compactPortfolioSortMenu{position:absolute;top:calc(100% + 4px);right:0;z-index:12;min-width:150px;padding:4px;border:1px solid #46586e;border-radius:12px;background:#202c3c;box-shadow:0 6px 16px #0006}
+#compactPortfolioSortMenu button{display:block;width:100%;min-height:44px;padding:5px 9px;margin:0;background:transparent;border:0;border-radius:7px;color:#eef4ff;font-size:13px}
+#compactPortfolioSortMenu button[aria-checked=true]{background:#354b66}
+#compactPortfolioSortMenu button[aria-checked=true]:before{content:'✓ ';color:#9cc3f5}
+#compactPortfolioSortMenu button:focus-visible,#compactPortfolioSortButton:focus-visible{outline:2px solid #a5cafa;outline-offset:-1px}
 </style>
 <style>#market-risk{padding:18px 4px 110px;color:#e8f0fc}.risk-title{font-size:20px;font-weight:800;letter-spacing:1px}.risk-title span{color:#a6caff}.risk-muted,.risk-panel p{color:#9eafc6;font-size:13px;line-height:1.7}.risk-panel,.risk-tile{background:#131e2e;border:1px solid #405572;border-radius:18px;padding:18px;margin:14px 0}.risk-panel h2{font-size:26px}.risk-panel small,.risk-tile small{color:#a3b5cb}.risk-panel button{background:#1b2d45;color:#fff;border:1px solid #607b9c;border-radius:10px;padding:9px 16px}.risk-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.risk-tile{margin:0;padding:15px;min-width:0}.risk-tile strong{display:block;font-size:23px;margin:13px 0}.risk-tile small{font-size:11px;line-height:1.6}
 /* V26.1121.110000: vertical, faster, single-line market ticker; risk full-screen */
@@ -688,7 +699,7 @@ body.risk-mode #market-risk{padding-top:12px;}
 </div>
 
 <div class="portfolio-table" id="assetGrid">
-<div class="portfolio-table-toolbar"><strong>我的投資持倉</strong><label class="portfolio-filter">排序 <select id="portfolioSort" aria-label="持倉排序"><option value="default">原始順序</option><option value="value">市值由高至低</option><option value="valueAsc">市值由低至高</option><option value="pnl">損益由高至低</option><option value="pnlAsc">損益由低至高</option><option value="name">標的名稱</option></select></label></div>
+<div class="portfolio-table-toolbar"><strong>我的投資持倉</strong><div class="portfolio-filter"><span>排序</span> <select id="portfolioSort" aria-label="持倉排序"><option value="default">原始順序</option><option value="value">市值由高至低</option><option value="valueAsc">市值由低至高</option><option value="pnl">損益由高至低</option><option value="pnlAsc">損益由低至高</option><option value="name">標的名稱</option></select><div id="compactPortfolioSort" hidden><button type="button" id="compactPortfolioSortButton" aria-expanded="false" aria-haspopup="menu" aria-controls="compactPortfolioSortMenu" aria-label="持倉排序"><span>原始順序</span></button><div id="compactPortfolioSortMenu" role="menu" aria-label="持倉排序選項" hidden></div></div></div></div>
 <div class="portfolio-table-head"><span>標的／分類</span><span>庫存／市值</span><span>損益／報酬率</span></div>
 <div class="asset-card" data-asset-type="fund" aria-expanded="false"><div class="asset-heading"><span class="category-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="4" width="16" height="5" rx="1"/><path d="M4 12h16M4 17h16"/></svg>基金 <small class="category-en">FUNDS</small> <small id="fundcount"></small></span><span class="category-totals"><b id="fundtotal">—</b><span id="fundpnl"></span></span><span class="asset-indicator">⌄</span></div><div class="asset-details" id="funddetails"></div></div>
 <div class="asset-card" data-asset-type="tw" aria-expanded="false"><div class="asset-heading"><span class="category-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 19h18M5 15l5-6 4 3 6-8"/></svg>台股 <small class="category-en">TW EQUITIES</small><span class="market-light" hidden></span> <small id="twcount"></small></span><span class="category-totals"><b id="twtotal">—</b><span id="twpnl"></span></span><span class="asset-indicator">⌄</span></div><div class="asset-details" id="twdetails"></div></div>
@@ -986,11 +997,11 @@ BTC/TWD 請輸入一枚 BTC 的台幣價格。
 </nav>
 
 <script src="market-calendar.js?v=271210100000"></script>
-<script src="app.js?v=271211011500"></script>
+<script src="app.js?v=271211012000"></script>
 <script src="risk.js?v=261121201500"></script>
 <script>
 if('serviceWorker' in navigator){
-  navigator.serviceWorker.register('./sw.js?v=271211011500');
+  navigator.serviceWorker.register('./sw.js?v=271211012000');
 }
 </script>
 <dialog id="assetDetailDialog"><button type="button" onclick="this.closest('dialog').close()">返回</button><div id="assetDetailBody"></div></dialog></body>
