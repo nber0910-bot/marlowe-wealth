@@ -27,13 +27,16 @@ jobs:
           python-version: '3.11'
       - name: Read exact same-class public TWD NAVs
         run: python build_fund_history.py
-      - name: Publish changed NAV history only
+      - name: Read completed Taiwan futures sessions
+        continue-on-error: true
+        run: python build_txf_candles.py
+      - name: Publish changed public histories
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- fund-history.json
+          git add -- fund-history.json txf-candles.json
           if ! git diff --cached --quiet; then
-            git commit -m "Refresh public fund NAV histories"
+            git commit -m "Refresh public fund and Taiwan futures histories"
             git pull --rebase
             git push
           fi
