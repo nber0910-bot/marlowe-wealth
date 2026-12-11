@@ -29,7 +29,14 @@ const securityInWatch=a=>!['fund','bank','crypto'].includes(a.type)&&(a.type!=='
 const isCrypto=a=>a.type==='crypto'&&a.currency==='TWD'&&['BTC','ETH'].includes(a.id);
 const watchAssets=()=>state.assets.filter(a=>position(a).q>0);
 const pct=(q,p)=>verified(p)&&verified(q)?(Number(q)/Number(p)-1)*100:null;
-const bank=()=>state.bankReserve&&Number.isFinite(Number(state.bankReserve.balance))?Number(state.bankReserve.balance):null;
+const bank=()=>{const v=state.bankReserve?.balance;return v!==null&&v!==undefined&&String(v).trim()!==''&&Number.isFinite(Number(v))?Number(v):null;};
+const bankAsset={id:'存款',name:'銀行存款',type:'bank',currency:'TWD'};
+function cashHealth(){
+ const balance=bank();
+ if(balance===null)return {tone:'gray',label:'待確認',reason:'尚未記錄銀行存款，不將未知金額當作零。'};
+ return {tone:balance<30000?'red':balance<90000?'yellow':'green',label:balance<30000?'不健康':balance<90000?'危險':'健康',
+  reason:'目前記錄的銀行存款：'+watchAmount(balance,'TWD')+'\n未滿 NT$30,000：不健康\nNT$30,000 至未滿 NT$90,000：危險\nNT$90,000 起：健康\n只按 APP 已記錄的銀行存款判斷；不含投資部位，也不會自行扣除未記錄的交割款或帳單。'};
+}
 function pointsFor(arr){
  const seen=new Map();
  for(const point of Array.isArray(arr)?arr.slice(-320):[]){
@@ -68,6 +75,7 @@ function describe(a){
  return {value:p,delta:change,points:line?.points||[],label,ts:actualTime(t)&&q?.automatic!==false?t:null,date:q?.date,note:errors.get(a.id)||cryptoErrors.get(a.id)||'',period:'今日'};
 }
 function healthFor(a){
+ if(a.type==='bank')return cashHealth();
  if(!securityInWatch(a)&&!isCrypto(a)&&!chartedFund(a))return {tone:'gray',label:'未評估',reason:'這類資產不套用股票與 ETF 的技術門檻。'};
  const dataset=series.get(a.id), input=dataset?.daily||[];
  const sorted=[...new Map(input.filter(x=>dateValid(x?.date)&&verified(x?.value)).map(x=>[x.date,Number(x.value)])).entries()].sort((a,b)=>a[0].localeCompare(b[0])).slice(-61);
@@ -87,7 +95,12 @@ function row(a,s){
  const delta=Number.isFinite(s.delta)?(s.delta>0?'+':'')+s.delta.toFixed(2)+'%':'—';
  const lamp=healthFor(a);
  const info=(s.ts?clock(s.ts):s.date||'')+(s.note?' · '+s.note:'');
- return '<div class="watch-row" data-watch-symbol="'+safe(a.id)+'"><div class="watch-title"><b>'+safe(a.name||a.id)+'</b><small>'+safe(a.id+' · '+s.label)+'</small>'+(info?'<small class="watch-meta">'+safe(info)+'</small>':'')+'</div><div class="watch-chart">'+chart(s.points,sign)+'</div><div class="watch-quote"><b>'+safe(s.value!==null&&s.value!==undefined?watchAmount(s.value,a.currency):'—')+'</b><small class="'+sign+'">'+(delta==='—'?'—':safe(s.period+' '+delta))+'</small></div><button type="button" class="watch-lamp watch-lamp-'+lamp.tone+'" data-watch-health="'+safe(a.id)+'" aria-label="'+safe(a.id+' 技術健康 '+lamp.label)+'"><span aria-hidden="true"></span><small>'+safe(lamp.label)+'</small></button></div>';
+ const healthIcon='<span aria-hidden="true"></span><small>'+safe(lamp.label)+'</small>';
+ const lampClass='watch-lamp watch-lamp-'+lamp.tone;
+ const light=a.type==='bank'
+   ?'<span class="'+lampClass+'" role="img" aria-label="現金健康：'+safe(lamp.label)+'">'+healthIcon+'</span>'
+   :'<button type="button" class="'+lampClass+'" data-watch-health="'+safe(a.id)+'" aria-label="'+safe(a.id+' 技術健康 '+lamp.label)+'">'+healthIcon+'</button>';
+ return '<div class="watch-row" data-watch-symbol="'+safe(a.id)+'"><div class="watch-title"><b>'+safe(a.name||a.id)+'</b><small>'+safe(a.id+' · '+s.label)+'</small>'+(info?'<small class="watch-meta">'+safe(info)+'</small>':'')+'</div><div class="watch-chart">'+chart(s.points,sign)+'</div><div class="watch-quote"><b>'+safe(s.value!==null&&s.value!==undefined?watchAmount(s.value,a.currency):'—')+'</b><small class="'+sign+'">'+(delta==='—'?'—':safe(s.period+' '+delta))+'</small></div>'+light+'</div>';
 }
 function drawIndices(){
  const grid=byId('watchIndexGrid');
@@ -96,14 +109,14 @@ function drawIndices(){
   const data=series.get(a.id), raw=live&&data?.date===live.date?pct(live.value,data.prev_close):(live?null:shared?.change_pct), change=raw===null||raw===undefined||raw===''?null:Number(raw);
   const css=Number.isFinite(change)?change>0?'watch-up':change<0?'watch-down':'':'';
   const label=Number.isFinite(change)?(change>0?'+':'')+change.toFixed(2)+'%':'—';
-  return '<div class="watch-index"><div><b>'+safe(a.name)+'</b><time>'+safe(actualTime(t)?clock(t):q?.date||(errors.has(a.id)?'暫無行情':'待查詢'))+'</time></div><div class="watch-index-data"><strong>'+safe(verified(q?.value)?Number(q.value).toLocaleString('zh-TW',{maximumFractionDigits:2}):'—')+'</strong><small class="'+css+'">'+label+'</small></div></div>';
+  return '<button class="watch-index" type="button" data-index-chart="'+safe(a.id)+'" aria-haspopup="dialog" aria-label="'+safe(a.name+' K 線')+'"><div><b>'+safe(a.name)+'</b><time>'+safe(actualTime(t)?clock(t):q?.date||(errors.has(a.id)?'暫無行情':'待查詢'))+'</time></div><div class="watch-index-data"><strong>'+safe(verified(q?.value)?Number(q.value).toLocaleString('zh-TW',{maximumFractionDigits:2}):'—')+'</strong><small class="'+css+'">'+label+'</small></div></button>';
  }).join('');
 }
 function draw(){
  if(!shown||document.hidden)return;
  drawIndices();
  const rows=watchAssets().map(a=>row(a,describe(a)));
- if(bank()!==null)rows.push(row({id:'存款',name:'銀行存款',currency:'TWD'},{value:bank(),delta:null,points:[],label:'已記錄金額',period:'',note:''}));
+ rows.push(row(bankAsset,{value:bank(),delta:null,points:[],label:bank()===null?'餘額未記錄':'已記錄金額',period:'',note:''}));
  list.innerHTML=rows.join('')||'<p class="watch-empty">目前沒有已持有的標的。</p>';
 }
 function queueDraw(){if(pendingRender)return;pendingRender=setTimeout(()=>{pendingRender=0;draw();},250);}
@@ -221,14 +234,20 @@ entry.addEventListener('click',()=>{
  draw();connectStreams();void refresh();void refreshCryptoHistory();void refreshFundHistory();
  clearInterval(timer);timer=setInterval(()=>{if(shown&&!document.hidden){draw();void refresh();void refreshCryptoHistory();void refreshFundHistory();}},30000);
 });
+byId('watchIndexGrid').addEventListener('click',e=>{
+ const target=e.target.closest('[data-index-chart]');if(!target)return;
+ const index=indices.find(x=>x.id===target.dataset.indexChart);
+ if(index)window.dispatchEvent(new CustomEvent('mono:index-chart',{detail:{...index}}));
+});
 list.addEventListener('click',e=>{
  const trigger=e.target.closest('[data-watch-health]');if(!trigger)return;
- const a=watchAssets().find(x=>x.id===trigger.dataset.watchHealth)||{name:'銀行存款'}, h=healthFor(a);
+ const a=trigger.dataset.watchHealth===bankAsset.id?bankAsset:watchAssets().find(x=>x.id===trigger.dataset.watchHealth);if(!a)return;const h=healthFor(a);
+ byId('watchHealthDisclaimer').hidden=a.type==='bank';
  byId('watchHealthName').textContent=(a.name||a.id)+' · '+h.label;byId('watchHealthWhy').textContent=h.reason;
  byId('watchHealthDialog').showModal();
 });
 byId('watchBack').addEventListener('click',close);button.addEventListener('click',refresh);
-document.addEventListener('keydown',e=>{if(shown&&!byId('watchHealthDialog').open&&e.key==='Escape'){e.preventDefault();close();}});
+document.addEventListener('keydown',e=>{if(shown&&!byId('watchHealthDialog').open&&!byId('indexCandlesDialog')?.open&&e.key==='Escape'){e.preventDefault();close();}});
 document.querySelectorAll('[data-tab]').forEach(el=>el.addEventListener('click',()=>{if(shown)stop();},true));
 document.addEventListener('visibilitychange',()=>{if(!shown)return;if(document.hidden)stopStreams();else{draw();connectStreams();void refresh();void refreshCryptoHistory();void refreshFundHistory();}});
 })();

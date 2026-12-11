@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#10151f">
 <link rel="manifest" href="manifest.webmanifest">
-<title>MONO WEALTH V27.1212.023400</title>
+<title>MONO WEALTH V27.1212.024200</title>
 <style>
 :root{
   font-family:-apple-system,BlinkMacSystemFont,'Noto Sans TC',sans-serif;
@@ -638,6 +638,8 @@ main>header{margin:4px 0 12px}main>header h1{font-size:18px;margin:0;letter-spac
 .watch-columns,.watch-row{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(39px,.45fr) minmax(0,1fr) 48px;gap:5px;align-items:center}.watch-columns{color:#a6b5c9;font-size:11px;padding:5px 4px}.watch-row{padding:10px 4px;border-top:1px solid #29384d;min-height:64px}.watch-columns>:nth-child(3),.watch-quote{text-align:right}.watch-columns>:last-child{text-align:center}.watch-title,.watch-quote{min-width:0}.watch-title b,.watch-quote b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}.watch-quote b{font-variant-numeric:tabular-nums}.watch-row small{display:block;margin-top:3px;color:#a6b5c9;font-size:10px;line-height:1.35}.watch-chart{height:33px;display:grid;place-items:center;min-width:0}.watch-chart svg{display:block;width:100%;height:30px}.watch-up,.watch-row small.watch-up{color:#ff7882}.watch-down,.watch-row small.watch-down{color:#53cda1}.watch-empty{color:#a6b5c9;padding:14px 4px}.watch-row .watch-meta{font-size:10px;overflow-wrap:anywhere}
 .watch-lamp{padding:3px 0;min-height:44px;min-width:44px;margin:0;display:grid;place-content:center;justify-items:center;gap:2px;background:transparent;border:0;color:#a6b5c9;border-radius:8px}.watch-lamp:focus-visible{outline:1px solid #83b8ff}.watch-lamp span{display:block;width:9px;height:9px;border-radius:50%;background:currentColor}.watch-lamp small{margin:0!important;color:inherit}.watch-lamp-green{color:#53cda1}.watch-lamp-yellow{color:#edc86d}.watch-lamp-red{color:#ff7882}.watch-lamp-gray{color:#94a5bb}#watchHealthWhy{white-space:pre-line;line-height:1.8}
 .watch-index-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:12px 0}.watch-index{min-width:0;border:1px solid #2c405a;border-radius:10px;background:#152136;padding:9px;display:flex;justify-content:space-between;align-items:center;gap:5px}.watch-index:nth-child(-n+2){grid-column:span 2;border-color:#456081}.watch-index b{display:block;font-size:13px}.watch-index strong{font-size:14px}.watch-index small{display:block;font-size:10px;margin-top:3px}.watch-index time{font-size:10px;color:#a6b5c9}.watch-index-data{text-align:right;white-space:nowrap}
+
+.watch-index{width:100%;margin:0;text-align:left;color:#eef4ff;font-weight:normal;cursor:pointer}.watch-index:focus-visible{outline:2px solid #a5cafa;outline-offset:1px}span.watch-lamp{cursor:default}#indexCandlesDialog{width:min(660px,calc(100% - 24px));max-height:85vh;box-sizing:border-box;background:#101a28;color:#ebf3ff;border:1px solid #50627a;border-radius:14px;padding:14px;overflow:auto}#indexCandlesDialog::backdrop{background:#05080da8}.candle-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.candle-head h2{margin:0}.candle-head button,#candleRange button{min-height:40px;margin:0;font-size:13px;background:#1e2f46;color:#e6eefc;border:1px solid #405574}.candle-range{display:flex;gap:6px;margin:10px 0}.candle-range button[aria-pressed="true"]{background:#385e8c}.candle-panel{min-width:0;margin-top:8px}.candle-panel svg{width:100%;height:auto;display:block}.candle-picker{display:flex;align-items:center;justify-content:center;gap:10px}.candle-picker button{min-height:38px;margin:0}.candle-detail{font-size:12px;color:#dbe8fb;line-height:1.8}.candle-status,.candle-credit{font-size:11px;color:#a6b5c9;line-height:1.65}
 </style>
 <style>#market-risk{padding:18px 4px 110px;color:#e8f0fc}.risk-title{font-size:20px;font-weight:800;letter-spacing:1px}.risk-title span{color:#a6caff}.risk-muted,.risk-panel p{color:#9eafc6;font-size:13px;line-height:1.7}.risk-panel,.risk-tile{background:#131e2e;border:1px solid #405572;border-radius:18px;padding:18px;margin:14px 0}.risk-panel h2{font-size:26px}.risk-panel small,.risk-tile small{color:#a3b5cb}.risk-panel button{background:#1b2d45;color:#fff;border:1px solid #607b9c;border-radius:10px;padding:9px 16px}.risk-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.risk-tile{margin:0;padding:15px;min-width:0}.risk-tile strong{display:block;font-size:23px;margin:13px 0}.risk-tile small{font-size:11px;line-height:1.6}
 /* V26.1121.110000: vertical, faster, single-line market ticker; risk full-screen */
@@ -1041,13 +1043,20 @@ BTC/TWD 請輸入一枚 BTC 的台幣價格。
 </nav>
 
 <script src="market-calendar.js?v=271210100000"></script>
-<script src="app.js?v=271212023400"></script>
-<script src="holdings-watch.js?v=271212023400"></script>
+<script src="app.js?v=271212024200"></script>
+<script src="holdings-watch.js?v=271212024200"></script>
+<script defer src="watch-candles.js?v=271212024200"></script>
 <script src="risk.js?v=261121201500"></script>
 <script>
 if('serviceWorker' in navigator){
-  navigator.serviceWorker.register('./sw.js?v=271212023400');
+  navigator.serviceWorker.register('./sw.js?v=271212024200');
 }
 </script>
-<dialog id="watchHealthDialog"><form method="dialog"><button>關閉</button></form><h2 id="watchHealthName">技術健康燈</h2><p id="watchHealthWhy"></p><p class="watch-note">技術面觀察不等於資產安全或買賣建議；不衡量信用風險，也不保證未來走勢。</p></dialog><dialog id="assetDetailDialog"><button type="button" onclick="this.closest('dialog').close()">返回</button><div id="assetDetailBody"></div></dialog></body>
+<dialog id="indexCandlesDialog" aria-labelledby="candleTitle">
+<div class="candle-head"><h2 id="candleTitle">指數 K 線</h2><form method="dialog"><button>關閉</button></form></div>
+<div id="candleRange" class="candle-range" role="group" aria-label="K 線週期"><button type="button" data-candle-range="day" aria-pressed="true">日 K</button><button type="button" data-candle-range="week" aria-pressed="false">週 K</button><button type="button" data-candle-range="month" aria-pressed="false">月 K</button></div>
+<div id="candleStatus" class="candle-status" role="status" aria-live="polite"></div><div class="candle-panel" id="candleGraph"></div>
+<div class="candle-picker" id="candlePicker" hidden><button type="button" id="candlePrev" aria-label="前一根 K 線">‹</button><span id="candleDate"></span><button type="button" id="candleNext" aria-label="下一根 K 線">›</button></div>
+<div id="candleDetail" class="candle-detail" aria-live="polite"></div><div id="candleCredit" class="candle-credit"></div></dialog>
+<dialog id="watchHealthDialog"><form method="dialog"><button>關閉</button></form><h2 id="watchHealthName">技術健康燈</h2><p id="watchHealthWhy"></p><p class="watch-note" id="watchHealthDisclaimer">技術面觀察不等於資產安全或買賣建議；不衡量信用風險，也不保證未來走勢。</p></dialog><dialog id="assetDetailDialog"><button type="button" onclick="this.closest('dialog').close()">返回</button><div id="assetDetailBody"></div></dialog></body>
 </html>
