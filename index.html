@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#10151f">
 <link rel="manifest" href="manifest.webmanifest">
-<title>MONO WEALTH V27.1211.100000</title>
+<title>MONO WEALTH V27.1211.103000</title>
 <style>
 :root{
   font-family:-apple-system,BlinkMacSystemFont,'Noto Sans TC',sans-serif;
@@ -690,7 +690,7 @@ body.risk-mode #market-risk{padding-top:12px;}
 #strategyOverview .hint{margin:5px 0;font-size:11px;line-height:1.5}
 #strategyTarget .strategy-bar{height:7px;margin:4px 0 8px}
 @media(prefers-reduced-motion:reduce){#strategyOverview .strategy-body,#strategyOverview .strategy-collapse svg{transition:none}}
-</style></head>
+</style><style>#overviewRefreshNote{font-size:11px;line-height:1.45;color:#b5c8df;margin:2px 0 6px}#overviewRefreshNote[hidden]{display:none!important}</style></head>
 
 <body>
 <div class="market-ticker" aria-label="主要市場指數與報價"><div class="market-ticker-track" id="marketTicker"><span>市場指數行情讀取中…</span></div></div>
@@ -703,10 +703,11 @@ body.risk-mode #market-risk{padding-top:12px;}
 <section id="overview">
 <div class="card" id="valuationHero">
 <div class="hero-topline"><div><b class="hero-label" id="heroViewTitle">個人總資產</b> </div><div class="hero-actions"><div class="hero-icon-row"><button type="button" id="overviewRefreshButton" class="mini-refresh" aria-label="更新行情">↻</button><button type="button" id="dividendOpen" class="mini-refresh" aria-label="配息">息</button></div><span id="heroUpdatedAt">尚未更新</span></div></div>
+<p id="overviewRefreshNote" role="status" aria-live="polite" hidden></p>
 <div id="heroOverviewContent"><div class="hero-total" id="heroModeSwitch" role="button" tabindex="0" aria-label="切換總資產、走勢與資產里程碑"><strong id="total">—</strong></div>
 <small id="heroBankNote"></small><div class="hero-summary" id="heroSummary"><button type="button" id="heroToggleView" class="summary-click" aria-label="切換期間盈虧"><small>預估損益 ›</small><strong id="heroPnlValue">—</strong></button><div><small>報酬率</small><strong id="heroReturn">—</strong></div><div><small>總投入成本</small><strong id="heroCost">—</strong></div></div>
 <div id="heroSavingsProgress" hidden><div id="heroSavingsProgressFill"></div></div><div class="hero-summary" id="heroSavingsSummary" hidden><div><small>資產目標</small><strong id="heroGoalAmount">$200,000</strong></div><div><small>完成進度</small><strong id="heroSavingsPercent">0.00%</strong></div><div><small>本月平均每日投入</small><strong id="heroSavingsRemaining">—</strong></div></div><div id="heroTrendWrap" hidden><div id="assetTrendCard" class="trend-card"><div class="trend-compact-title"><b id="trendPeriodTitle">資產走勢（30 日）</b><span id="trendObservationCount" class="trend-count">—</span></div><div class="trend-plot" id="assetTrendPlot"></div><div class="trend-footer"><small id="assetTrendCaption">使用實際歷史快照，不補造資料</small><div class="trend-controls"><button type="button" data-days="7">7 日</button><button type="button" data-days="30" class="selected">30 日</button><button type="button" data-days="90">90 日</button></div></div><svg id="miniTrendSvg" hidden></svg><span id="miniTrendHint" hidden></span></div></div><div class="hero-period-view" id="heroPeriodView" hidden><div class="period-metrics"><div class="period-metric" id="periodTodayReturn" role="button" tabindex="0" aria-label="點擊今日盈虧返回總覽"><small>今日盈虧 ↩</small><strong id="periodToday">—</strong><span id="periodTodayHint">—</span></div><div class="period-metric"><small>7 日累積盈虧</small><strong id="period7">—</strong><span id="period7Hint">—</span></div><div class="period-metric"><small>30 日累積盈虧</small><strong id="period30">—</strong><span id="period30Hint">—</span></div></div></div></div>
-<div class="hero-data-note" id="heroDataNote" hidden><span id="overviewRefreshNote"></span><span id="pnl"></span><span id="coverage"></span><span id="periodFootnote"></span><span id="progresslabel"></span><div id="progress"></div></div>
+<div class="hero-data-note" id="heroDataNote" hidden><span id="pnl"></span><span id="coverage"></span><span id="periodFootnote"></span><span id="progresslabel"></span><div id="progress"></div></div>
 </div>
 
 <div class="portfolio-table" id="assetGrid">
@@ -1030,11 +1031,11 @@ BTC/TWD 請輸入一枚 BTC 的台幣價格。
 </nav>
 
 <script src="market-calendar.js?v=271210100000"></script>
-<script src="app.js?v=271211100000"></script>
+<script src="app.js?v=271211103000"></script>
 <script src="risk.js?v=261121201500"></script>
 <script>
 if('serviceWorker' in navigator){
-  navigator.serviceWorker.register('./sw.js?v=271211100000');
+  navigator.serviceWorker.register('./sw.js?v=271211103000');
 }
 </script>
 <dialog id="assetDetailDialog"><button type="button" onclick="this.closest('dialog').close()">返回</button><div id="assetDetailBody"></div></dialog></body>
