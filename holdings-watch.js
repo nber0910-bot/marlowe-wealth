@@ -100,7 +100,12 @@ function row(a,s){
  const light=a.type==='bank'
    ?'<span class="'+lampClass+'" role="img" aria-label="現金健康：'+safe(lamp.label)+'">'+healthIcon+'</span>'
    :'<button type="button" class="'+lampClass+'" data-watch-health="'+safe(a.id)+'" aria-label="'+safe(a.id+' 技術健康 '+lamp.label)+'">'+healthIcon+'</button>';
- return '<div class="watch-row" data-watch-symbol="'+safe(a.id)+'"><div class="watch-title"><b>'+safe(a.name||a.id)+'</b><small>'+safe(a.id+' · '+s.label)+'</small>'+(info?'<small class="watch-meta">'+safe(info)+'</small>':'')+'</div><div class="watch-chart">'+chart(s.points,sign)+'</div><div class="watch-quote"><b>'+safe(s.value!==null&&s.value!==undefined?watchAmount(s.value,a.currency):'—')+'</b><small class="'+sign+'">'+(delta==='—'?'—':safe(s.period+' '+delta))+'</small></div>'+light+'</div>';
+ const hasChart=a.type!=='bank';
+ const action=(cls,label,contents)=>'<'+(hasChart?'button type="button" data-watch-chart="'+safe(a.id)+'" aria-haspopup="dialog" aria-label="'+safe((a.name||a.id)+' '+label)+'"':'div')+' class="'+cls+'">'+contents+'</'+(hasChart?'button':'div')+'>';
+ const cells=action('watch-title',chartedFund(a)?'淨值走勢':'K 線','<b>'+safe(a.name||a.id)+'</b><small>'+safe(a.id+' · '+s.label)+'</small>'+(info?'<small class="watch-meta">'+safe(info)+'</small>':''))+
+  action('watch-chart',chartedFund(a)?'開啟淨值圖':'開啟 K 線圖',chart(s.points,sign))+
+  action('watch-quote',chartedFund(a)?'查看淨值圖':'查看 K 線圖','<b>'+safe(s.value!==null&&s.value!==undefined?watchAmount(s.value,a.currency):'—')+'</b><small class="'+sign+'">'+(delta==='—'?'—':safe(s.period+' '+delta))+'</small>');
+ return '<div class="watch-row" data-watch-symbol="'+safe(a.id)+'">'+cells+light+'</div>';
 }
 function drawIndices(){
  const grid=byId('watchIndexGrid');
@@ -117,7 +122,23 @@ function draw(){
  drawIndices();
  const rows=watchAssets().map(a=>row(a,describe(a)));
  rows.push(row(bankAsset,{value:bank(),delta:null,points:[],label:bank()===null?'餘額未記錄':'已記錄金額',period:'',note:''}));
- list.innerHTML=rows.join('')||'<p class="watch-empty">目前沒有已持有的標的。</p>';
+ const next=document.createElement('template');next.innerHTML=rows.join('');
+ const previous=new Map([...list.children].map(el=>[el.dataset.watchSymbol,el]));
+ let at=list.firstElementChild;
+ for(const fresh of [...next.content.children]){
+  let target=previous.get(fresh.dataset.watchSymbol);
+  if(!target||target.children.length!==fresh.children.length||[...fresh.children].some((el,i)=>target.children[i].tagName!==el.tagName)){
+   if(target===at)at=at.nextElementSibling;
+   target?.remove();target=fresh;
+  }else for(const [i,el] of [...fresh.children].entries()){
+   const current=target.children[i];if(current.innerHTML!==el.innerHTML)current.innerHTML=el.innerHTML;
+   for(const name of ['aria-label','class'])if(el.hasAttribute(name)&&current.getAttribute(name)!==el.getAttribute(name))current.setAttribute(name,el.getAttribute(name));
+  }
+  previous.delete(fresh.dataset.watchSymbol);
+  if(target!==at)list.insertBefore(target,at);
+  at=target.nextElementSibling;
+ }
+ for(const el of previous.values())el.remove();
 }
 function queueDraw(){if(pendingRender)return;pendingRender=setTimeout(()=>{pendingRender=0;draw();},250);}
 async function refresh(){
@@ -240,6 +261,16 @@ byId('watchIndexGrid').addEventListener('click',e=>{
  if(index)window.dispatchEvent(new CustomEvent('mono:index-chart',{detail:{...index}}));
 });
 list.addEventListener('click',e=>{
+ const chartTrigger=e.target.closest('[data-watch-chart]');
+ if(chartTrigger){
+  const a=watchAssets().find(x=>x.id===chartTrigger.dataset.watchChart);
+  if(!a)return;
+  const kind=a.type==='fund'?'nav':isCrypto(a)?'crypto':securityInWatch(a)?'security':'unavailable';
+  const candidates=kind==='security'?symbols(a):[a.id], chosen=securities.get(a.id)?.symbol;
+  const order=[...new Set([...(candidates.includes(chosen)?[chosen]:[]),...candidates])];
+  window.dispatchEvent(new CustomEvent('mono:index-chart',{detail:{id:a.id,symbol:order[0],symbols:order,name:a.name||a.id,currency:a.currency,kind}}));
+  return;
+ }
  const trigger=e.target.closest('[data-watch-health]');if(!trigger)return;
  const a=trigger.dataset.watchHealth===bankAsset.id?bankAsset:watchAssets().find(x=>x.id===trigger.dataset.watchHealth);if(!a)return;const h=healthFor(a);
  byId('watchHealthDisclaimer').hidden=a.type==='bank';
