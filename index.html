@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#10151f">
 <link rel="manifest" href="manifest.webmanifest">
-<title>MONO WEALTH V27.1211.104500</title>
+<title>MONO WEALTH V27.1212.013500</title>
 <style>
 :root{
   font-family:-apple-system,BlinkMacSystemFont,'Noto Sans TC',sans-serif;
@@ -788,9 +788,10 @@ body.risk-mode #market-risk{padding-top:12px;}
 </section>
 
 <!-- TRADE -->
-<section id="allocate" class="hidden"><div class="card"><h2>收入分配 <small>ALLOCATE</small></h2><label>收入類型<select id="incomeType"><option value="salary">631 固定收入</option><option value="extra">721 額外收入</option></select></label><label>可分配淨收入（TWD）<input id="incomeAmount" type="number" min="0" step="0.01" value="30000"></label><label>日期<input id="incomeDate" type="date"></label><label>來源／備註<input id="incomeNote"></label><div id="incomePreview"></div><button id="incomeSave">儲存分配計畫</button><p class="hint">計畫不等於成交。先扣除必要支出及交割款。</p></div><div class="card"><h2>收入紀錄 <small>HISTORY</small></h2><div id="incomeHistory"></div></div><div class="card"><h2>銀行存款 <small>BANK</small></h2><p id="bankCurrent"></p><label>實際元大銀行儲備餘額<input id="bankAmount" type="number" min="0" step="0.01"></label><label>確認日期<input id="bankDate" type="date"></label><label>本次新增固定收入儲備（非必要，僅計一次）<input id="bankContribution" type="number" min="0" step="0.01"></label><button id="bankSave">確認餘額</button><p class="hint">不自動匯入舊存款或交割現金；交割扣款後請更新實際餘額。銀行不計入金融投資損益。</p></div></section><section id="trade" class="hidden"><div class="card"><label>資金來源<select id="tradeIncomeSource"><option value="salary">固定收入／一般</option><option value="extra">額外收入</option></select></label></div>
-<div class="card">
+<section id="allocate" class="hidden"><div class="card"><h2>收入分配 <small>ALLOCATE</small></h2><label>收入類型<select id="incomeType"><option value="salary">631 固定收入</option><option value="extra">721 額外收入</option></select></label><label>可分配淨收入（TWD）<input id="incomeAmount" type="number" min="0" step="0.01" value="30000"></label><label>日期<input id="incomeDate" type="date"></label><label>來源／備註<input id="incomeNote"></label><div id="incomePreview"></div><button id="incomeSave">儲存分配計畫</button><p class="hint">計畫不等於成交。先扣除必要支出及交割款。</p></div><div class="card"><h2>收入紀錄 <small>HISTORY</small></h2><div id="incomeHistory"></div></div><div class="card"><h2>銀行存款 <small>BANK</small></h2><p id="bankCurrent"></p><label>實際元大銀行儲備餘額<input id="bankAmount" type="number" min="0" step="0.01"></label><label>確認日期<input id="bankDate" type="date"></label><label>本次新增固定收入儲備（非必要，僅計一次）<input id="bankContribution" type="number" min="0" step="0.01"></label><button id="bankSave">確認餘額</button><p class="hint">不自動匯入舊存款或交割現金；交割扣款後請更新實際餘額。銀行不計入金融投資損益。</p></div></section><section id="trade" class="hidden">
+<div class="card" id="newTradeCard">
 <h2>新增交易</h2>
+<label>資金來源<select id="tradeIncomeSource"><option value="salary">固定收入／一般</option><option value="extra">額外收入</option></select></label>
 <label>投資標的
 <select id="tradeasset"></select></label>
 <label>方向
@@ -1030,11 +1031,11 @@ BTC/TWD 請輸入一枚 BTC 的台幣價格。
 </nav>
 
 <script src="market-calendar.js?v=271210100000"></script>
-<script src="app.js?v=271211104500"></script>
+<script src="app.js?v=271212013500"></script>
 <script src="risk.js?v=261121201500"></script>
 <script>
 if('serviceWorker' in navigator){
-  navigator.serviceWorker.register('./sw.js?v=271211104500');
+  navigator.serviceWorker.register('./sw.js?v=271212013500');
 }
 </script>
 <dialog id="assetDetailDialog"><button type="button" onclick="this.closest('dialog').close()">返回</button><div id="assetDetailBody"></div></dialog></body>
