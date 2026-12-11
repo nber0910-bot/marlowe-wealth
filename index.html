@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#10151f">
 <link rel="manifest" href="manifest.webmanifest">
-<title>MONO WEALTH V27.1212.013600</title>
+<title>MONO WEALTH V27.1212.021200</title>
 <style>
 :root{
   font-family:-apple-system,BlinkMacSystemFont,'Noto Sans TC',sans-serif;
@@ -632,6 +632,12 @@ main>header{margin:4px 0 12px}main>header h1{font-size:18px;margin:0;letter-spac
 #compactPortfolioSortMenu button[aria-checked=true]{background:#354b66}
 #compactPortfolioSortMenu button[aria-checked=true]:before{content:'✓ ';color:#9cc3f5}
 #compactPortfolioSortMenu button:focus-visible,#compactPortfolioSortButton:focus-visible{outline:2px solid #a5cafa;outline-offset:-1px}
+
+#assetGrid .watch-trigger{display:inline-flex;align-items:center;gap:.3rem;justify-content:center;padding:0 11px;min-height:44px;color:#c7dfff;font-size:13px;letter-spacing:.05em;background:#182638;border:1px solid #39506f;border-radius:10px;white-space:nowrap;flex:0 0 auto;margin:0}
+.watch-trigger svg{width:18px;height:18px}.watch-card{padding:14px 12px}.watch-head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px}.watch-head h2{margin:0;text-align:center;font-size:19px;line-height:1.3}.watch-head button{padding:0 10px;min-width:44px;min-height:44px;margin:0;background:#182638;color:#c7dfff;border:1px solid #39506f;border-radius:9px}.watch-note{color:#a6b5c9;font-size:12px;line-height:1.5;margin:11px 0}
+.watch-columns,.watch-row{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(39px,.45fr) minmax(0,1fr) 48px;gap:5px;align-items:center}.watch-columns{color:#a6b5c9;font-size:11px;padding:5px 4px}.watch-row{padding:10px 4px;border-top:1px solid #29384d;min-height:64px}.watch-columns>:nth-child(3),.watch-quote{text-align:right}.watch-columns>:last-child{text-align:center}.watch-title,.watch-quote{min-width:0}.watch-title b,.watch-quote b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}.watch-quote b{font-variant-numeric:tabular-nums}.watch-row small{display:block;margin-top:3px;color:#a6b5c9;font-size:10px;line-height:1.35}.watch-chart{height:33px;display:grid;place-items:center;min-width:0}.watch-chart svg{display:block;width:100%;height:30px}.watch-up,.watch-row small.watch-up{color:#ff7882}.watch-down,.watch-row small.watch-down{color:#53cda1}.watch-empty{color:#a6b5c9;padding:14px 4px}.watch-row .watch-meta{font-size:10px;overflow-wrap:anywhere}
+.watch-lamp{padding:3px 0;min-height:44px;min-width:44px;margin:0;display:grid;place-content:center;justify-items:center;gap:2px;background:transparent;border:0;color:#a6b5c9;border-radius:8px}.watch-lamp:focus-visible{outline:1px solid #83b8ff}.watch-lamp span{display:block;width:9px;height:9px;border-radius:50%;background:currentColor}.watch-lamp small{margin:0!important;color:inherit}.watch-lamp-green{color:#53cda1}.watch-lamp-yellow{color:#edc86d}.watch-lamp-red{color:#ff7882}.watch-lamp-gray{color:#94a5bb}#watchHealthWhy{white-space:pre-line;line-height:1.8}
+.watch-index-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:12px 0}.watch-index{min-width:0;border:1px solid #2c405a;border-radius:10px;background:#152136;padding:9px;display:flex;justify-content:space-between;align-items:center;gap:5px}.watch-index:nth-child(-n+2){grid-column:span 2;border-color:#456081}.watch-index b{display:block;font-size:13px}.watch-index strong{font-size:14px}.watch-index small{display:block;font-size:10px;margin-top:3px}.watch-index time{font-size:10px;color:#a6b5c9}.watch-index-data{text-align:right;white-space:nowrap}
 </style>
 <style>#market-risk{padding:18px 4px 110px;color:#e8f0fc}.risk-title{font-size:20px;font-weight:800;letter-spacing:1px}.risk-title span{color:#a6caff}.risk-muted,.risk-panel p{color:#9eafc6;font-size:13px;line-height:1.7}.risk-panel,.risk-tile{background:#131e2e;border:1px solid #405572;border-radius:18px;padding:18px;margin:14px 0}.risk-panel h2{font-size:26px}.risk-panel small,.risk-tile small{color:#a3b5cb}.risk-panel button{background:#1b2d45;color:#fff;border:1px solid #607b9c;border-radius:10px;padding:9px 16px}.risk-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.risk-tile{margin:0;padding:15px;min-width:0}.risk-tile strong{display:block;font-size:23px;margin:13px 0}.risk-tile small{font-size:11px;line-height:1.6}
 /* V26.1121.110000: vertical, faster, single-line market ticker; risk full-screen */
@@ -710,7 +716,7 @@ body.risk-mode #market-risk{padding-top:12px;}
 </div>
 
 <div class="portfolio-table" id="assetGrid">
-<div class="portfolio-table-toolbar"><strong>我的投資持倉</strong><div class="portfolio-filter"><span>排序</span> <select id="portfolioSort" aria-label="持倉排序"><option value="default">原始順序</option><option value="value">市值由高至低</option><option value="valueAsc">市值由低至高</option><option value="pnl">損益由高至低</option><option value="pnlAsc">損益由低至高</option><option value="name">標的名稱</option></select><div id="compactPortfolioSort" hidden><button type="button" id="compactPortfolioSortButton" aria-expanded="false" aria-haspopup="menu" aria-controls="compactPortfolioSortMenu" aria-label="持倉排序"><span>原始順序</span></button><div id="compactPortfolioSortMenu" role="menu" aria-label="持倉排序選項" hidden></div></div></div></div>
+<div class="portfolio-table-toolbar"><button type="button" id="watchOpen" class="watch-trigger" aria-controls="holdings-market"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M2 15l5-5 4 3 6-7M13 6h4v4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>看盤</button><div class="portfolio-filter"><span>排序</span> <select id="portfolioSort" aria-label="持倉排序"><option value="default">原始順序</option><option value="value">市值由高至低</option><option value="valueAsc">市值由低至高</option><option value="pnl">損益由高至低</option><option value="pnlAsc">損益由低至高</option><option value="name">標的名稱</option></select><div id="compactPortfolioSort" hidden><button type="button" id="compactPortfolioSortButton" aria-expanded="false" aria-haspopup="menu" aria-controls="compactPortfolioSortMenu" aria-label="持倉排序"><span>原始順序</span></button><div id="compactPortfolioSortMenu" role="menu" aria-label="持倉排序選項" hidden></div></div></div></div>
 <div class="portfolio-table-head"><span>標的／分類</span><span>庫存／市值</span><span>損益／報酬率</span></div>
 <div class="asset-card" data-asset-type="fund" aria-expanded="false"><div class="asset-heading"><span class="category-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="4" width="16" height="5" rx="1"/><path d="M4 12h16M4 17h16"/></svg>基金 <small class="category-en">FUNDS</small> <small id="fundcount"></small></span><span class="category-totals"><b id="fundtotal">—</b><span id="fundpnl"></span></span><span class="asset-indicator">⌄</span></div><div class="asset-details" id="funddetails"></div></div>
 <div class="asset-card" data-asset-type="tw" aria-expanded="false"><div class="asset-heading"><span class="category-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 19h18M5 15l5-6 4 3 6-8"/></svg>台股 <small class="category-en">TW EQUITIES</small><span class="market-light" hidden></span> <small id="twcount"></small></span><span class="category-totals"><b id="twtotal">—</b><span id="twpnl"></span></span><span class="asset-indicator">⌄</span></div><div class="asset-details" id="twdetails"></div></div>
@@ -1018,7 +1024,12 @@ BTC/TWD 請輸入一枚 BTC 的台幣價格。
 </div>
 </section>
 <section id="dividends" class="hidden"><div class="card"><button id="dividendBack" type="button">‹ 返回總覽</button><h2>配息 <small>DIVIDENDS</small></h2><div id="dividendSummary"></div><div class="hero-icon-row"><button data-div-mode="upcoming">即將到來</button><button data-div-mode="received">我的股利</button><button data-div-mode="catalog">配息標的</button></div><div id="dividendBody"></div></div></section><section id="market-risk" class="hidden"><div class="risk-title">✦ MONO <span>MARKET RISK</span></div><h2>全球市場風險</h2><p class="risk-muted">六項指標 · 每項顯示資料日期</p><div class="risk-panel"><small>GLOBAL RISK MONITOR</small><h2 id="riskStatus">⚪ 資料檢查中</h2><p id="riskSummary">未取得足夠資料前，不提供推測燈號。</p><button id="riskRefresh">↻ 更新</button></div><div id="riskGrid" class="risk-grid"></div><div class="risk-panel"><b>風險判讀</b><p>同時觀察波動、信用市場、利率與槓桿壓力。風險燈號不是買賣指示。再次點擊「總覽」即可返回資產頁。</p></div></section>
-</main>
+<section id="holdings-market" class="hidden" aria-labelledby="watchHeading"><div class="card watch-card">
+<header class="watch-head"><button type="button" id="watchBack" aria-label="返回總覽">‹ 返回</button><h2 id="watchHeading" tabindex="-1">持倉行情</h2><button type="button" id="watchRefresh" aria-label="重新查價">↻</button></header>
+<p id="watchStatus" class="watch-note" role="status" aria-live="polite"></p><div id="watchIndexGrid" class="watch-index-grid" aria-label="主要指數"></div>
+<div class="watch-columns"><span>持有標的</span><span>小走勢</span><span>最新價／漲跌</span><span>健康</span></div><div id="watchRows"></div>
+<p class="watch-note">股票、ETF 與指數行情可能延遲；顯示來源的報價時間，漲跌幅相對前一交易日收盤。加密貨幣顯示近 24 小時。基金、收藏及存款並非逐筆行情。</p>
+</div></section></main>
 
 <!-- SIX TABS -->
 <nav class="tabs">
@@ -1031,12 +1042,13 @@ BTC/TWD 請輸入一枚 BTC 的台幣價格。
 </nav>
 
 <script src="market-calendar.js?v=271210100000"></script>
-<script src="app.js?v=271212013600"></script>
+<script src="app.js?v=271212021200"></script>
+<script src="holdings-watch.js?v=271212021200"></script>
 <script src="risk.js?v=261121201500"></script>
 <script>
 if('serviceWorker' in navigator){
-  navigator.serviceWorker.register('./sw.js?v=271212013600');
+  navigator.serviceWorker.register('./sw.js?v=271212021200');
 }
 </script>
-<dialog id="assetDetailDialog"><button type="button" onclick="this.closest('dialog').close()">返回</button><div id="assetDetailBody"></div></dialog></body>
+<dialog id="watchHealthDialog"><form method="dialog"><button>關閉</button></form><h2 id="watchHealthName">技術健康燈</h2><p id="watchHealthWhy"></p><p class="watch-note">技術面觀察不等於資產安全或買賣建議；不衡量信用風險，也不保證未來走勢。</p></dialog><dialog id="assetDetailDialog"><button type="button" onclick="this.closest('dialog').close()">返回</button><div id="assetDetailBody"></div></dialog></body>
 </html>

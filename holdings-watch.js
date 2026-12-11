@@ -1,0 +1,191 @@
+/* Portfolio view only. Never writes asset quantities, ledgers, valuation data or quotes used in summaries. */
+(()=>{
+'use strict';
+const pane=byId('holdings-market'), entry=byId('watchOpen'), button=byId('watchRefresh'), list=byId('watchRows'), status=byId('watchStatus');
+if(!pane||!entry||!button||!list||!status)return;
+const securities=new Map(), series=new Map(), cryptos=new Map(), cryptoErrors=new Map(), errors=new Map();
+let shown=false, reading=false, timer=0, sockets=[], retry=0, reattempt=0, generation=0, pendingRender=0, oldScroll=0;
+const minute=60000, twZone='Asia/Taipei', twClock=new Intl.DateTimeFormat('zh-TW',{timeZone:twZone,month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
+const verified=(n)=>Number.isFinite(Number(n))&&Number(n)>0;
+const stamp=(s)=>typeof s==='number'?(s<1e12?s*1000:s):Date.parse(s||'');
+const actualTime=(t)=>Number.isFinite(t)&&t>0&&t<=Date.now()+60000;
+const clock=(t)=>actualTime(t)?twClock.format(new Date(t)):'時間未提供';
+const indices=[
+ {id:'TWII',symbol:'^TWII',name:'加權指數',currency:'TWD',index:true},
+ {id:'TXF',symbol:'WTX&',name:'台指期（近月）',currency:'TWD',index:true},
+ {id:'VIX',symbol:'^VIX',name:'VIX 波動率',currency:'USD',index:true},
+ {id:'SOX',symbol:'^SOX',name:'費半',currency:'USD',index:true},
+ {id:'DXY',symbol:'DX-Y.NYB',name:'美元指數 DXY',currency:'USD',index:true},
+ {id:'SP500',symbol:'^GSPC',name:'S&P 500',currency:'USD',index:true},
+ {id:'NASDAQ',symbol:'^IXIC',name:'NASDAQ',currency:'USD',index:true},
+ {id:'DJI',symbol:'^DJI',name:'道瓊',currency:'USD',index:true}
+];
+const symbols=a=>a.index?[a.symbol]:securityQuoteSymbols(a);
+const isCrypto=a=>a.type==='crypto'&&a.currency==='TWD'&&['BTC','ETH'].includes(a.id);
+const watchAssets=()=>state.assets.filter(a=>position(a).q>0);
+const pct=(q,p)=>verified(p)&&verified(q)?(Number(q)/Number(p)-1)*100:null;
+const bank=()=>state.bankReserve&&Number.isFinite(Number(state.bankReserve.balance))?Number(state.bankReserve.balance):null;
+function pointsFor(arr){
+ const seen=new Map();
+ for(const point of Array.isArray(arr)?arr.slice(-320):[]){
+  const t=stamp(point?.time),v=Number(point?.value);
+  if(actualTime(t)&&verified(v))seen.set(t,v);
+ }
+ return [...seen.entries()].sort((a,b)=>a[0]-b[0]).slice(-120).map(([time,value])=>({time,value}));
+}
+function chart(points,tone){
+ if(points.length<2)return '<small>—</small>';
+ const lo=Math.min(...points.map(x=>x.value)),hi=Math.max(...points.map(x=>x.value)),t0=points[0].time,t1=points.at(-1).time;
+ const line=points.map(p=>(2+(p.time-t0)/Math.max(1,t1-t0)*86).toFixed(2)+','+(hi===lo?15:28-(p.value-lo)/(hi-lo)*26).toFixed(2)).join(' ');
+ return '<svg class="'+tone+'" viewBox="0 0 90 30" aria-label="期間走勢" role="img"><polyline points="'+line+'" fill="none" stroke="currentColor" stroke-width="1.8" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+}
+function watchAmount(amount,currency){return new Intl.NumberFormat('zh-TW',{style:'currency',currency:currency==='USD'?'USD':'TWD',minimumFractionDigits:2,maximumFractionDigits:4}).format(Number(amount));}
+function describe(a){
+ if(isCrypto(a)&&cryptos.has(a.id)){
+  const q=cryptos.get(a.id), live=!cryptoErrors.has(a.id)&&!!q.trade&&Date.now()-q.trade<180000, tradeFresh=q.trade&&Date.now()-q.trade<180000;
+  return {value:q.tradePrice??q.tickerPrice,delta:q.delta,points:q.points||[],label:live?'即時 · BitoPro':tradeFresh?'最後成交 · 串流未連線':'BitoPro 最近成交',ts:q.trade||null,note:cryptoErrors.get(a.id)||'',period:'24 小時'};
+ }
+ const fallback=price(a), q=securities.get(a.id)||fallback, line=series.get(a.id);
+ const t=stamp(q?.quote_time||q?.retrieved_at), p=verified(q?.value)?Number(q.value):null;
+ const market=securityQuoteSymbols(a).length>0&&a.type!=='collection'&&a.type!=='fund';
+ const change=market&&line&&q&&line.date===q.date?pct(p,line.prev_close):null;
+ let label='無行情';
+ if(a.type==='fund')label='基金淨值';
+ else if(a.type==='collection')label='參考估值';
+ else if(isCrypto(a)&&p!==null)label='最近行情 · 非串流';
+ else if(market&&p!==null)label=q.automatic===false?'手動參考價':'最近行情 · 可能延遲';
+ return {value:p,delta:change,points:line?.points||[],label,ts:actualTime(t)&&q?.automatic!==false?t:null,date:q?.date,note:errors.get(a.id)||cryptoErrors.get(a.id)||'',period:'今日'};
+}
+function healthFor(a){
+ if(!a.type||['bank','collection','fund','crypto'].includes(a.type))return {tone:'gray',label:'未評估',reason:'這類資產不套用股票與 ETF 的技術門檻。'};
+ const dataset=series.get(a.id), input=dataset?.daily||[];
+ const sorted=[...new Map(input.filter(x=>dateValid(x?.date)&&verified(x?.value)).map(x=>[x.date,Number(x.value)])).entries()].sort((a,b)=>a[0].localeCompare(b[0])).slice(-61);
+ if(sorted.length<61)return {tone:'gray',label:'資料不足',reason:'需要 61 筆交易日收盤價，才可比較 20／60 日趨勢與波動。'};
+ const t=Date.parse(sorted.at(-1)[0]+'T00:00:00Z');if(Date.now()-t>7*86400000)return {tone:'gray',label:'資料過期',reason:'最新有效收盤價超過 7 天，不對照過期資料亮燈。'};
+ const xs=sorted.map(x=>x[1]),avg=a=>a.reduce((u,v)=>u+v,0)/a.length;
+ const tail=xs.at(-1),m20=avg(xs.slice(-20)),m60=avg(xs.slice(-60));
+ const daily=xs.slice(1).map((v,i)=>Math.log(v/xs[i]));
+ const vol=a=>{const m=avg(a);return Math.sqrt(avg(a.map(x=>(x-m)**2)));};
+ const v20=vol(daily.slice(-20)),v60=vol(daily);
+ const flags=[tail<m20,m20<m60,v60>1e-8&&v20>v60*1.5], n=flags.filter(Boolean).length;
+ return {tone:n>1?'red':n===1?'yellow':'green',label:n>1?'不健康':n===1?'危險':'健康',
+  reason:[flags[0]?'注意：收盤低於 20 日均線':'收盤不低於 20 日均線',flags[1]?'注意：20 日均線低於 60 日均線':'20 日均線不低於 60 日均線',flags[2]?'注意：20 日波動高於 60 日波動的 1.5 倍':'短期波動未高於門檻','資料截至 '+sorted.at(-1)[0]].join('\n')};
+}
+function row(a,s){
+ const sign=Number.isFinite(s.delta)?s.delta>0?'watch-up':s.delta<0?'watch-down':'':'';
+ const delta=Number.isFinite(s.delta)?(s.delta>0?'+':'')+s.delta.toFixed(2)+'%':'—';
+ const lamp=healthFor(a);
+ const info=(s.ts?clock(s.ts):s.date||'')+(s.note?' · '+s.note:'');
+ return '<div class="watch-row" data-watch-symbol="'+safe(a.id)+'"><div class="watch-title"><b>'+safe(a.name||a.id)+'</b><small>'+safe(a.id+' · '+s.label)+'</small>'+(info?'<small class="watch-meta">'+safe(info)+'</small>':'')+'</div><div class="watch-chart">'+chart(s.points,sign)+'</div><div class="watch-quote"><b>'+safe(s.value!==null&&s.value!==undefined?watchAmount(s.value,a.currency):'—')+'</b><small class="'+sign+'">'+(delta==='—'?'—':safe(s.period+' '+delta))+'</small></div><button type="button" class="watch-lamp watch-lamp-'+lamp.tone+'" data-watch-health="'+safe(a.id)+'" aria-label="'+safe(a.id+' 技術健康 '+lamp.label)+'"><span aria-hidden="true"></span><small>'+safe(lamp.label)+'</small></button></div>';
+}
+function drawIndices(){
+ const grid=byId('watchIndexGrid');
+ grid.innerHTML=indices.map(a=>{
+  const live=securities.get(a.id), shared=feed.indices?.[a.id], q=live||shared, t=stamp(q?.quote_time||q?.retrieved_at);
+  const data=series.get(a.id), raw=live&&data?.date===live.date?pct(live.value,data.prev_close):(live?null:shared?.change_pct), change=raw===null||raw===undefined||raw===''?null:Number(raw);
+  const css=Number.isFinite(change)?change>0?'watch-up':change<0?'watch-down':'':'';
+  const label=Number.isFinite(change)?(change>0?'+':'')+change.toFixed(2)+'%':'—';
+  return '<div class="watch-index"><div><b>'+safe(a.name)+'</b><time>'+safe(actualTime(t)?clock(t):q?.date||(errors.has(a.id)?'暫無行情':'待查詢'))+'</time></div><div class="watch-index-data"><strong>'+safe(verified(q?.value)?Number(q.value).toLocaleString('zh-TW',{maximumFractionDigits:2}):'—')+'</strong><small class="'+css+'">'+label+'</small></div></div>';
+ }).join('');
+}
+function draw(){
+ if(!shown||document.hidden)return;
+ drawIndices();
+ const rows=watchAssets().map(a=>row(a,describe(a)));
+ if(bank()!==null)rows.push(row({id:'存款',name:'銀行存款',currency:'TWD'},{value:bank(),delta:null,points:[],label:'已記錄金額',period:'',note:''}));
+ list.innerHTML=rows.join('')||'<p class="watch-empty">目前沒有已持有的標的。</p>';
+}
+function queueDraw(){if(pendingRender)return;pendingRender=setTimeout(()=>{pendingRender=0;draw();},250);}
+async function refresh(){
+ if(!shown||document.hidden||reading)return;
+ const version=generation;
+ reading=true;button.disabled=true;status.textContent='正在整理持倉行情…';
+ const assets=[...indices,...watchAssets().filter(a=>!['fund','collection'].includes(a.type)&&symbols(a).length)];
+ let ok=0, fail=0;
+ try {
+   const cfg=await fetchSecurityWithDeadline('quote-config.json',4000);
+   if(!cfg.ok||!cfg.data?.endpoint)throw Error('股票與 ETF 查價服務尚未設定');
+   const endpoint=new URL(cfg.data.endpoint,location.href);
+   if((endpoint.protocol!=='https:'&&endpoint.origin!==location.origin)||endpoint.username||endpoint.password)throw Error('查價服務網址無效');
+   let i=0;
+   await Promise.all(Array.from({length:Math.min(5,assets.length)},async()=>{
+    while(i<assets.length&&shown&&version===generation){
+      const a=assets[i++];let got=false,why='無法取得行情';
+      for(const symbol of symbols(a)){
+       if(!shown||version!==generation)break;
+       const url=new URL(endpoint);url.searchParams.set('symbol',symbol);url.searchParams.set('currency',a.currency);url.searchParams.set('series','1');
+       try{
+        const result=await fetchSecurityWithDeadline(url,8500),q=result.data,t=stamp(q?.quote_time||q?.retrieved_at);
+        if(!result.ok||!verified(q?.value)||q?.symbol!==symbol||q.currency!==a.currency||!actualTime(t)||!dateValid(q.date)){
+         why=typeof q?.error==='string'?q.error:'來源未提供有效行情';continue;
+        }
+        if(version!==generation)break;
+        const old=securities.get(a.id);if(!old||stamp(old.quote_time||old.retrieved_at)<=t)securities.set(a.id,{...q,automatic:true});
+        if(Array.isArray(q.intraday)){
+         const pts=pointsFor(q.intraday);
+         series.set(a.id,{points:pts,date:q.date,prev_close:verified(q.prev_close)?Number(q.prev_close):null,daily:Array.isArray(q.daily_closes)?q.daily_closes.slice(-90):[]});
+        }
+        errors.delete(a.id);got=true;ok++;break;
+       }catch(e){why=e.name==='AbortError'?'查詢逾時':'無法連線';}
+      }
+      if(!got&&version===generation){errors.set(a.id,why.slice(0,120));fail++;}
+      if(version===generation)queueDraw();
+    }
+   }));
+   if(version===generation)status.textContent=(ok?'已查詢 '+ok+' 項指數／標的。':'')+(fail?' '+fail+' 檔未能更新，保留最近可用報價。':'')+'加密貨幣狀態以各列為準。';
+ }catch(e){if(version===generation)status.textContent=e.message+'；保留已有資料。';}
+ finally{if(version===generation){reading=false;button.disabled=false;draw();}}
+}
+function stopStreams(){for(const sock of sockets){sock.onclose=null;sock.close();}sockets=[];clearTimeout(reattempt);reattempt=0;}
+function connectStreams(){
+ stopStreams();if(!shown||document.hidden)return;
+ const allowed=new Set(watchAssets().filter(isCrypto).map(x=>x.id+'_TWD'));
+ if(!allowed.size)return;
+ const current=generation;
+ for(const pair of allowed)cryptoErrors.set(pair.split('_')[0],'串流連線中');
+ const open=(channel)=>{
+  const sock=new WebSocket('wss://stream.bitopro.com/ws/v1/pub/'+channel+'/'+[...allowed].join(','));
+  sockets.push(sock);
+  sock.onmessage=e=>{
+   if(current!==generation||!shown)return;
+   try{
+    const q=JSON.parse(e.data);if(!allowed.has(q.pair))return;
+    const id=q.pair.split('_')[0], prev=cryptos.get(id)||{points:[]};
+    if(q.event==='TICKER'&&verified(q.lastPrice)){
+     const time=stamp(q.timestamp);if(!actualTime(time))return;
+     const raw=q.priceChange24hr;
+     cryptos.set(id,{...prev,tickerPrice:Number(q.lastPrice),delta:raw!==null&&raw!==undefined&&raw!==''&&Number.isFinite(Number(raw))?Number(raw):null});
+    }else if(q.event==='TRADE'&&Array.isArray(q.data)){
+     const points=pointsFor([...prev.points,...q.data.map(v=>({time:stamp(v.timestamp),value:Number(v.price)}))]);
+     if(!points.length)return;
+     const last=points.at(-1);cryptos.set(id,{...prev,points,trade:last.time,tradePrice:last.value});
+     cryptoErrors.delete(id);retry=0;
+    }
+    queueDraw();
+   }catch(_){}
+  };
+  sock.onerror=()=>{if(channel==='trades')for(const pair of allowed)cryptoErrors.set(pair.split('_')[0],'串流連線中斷');queueDraw();};
+  sock.onclose=()=>{if(current!==generation||!shown||document.hidden)return;if(channel==='trades')for(const pair of allowed)cryptoErrors.set(pair.split('_')[0],'串流重連中');queueDraw();if(!reattempt)reattempt=setTimeout(connectStreams,Math.min(30000,2000*2**Math.min(retry++,4)));};
+ };
+ try{open('trades');open('tickers');}catch(_){for(const pair of allowed)cryptoErrors.set(pair.split('_')[0],'無法啟動串流');draw();}
+}
+function stop(){shown=false;generation++;reading=false;button.disabled=false;clearInterval(timer);clearTimeout(pendingRender);pendingRender=0;stopStreams();}
+function close(){stop();document.querySelector('[data-tab="overview"]')?.click();if(byId('overview')?.classList.contains('hidden')){document.querySelectorAll('main>section').forEach(el=>el.classList.toggle('hidden',el.id!=='overview'));document.body.classList.remove('risk-mode');}window.scrollTo(0,oldScroll);entry.focus({preventScroll:true});}
+entry.addEventListener('click',()=>{
+ oldScroll=window.scrollY;shown=true;generation++;
+ document.querySelectorAll('main>section').forEach(el=>el.classList.toggle('hidden',el!==pane));
+ window.scrollTo(0,0);byId('watchHeading')?.focus({preventScroll:true});
+ draw();connectStreams();void refresh();
+ clearInterval(timer);timer=setInterval(()=>{if(shown&&!document.hidden){draw();void refresh();}},30000);
+});
+list.addEventListener('click',e=>{
+ const trigger=e.target.closest('[data-watch-health]');if(!trigger)return;
+ const a=watchAssets().find(x=>x.id===trigger.dataset.watchHealth)||{name:'銀行存款'}, h=healthFor(a);
+ byId('watchHealthName').textContent=(a.name||a.id)+' · '+h.label;byId('watchHealthWhy').textContent=h.reason;
+ byId('watchHealthDialog').showModal();
+});
+byId('watchBack').addEventListener('click',close);button.addEventListener('click',refresh);
+document.addEventListener('keydown',e=>{if(shown&&!byId('watchHealthDialog').open&&e.key==='Escape'){e.preventDefault();close();}});
+document.querySelectorAll('[data-tab]').forEach(el=>el.addEventListener('click',()=>{if(shown)stop();},true));
+document.addEventListener('visibilitychange',()=>{if(!shown)return;if(document.hidden)stopStreams();else{draw();connectStreams();void refresh();}});
+})();
