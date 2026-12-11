@@ -1,5 +1,5 @@
 'use strict';
-// MONO WEALTH V27.1211.091500 — full valuation coverage and header build version.
+// MONO WEALTH V27.1211.100000 — full valuation coverage and header build version.
 // Never change this storage key: existing holdings and trades live here.
 const KEY='marlowe_wealth_v2', BTC_STALE_HOURS=2;
 // V26.1113.09: monthly budget and reliable add-asset; historical contributions and snapshots visible in calendar; preserved storage.
@@ -217,9 +217,9 @@ function renderBtcStatus(){
 function updateBuildVersion(){
   const heading=document.querySelector('h1');if(!heading||!heading.textContent.includes('WEALTH'))return;
   const small=heading.querySelector('small');
-  if(small)small.textContent='V27.1211.091500';
-  else heading.insertAdjacentHTML('beforeend',' <small>V27.1211.091500</small>');
-  document.title='MONO WEALTH V27.1211.091500';
+  if(small)small.textContent='V27.1211.100000';
+  else heading.insertAdjacentHTML('beforeend',' <small>V27.1211.100000</small>');
+  document.title='MONO WEALTH V27.1211.100000';
 }
 
 function position(a){let q=num(a.qty)||0,c=num(a.cost)||0;const trades=state.trades.filter(t=>t.asset===a.id).sort((x,y)=>String(x.date).localeCompare(String(y.date))||(x.created||0)-(y.created||0));for(const t of trades){const tq=num(t.qty)||0,tp=num(t.price)||0,tf=num(t.fee)||0;if(t.side==='buy'){q+=tq;c+=tq*tp+tf;}else if(t.side==='sell'&&tq<=q+1e-8){const avg=q>0?c/q:0;c-=avg*tq;q-=tq;if(Math.abs(q)<1e-8){q=0;c=0;}}}return {q,c};}
@@ -1190,7 +1190,7 @@ function updateHeroAssetMode(){
 }
 function installSavingsHeroSwitch(){const toggle=()=>{monoHeroMode=({assets:'trend',trend:'goal',goal:'assets'})[monoHeroMode];byId('heroPeriodView').hidden=true;updateHeroAssetMode();renderAssetTrend();};for(const el of [byId('heroModeSwitch'),byId('heroViewTitle')]){el.setAttribute('role','button');el.tabIndex=0;el.addEventListener('click',toggle);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}});}}
 function installAssetDetails(){const grid=byId('assetGrid');const open=e=>{const row=e.target.closest('[data-asset-detail]');if(!row)return;const a=state.assets.find(x=>x.id===row.dataset.assetDetail);if(!a)return;const z=valuation(a),cut=new Date(Date.now()-29*86400000).toISOString().slice(0,10),map=new Map();for(const o of dailyMarketArchive.observations||[]){const p=o.prices?.[a.id];if(validQuote(p)&&dateValid(p.date)&&p.date>=cut)map.set(p.date,Number(p.value));}if(validQuote(z.p)&&dateValid(z.p.date)&&z.p.date>=cut)map.set(z.p.date,Number(z.p.value));const points=[...map].sort((x,y)=>x[0].localeCompare(y[0])),values=points.map(x=>x[1]),lo=Math.min(...values),hi=Math.max(...values);const coords=points.map((x,i)=>`${8+i*304/Math.max(1,points.length-1)},${95-(x[1]-lo)/Math.max(hi-lo,1e-9)*85}`).join(' ');byId('assetDetailBody').innerHTML=`<h2>${safe(a.name)} · 30 日走勢</h2><p>${z.p?money(Number(z.p.value),a.currency):'待報價'} · ${safe(z.p?.date||'')}</p>${points.length>1?`<svg viewBox="0 0 320 105"><polyline points="${coords}" fill="none" stroke="#a5cafa" stroke-width="2.5"/></svg><small>${points[0][0]} ～ ${points.at(-1)[0]} · ${points.length} 筆有效報價</small>`:'<p>歷史報價不足，不補造曲線。</p>'}<p>持有 ${fmtQty(z.q)} · 成本 ${z.costTwd===null?'待確認':money(z.costTwd)}</p><p>損益 ${z.value===null||z.costTwd===null?'待確認':money(z.value-z.costTwd)}</p>`;byId('assetDetailDialog').showModal();};grid.addEventListener('click',open);grid.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){if(e.target.closest('[data-asset-detail]')){e.preventDefault();open(e);}}});}
-// SAVINGS V27.1211.091500: separate ledger, never written to marlowe_wealth_v2.
+// SAVINGS V27.1211.100000: separate ledger, never written to marlowe_wealth_v2.
 const SAVINGS_KEY='mono_wealth_savings_v1';
 function savingsRead(){
   try{const x=JSON.parse(localStorage.getItem(SAVINGS_KEY));return x&&Array.isArray(x.entries)?x.entries:[];}
@@ -1279,12 +1279,71 @@ function renderDecemberDecision(){
  const status=done>=target?'股數已達標・仍須核對交割':done>0?'部分成交・核對交割':'配置已批准・資金待核對';
  panel.innerHTML=`<details${archiveOpen?' open':''}><summary>2026 歷史策略｜12 月年終防守、631／721</summary>${decemberTarget}${general}<div class="between"><small>2026-12 · 年終買進計畫</small><small>${status}</small></div><div class="budget-amount">${money(plan.estimate)}</div><div class="budget-sub">原計畫 ${money(plan.budget)}｜核准預估增加 ${money(plan.estimate-plan.budget)}</div>${rows.map(l=>`<div class="item"><div class="between"><b style="color:${l.color}">${l.id} · ${l.qty} 股</b><b>${money(l.qty*l.unit)}</b></div><small>券商參考 ${money(l.unit)}／股｜已登錄買入 ${fmtQty(l.bought)} 股</small></div>`).join('')}<div class="between"><small>成交股數進度</small><small>${fmtQty(done)} / ${target} 股</small></div><div class="budget-track"><div style="height:100%;width:${done/target*100}%;background:#85b6f8"></div></div><p class="hint">決策版本 ${plan.version}｜12/10–12/31 同標的正式買入紀錄推算；不計既有持倉或預估入庫。計畫不計入資產或已投入；實際成交由交易簿計入一次。金額為券商估價，費用及扣款待核對。下單前確認薪資入帳、必要支出、預備金及交割安全。</p></details>`;
 }
-function renderStrategy(t){const total=CATEGORY_ORDER.reduce((n,k)=>n+(t[k]||0),0),def=(t.bond||0)+(t.bank||0)+(t.metal||0),pct=total?def/total*100:0;byId('strategyActual').innerHTML=total?`<div class="strategy-bar"><span style="width:${100-pct}%;background:#bd6655"></span><span style="width:${pct}%;background:#85b6f8"></span></div><p>風險資產 ${(100-pct).toFixed(2)}% ｜ 防守 ${pct.toFixed(2)}%</p>`:'尚無估值';}
+const STRATEGY_REFERENCE_DEFENSE=40; // Display-only reference, not an approved allocation rule.
+const STRATEGY_UI_COLLAPSED_KEY='mono_wealth_strategy_collapsed_v1';
+function attackDefenseDisplay(t){
+ const total=CATEGORY_ORDER.reduce((n,k)=>n+(t[k]||0),0);
+ const def=(t.bond||0)+(t.bank||0)+(t.metal||0);
+ if(!(total>0))return null;
+ const defense=def/total*100;
+ return {attack:100-defense,defense};
+}
+function strategyRatioMarkup(label,ratio,digits){
+ const amounts=ratio?'攻擊 '+ratio.attack.toFixed(digits)+'%、防守 '+ratio.defense.toFixed(digits)+'%':'尚無估值';
+ const values=ratio?'<span class="strategy-attack">攻擊 '+ratio.attack.toFixed(digits)+'%</span><span class="strategy-defense">防守 '+ratio.defense.toFixed(digits)+'%</span>':'<span>尚無估值</span>';
+ const size=Math.min(100,Math.max(0,ratio?.defense??0));
+ const bars=ratio?'<span style="width:'+(100-size)+'%;background:#bd6655"></span><span style="width:'+size+'%;background:#85b6f8"></span>':'';
+ return '<div class="strategy-ratio" role="group" aria-label="'+label+'：'+amounts+'"><div class="strategy-ratio-label" aria-hidden="true"><span>'+label+'</span><span class="strategy-ratio-value">'+values+'</span></div><div class="strategy-bar" aria-hidden="true">'+bars+'</div></div>';
+}
+function renderStrategy(t){
+ const current=attackDefenseDisplay(t),ref={attack:100-STRATEGY_REFERENCE_DEFENSE,defense:STRATEGY_REFERENCE_DEFENSE};
+ byId('strategyActual').innerHTML=strategyRatioMarkup('目前比例',current,2);
+ const reference=strategyRatioMarkup('健康比例（暫定）',ref,0);
+ byId('strategyHealthy').innerHTML=reference;
+ byId('strategyHealthyDetails').innerHTML=reference;
+ const gap=current?current.defense-ref.defense:null;
+ const diff=(gap===null?null:Math.abs(gap).toFixed(2));
+ byId('strategyGap').textContent=gap===null?'差距：尚無估值，無法比較。':Number(diff)===0?'較暫定比例：相差 0.00 個百分點。':'較暫定比例：攻擊'+(gap<0?'高':'低')+' '+diff+'、防守'+(gap<0?'低':'高')+' '+diff+' 個百分點。';
+}
+function installStrategyCard(){
+ const card=byId('strategyOverview'),collapse=byId('strategyCollapse'),flip=byId('strategyFlip'),body=byId('strategyBody'),face=byId('strategyFace');
+ if(!card||!collapse||!flip||!body||!face)return;
+ let collapsed=false,back=false,flipping=false;
+ try{collapsed=localStorage.getItem(STRATEGY_UI_COLLAPSED_KEY)==='1';}catch{}
+ function showCollapse(){
+  card.classList.toggle('is-collapsed',collapsed);
+  collapse.setAttribute('aria-expanded',String(!collapsed));
+  collapse.setAttribute('aria-label',collapsed?'展開攻防配置':'收合攻防配置');
+  body.setAttribute('aria-hidden',String(collapsed));body.inert=collapsed;
+ }
+ function showFace(){
+  byId('strategyFront').hidden=back;byId('strategyBack').hidden=!back;
+  byId('strategyTitleFace').textContent=back?'DETAILS':'STRATEGY';
+  flip.setAttribute('aria-label',back?'攻防配置 DETAILS，顯示目前比例':'攻防配置 STRATEGY，顯示詳情');
+ }
+ collapse.addEventListener('click',()=>{
+  collapsed=!collapsed;showCollapse();
+  try{localStorage.setItem(STRATEGY_UI_COLLAPSED_KEY,collapsed?'1':'0');}catch{}
+ });
+ flip.addEventListener('click',async()=>{
+  if(flipping)return;
+  if(collapsed||typeof face.animate!=='function'||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches){back=!back;showFace();return;}
+  flipping=true;
+  try{
+   const outgoing=face.animate([{transform:'rotateY(0deg)'},{transform:'rotateY(-90deg)'}],{duration:135,easing:'ease-in',fill:'forwards'});
+   await outgoing.finished.catch(()=>{});
+   back=!back;showFace();outgoing.cancel();
+   const incoming=face.animate([{transform:'rotateY(90deg)'},{transform:'rotateY(0deg)'}],{duration:165,easing:'ease-out'});
+   await incoming.finished.catch(()=>{});
+  }finally{flipping=false;}
+ });
+ showCollapse();showFace();
+}
 function installAllocation(){byId('incomeDate').value=twDate();byId('bankDate').value=twDate();for(const id of ['incomeType','incomeAmount','incomeDate'])byId(id).addEventListener('input',renderPlanPreview);renderPlanPreview();byId('incomeSave').onclick=()=>{const amount=Number(byId('incomeAmount').value),date=byId('incomeDate').value,type=byId('incomeType').value,note=byId('incomeNote').value.trim();if(usesDefenseFirst2027(date))return alert(DEFENSE_FIRST_2027_PLAN_HOLD);if(!Number.isFinite(amount)||amount<=0||!dateValid(date))return alert('請確認金額及日期');if(!confirm('儲存分配計畫？不會新增交易或存款。'))return;state.incomePlans.push({id:String(Date.now()),amount:Math.round(amount*100)/100,date,type,note,done:[]});save();render();};byId('incomeHistory').addEventListener('change',e=>{const x=state.incomePlans.find(x=>x.id===e.target.dataset.plan);if(x){x.done??=[];x.done[Number(e.target.dataset.line)]=e.target.checked;save();}});byId('incomeHistory').addEventListener('click',e=>{const id=e.target.dataset.planDelete;if(id&&confirm('刪除此分配計畫？不影響交易。')){state.incomePlans=state.incomePlans.filter(x=>x.id!==id);save();render();}});byId('bankSave').onclick=()=>{const raw=byId('bankAmount').value,amount=Number(raw),date=byId('bankDate').value,contribution=Number(byId('bankContribution').value||0);if(!raw.trim()||!Number.isFinite(amount)||amount<0||!dateValid(date)||!Number.isFinite(contribution)||contribution<0||contribution>amount)return alert('請核對餘額、日期及新增儲備');if(!confirm('確認實際銀行餘額？請勿重複登記同一筆固定收入儲備。'))return;const entries=state.bankReserve?.contributions||[];if(contribution&&entries.some(x=>x.date===date&&x.amount===contribution))return alert('已有相同日期及金額的儲備紀錄');if(contribution)entries.push({date,amount:contribution,source:'salary'});state.bankReserve={balance:amount,date,contributions:entries};byId('bankContribution').value='';save();render();};}
 
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('main>section').forEach(s=>s.classList.toggle('hidden',s.id!==b.dataset.tab));document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));window.scrollTo(0,0);}));
 byId('tradedate').value=today();byId('manualdate').value=today();
-try{updateBuildVersion();installReliableAddAsset();installTradeLedger();installEthSetup();installOverviewRefresh();installAssetTrend();installEstimatedUI();installSavingsHeroSwitch();installAssetDetails();for(const id of ['estimateFx','estimatePrice'])byId(id)?.addEventListener('input',e=>{e.target.dataset.userEdited='1';});installAssetCardInteractions();installAllocation();const sortEl=byId('portfolioSort');sortEl.value=state.portfolioSort||'default';if(!sortEl.value)sortEl.value='default';sortEl.addEventListener('change',()=>{state.portfolioSort=sortEl.value;save();renderCategoryDetails({});});installCompactPortfolioSort();installCalendar();installHistoryFilters();render();loadHistoricalArchive();loadCalendarBackup();loadDailyMarketArchive();loadFeed();}catch(e){byId('feedstatus').textContent='程式錯誤：'+e.message;alert('WEALTH 啟動失敗：'+e.message);}
+try{updateBuildVersion();installReliableAddAsset();installTradeLedger();installEthSetup();installOverviewRefresh();installAssetTrend();installEstimatedUI();installSavingsHeroSwitch();installAssetDetails();for(const id of ['estimateFx','estimatePrice'])byId(id)?.addEventListener('input',e=>{e.target.dataset.userEdited='1';});installAssetCardInteractions();installAllocation();installStrategyCard();const sortEl=byId('portfolioSort');sortEl.value=state.portfolioSort||'default';if(!sortEl.value)sortEl.value='default';sortEl.addEventListener('change',()=>{state.portfolioSort=sortEl.value;save();renderCategoryDetails({});});installCompactPortfolioSort();installCalendar();installHistoryFilters();render();loadHistoricalArchive();loadCalendarBackup();loadDailyMarketArchive();loadFeed();}catch(e){byId('feedstatus').textContent='程式錯誤：'+e.message;alert('WEALTH 啟動失敗：'+e.message);}
 
 /* MARKET RISK toggle: tapping active Overview enters risk mode. */
 (function(){const btn=document.querySelector('[data-tab="overview"]');if(!btn)return;let risk=false;const setRisk=on=>{risk=on;document.body.classList.toggle('risk-mode',on);document.querySelectorAll('main>section').forEach(s=>s.classList.toggle('hidden',s.id!==(on?'market-risk':'overview')));if(on&&window.loadMarketRisk)window.loadMarketRisk();window.scrollTo(0,0);};btn.addEventListener('click',function(e){if(risk){e.stopImmediatePropagation();setRisk(false);return;}if(btn.classList.contains('active')&&!document.getElementById('overview').classList.contains('hidden')){e.stopImmediatePropagation();setRisk(true);}},true);document.querySelectorAll('[data-tab]:not([data-tab="overview"])').forEach(b=>b.addEventListener('click',()=>{risk=false;document.body.classList.remove('risk-mode')},true));})();

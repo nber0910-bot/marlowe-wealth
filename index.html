@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#10151f">
 <link rel="manifest" href="manifest.webmanifest">
-<title>MONO WEALTH V27.1211.091500</title>
+<title>MONO WEALTH V27.1211.100000</title>
 <style>
 :root{
   font-family:-apple-system,BlinkMacSystemFont,'Noto Sans TC',sans-serif;
@@ -664,7 +664,33 @@ body.risk-mode #market-risk{padding-top:12px;}
 #valuationHero #assetTrendCard .trend-controls button{font-size:10px!important;padding:3px 5px!important}
 #valuationHero #heroSavingsSummary small{font-size:clamp(9px,2.6vw,11px)!important;white-space:normal!important}
 </style>
-<style>.market-light{display:inline-block;width:6px;height:6px;border-radius:50%;flex:none;vertical-align:middle;margin-left:3px}.market-light[hidden]{display:none}</style><style>.market-ticker{box-sizing:border-box!important;height:38px!important}.market-ticker-track{gap:0!important}.market-ticker .ticker-item{flex:0 0 36px!important;line-height:1.2!important;filter:none!important;opacity:1!important}</style><style>html,body{max-width:100%;overflow-x:hidden;touch-action:pan-y}button,a{touch-action:manipulation}input,select,textarea{font-size:16px!important} .hero-icon-row{display:flex;gap:5px;align-items:center}#valuationHero .hero-icon-row button{width:28px!important;height:28px!important;min-height:28px!important;padding:0!important;margin:0!important;font-size:16px!important;line-height:1!important;flex:none}#dividends .hero-icon-row button{flex:1;padding:8px 3px;font-size:12px}#dividends .item{overflow-wrap:anywhere} </style></head>
+<style>.market-light{display:inline-block;width:6px;height:6px;border-radius:50%;flex:none;vertical-align:middle;margin-left:3px}.market-light[hidden]{display:none}</style><style>.market-ticker{box-sizing:border-box!important;height:38px!important}.market-ticker-track{gap:0!important}.market-ticker .ticker-item{flex:0 0 36px!important;line-height:1.2!important;filter:none!important;opacity:1!important}</style><style>html,body{max-width:100%;overflow-x:hidden;touch-action:pan-y}button,a{touch-action:manipulation}input,select,textarea{font-size:16px!important} .hero-icon-row{display:flex;gap:5px;align-items:center}#valuationHero .hero-icon-row button{width:28px!important;height:28px!important;min-height:28px!important;padding:0!important;margin:0!important;font-size:16px!important;line-height:1!important;flex:none}#dividends .hero-icon-row button{flex:1;padding:8px 3px;font-size:12px}#dividends .item{overflow-wrap:anywhere} </style><style>
+#strategyOverview{padding:3px 14px;margin-block:12px}
+#strategyOverview .strategy-header{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#strategyOverview h2{margin:0;flex:1;min-width:0}
+#strategyOverview .strategy-header button{display:flex;align-items:center;min-height:44px;margin:0;border:0;background:transparent;color:inherit;font-family:inherit}
+#strategyOverview .strategy-flip{gap:6px;flex-wrap:wrap;text-align:left;justify-content:flex-start;width:100%;padding:2px 4px 2px 0;font-size:clamp(15px,4vw,18px);font-weight:700;line-height:1.2}
+#strategyOverview .strategy-flip small{font-size:10px;color:#a5b6cb;letter-spacing:.06em}
+#strategyOverview .strategy-collapse{justify-content:center;flex:0 0 44px;width:44px;padding:0;color:#a5b6cb}
+#strategyOverview button:focus-visible{outline:2px solid #85b6f8;outline-offset:-2px}
+#strategyOverview .strategy-collapse svg{transition:transform 220ms ease;transform:rotate(180deg)}
+#strategyOverview.is-collapsed .strategy-collapse svg{transform:rotate(0)}
+#strategyOverview .strategy-body{display:grid;grid-template-rows:1fr;transition:grid-template-rows 230ms ease}
+#strategyOverview.is-collapsed .strategy-body{grid-template-rows:0fr}
+#strategyOverview .strategy-body-clip{min-height:0;overflow:hidden;perspective:800px}
+#strategyOverview .strategy-face{padding:1px 0 11px;backface-visibility:hidden}
+#strategyOverview [hidden]{display:none!important}
+#strategyOverview .strategy-ratio+.strategy-ratio,#strategyHealthy{margin-top:9px}
+#strategyOverview .strategy-ratio-label{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:3px 8px;font-size:11px;color:#adbed2}
+#strategyOverview .strategy-ratio-value{display:inline-flex;flex-wrap:wrap;gap:2px 7px;font-variant-numeric:tabular-nums}
+#strategyOverview .strategy-attack{color:#df9c8e}
+#strategyOverview .strategy-defense{color:#a7caff}
+#strategyOverview .strategy-ratio .strategy-bar{height:7px;margin:4px 0 0;background:#34465e}
+#strategyOverview .strategy-gap{margin-top:9px;padding-top:8px;border-top:1px solid #35465e}
+#strategyOverview .hint{margin:5px 0;font-size:11px;line-height:1.5}
+#strategyTarget .strategy-bar{height:7px;margin:4px 0 8px}
+@media(prefers-reduced-motion:reduce){#strategyOverview .strategy-body,#strategyOverview .strategy-collapse svg{transition:none}}
+</style></head>
 
 <body>
 <div class="market-ticker" aria-label="主要市場指數與報價"><div class="market-ticker-track" id="marketTicker"><span>市場指數行情讀取中…</span></div></div>
@@ -718,7 +744,29 @@ body.risk-mode #market-risk{padding-top:12px;}
 未估值資產不計入比例。
 </p>
 </div>
-<div class="card"><h2>攻防配置 <small>STRATEGY</small></h2><div id="strategyTarget"><small>631 新增資金目標｜股票55%・黃金5%・債券30%・銀行10%</small><div class="strategy-bar"><span style="width:55%;background:#bd6655"></span><span style="width:5%;background:#d4af37"></span><span style="width:30%;background:#85b6f8"></span><span style="width:10%;background:#86d7c0"></span></div></div><small>實際已估值資產（收藏、加密貨幣列風險；黃金列防守）</small><div id="strategyActual"></div></div><div id="monthlyBudgetPanel" class="monthly-budget-card"></div><div id="decemberDecisionPanel" class="monthly-budget-card" hidden></div>
+<section class="card strategy-overview" id="strategyOverview" aria-labelledby="strategyHeading">
+  <header class="strategy-header">
+    <h2 id="strategyHeading"><button type="button" id="strategyFlip" class="strategy-flip" aria-controls="strategyFace" aria-label="攻防配置 STRATEGY，顯示詳情">攻防配置 <small id="strategyTitleFace">STRATEGY</small></button></h2>
+    <button type="button" id="strategyCollapse" class="strategy-collapse" aria-controls="strategyBody" aria-expanded="true" aria-label="收合攻防配置">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+  </header>
+  <div id="strategyBody" class="strategy-body">
+    <div class="strategy-body-clip">
+      <div id="strategyFace" class="strategy-face">
+        <div id="strategyFront">
+          <div id="strategyActual"></div>
+          <div id="strategyHealthy"></div>
+        </div>
+        <div id="strategyBack" hidden>
+          <div id="strategyTarget"></div>
+          <div class="strategy-gap"><div id="strategyHealthyDetails"></div><p id="strategyGap" class="hint"></p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div id="monthlyBudgetPanel" class="monthly-budget-card"></div><div id="decemberDecisionPanel" class="monthly-budget-card" hidden></div>
 
 <div class="card" style="display:none">
 <h2>估值覆蓋</h2>
@@ -982,11 +1030,11 @@ BTC/TWD 請輸入一枚 BTC 的台幣價格。
 </nav>
 
 <script src="market-calendar.js?v=271210100000"></script>
-<script src="app.js?v=271211091500"></script>
+<script src="app.js?v=271211100000"></script>
 <script src="risk.js?v=261121201500"></script>
 <script>
 if('serviceWorker' in navigator){
-  navigator.serviceWorker.register('./sw.js?v=271211091500');
+  navigator.serviceWorker.register('./sw.js?v=271211100000');
 }
 </script>
 <dialog id="assetDetailDialog"><button type="button" onclick="this.closest('dialog').close()">返回</button><div id="assetDetailBody"></div></dialog></body>
