@@ -3,7 +3,7 @@
 'use strict';
 const pane=byId('holdings-market'), entry=byId('watchOpen'), button=byId('watchRefresh'), list=byId('watchRows'), status=byId('watchStatus');
 if(!pane||!entry||!button||!list||!status)return;
-const securities=new Map(), series=new Map(), cryptos=new Map(), cryptoErrors=new Map(), errors=new Map();
+const securities=new Map(), series=new Map(), cryptos=new Map(), cryptoErrors=new Map(), errors=new Map(), dailyLoadedAt=new Map();
 let shown=false, reading=false, timer=0, sockets=[], retry=0, reattempt=0, generation=0, pendingRender=0, oldScroll=0;
 const minute=60000, twZone='Asia/Taipei', twClock=new Intl.DateTimeFormat('zh-TW',{timeZone:twZone,month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
 const verified=(n)=>Number.isFinite(Number(n))&&Number(n)>0;
@@ -21,6 +21,11 @@ const indices=[
  {id:'DJI',symbol:'^DJI',name:'道瓊',currency:'USD',index:true}
 ];
 const symbols=a=>a.index?[a.symbol]:securityQuoteSymbols(a);
+// App's legacy grouping is visual, not proof that an asset is a physical collectible.
+const knownFunds=new Set(['FUBON_SP500','FUBON_NASDAQ100','YUANTA_NEW','YUANTA_DIV']);
+const chartedFund=a=>a.type==='fund'&&a.currency==='TWD'&&knownFunds.has(a.id);
+const listedInCollection=new Set(['NVDA','KO','TSLA','AAPL','DIS','COKE','SPCX']);
+const securityInWatch=a=>!['fund','bank','crypto'].includes(a.type)&&(a.type!=='collection'||listedInCollection.has(a.id))&&securityQuoteSymbols(a).length>0;
 const isCrypto=a=>a.type==='crypto'&&a.currency==='TWD'&&['BTC','ETH'].includes(a.id);
 const watchAssets=()=>state.assets.filter(a=>position(a).q>0);
 const pct=(q,p)=>verified(p)&&verified(q)?(Number(q)/Number(p)-1)*100:null;
@@ -45,22 +50,28 @@ function describe(a){
   const q=cryptos.get(a.id), live=!cryptoErrors.has(a.id)&&!!q.trade&&Date.now()-q.trade<180000, tradeFresh=q.trade&&Date.now()-q.trade<180000;
   return {value:q.tradePrice??q.tickerPrice,delta:q.delta,points:q.points||[],label:live?'即時 · BitoPro':tradeFresh?'最後成交 · 串流未連線':'BitoPro 最近成交',ts:q.trade||null,note:cryptoErrors.get(a.id)||'',period:'24 小時'};
  }
- const fallback=price(a), q=securities.get(a.id)||fallback, line=series.get(a.id);
+ const fallback=price(a), line=series.get(a.id);
+ if(chartedFund(a)&&line?.daily?.length){
+   const daily=line.daily,last=daily.at(-1);
+   const q=validQuote(fallback)&&fallback.date>last.date?fallback:last, prior=daily.filter(x=>x.date<q.date).at(-1);
+   return {value:Number(q.value),delta:pct(q.value,prior?.value),points:pointsFor(daily.slice(-30).map(x=>({time:x.date+'T00:00:00Z',value:x.value}))),label:'公布淨值',date:q.date,note:'',period:'淨值變動'};
+ }
+ const q=securities.get(a.id)||fallback;
  const t=stamp(q?.quote_time||q?.retrieved_at), p=verified(q?.value)?Number(q.value):null;
- const market=securityQuoteSymbols(a).length>0&&a.type!=='collection'&&a.type!=='fund';
+ const market=securityInWatch(a);
  const change=market&&line&&q&&line.date===q.date?pct(p,line.prev_close):null;
  let label='無行情';
  if(a.type==='fund')label='基金淨值';
- else if(a.type==='collection')label='參考估值';
+ else if(a.type==='collection'&&!market)label='參考估值';
  else if(isCrypto(a)&&p!==null)label='最近行情 · 非串流';
  else if(market&&p!==null)label=q.automatic===false?'手動參考價':'最近行情 · 可能延遲';
  return {value:p,delta:change,points:line?.points||[],label,ts:actualTime(t)&&q?.automatic!==false?t:null,date:q?.date,note:errors.get(a.id)||cryptoErrors.get(a.id)||'',period:'今日'};
 }
 function healthFor(a){
- if(!a.type||['bank','collection','fund','crypto'].includes(a.type))return {tone:'gray',label:'未評估',reason:'這類資產不套用股票與 ETF 的技術門檻。'};
+ if(!securityInWatch(a)&&!isCrypto(a)&&!chartedFund(a))return {tone:'gray',label:'未評估',reason:'這類資產不套用股票與 ETF 的技術門檻。'};
  const dataset=series.get(a.id), input=dataset?.daily||[];
  const sorted=[...new Map(input.filter(x=>dateValid(x?.date)&&verified(x?.value)).map(x=>[x.date,Number(x.value)])).entries()].sort((a,b)=>a[0].localeCompare(b[0])).slice(-61);
- if(sorted.length<61)return {tone:'gray',label:'資料不足',reason:'需要 61 筆交易日收盤價，才可比較 20／60 日趨勢與波動。'};
+ if(sorted.length<61)return {tone:'gray',label:'資料不足',reason:chartedFund(a)?'需要 61 筆同級別的公告淨值，才可比較 20／60 筆趨勢與波動。':'需要 61 筆已完成的日線，才可比較 20／60 日趨勢與波動。'};
  const t=Date.parse(sorted.at(-1)[0]+'T00:00:00Z');if(Date.now()-t>7*86400000)return {tone:'gray',label:'資料過期',reason:'最新有效收盤價超過 7 天，不對照過期資料亮燈。'};
  const xs=sorted.map(x=>x[1]),avg=a=>a.reduce((u,v)=>u+v,0)/a.length;
  const tail=xs.at(-1),m20=avg(xs.slice(-20)),m60=avg(xs.slice(-60));
@@ -69,7 +80,7 @@ function healthFor(a){
  const v20=vol(daily.slice(-20)),v60=vol(daily);
  const flags=[tail<m20,m20<m60,v60>1e-8&&v20>v60*1.5], n=flags.filter(Boolean).length;
  return {tone:n>1?'red':n===1?'yellow':'green',label:n>1?'不健康':n===1?'危險':'健康',
-  reason:[flags[0]?'注意：收盤低於 20 日均線':'收盤不低於 20 日均線',flags[1]?'注意：20 日均線低於 60 日均線':'20 日均線不低於 60 日均線',flags[2]?'注意：20 日波動高於 60 日波動的 1.5 倍':'短期波動未高於門檻','資料截至 '+sorted.at(-1)[0]].join('\n')};
+  reason:[flags[0]?'注意：收盤低於 20 日均線':'收盤不低於 20 日均線',flags[1]?'注意：20 日均線低於 60 日均線':'20 日均線不低於 60 日均線',flags[2]?'注意：20 日波動高於 60 日波動的 1.5 倍':'短期波動未高於門檻',(chartedFund(a)?'同級別公告淨值':isCrypto(a)?'BitoPro 台幣日線（UTC）':'交易日收盤')+'截至 '+sorted.at(-1)[0]].join('\n')};
 }
 function row(a,s){
  const sign=Number.isFinite(s.delta)?s.delta>0?'watch-up':s.delta<0?'watch-down':'':'';
@@ -100,7 +111,7 @@ async function refresh(){
  if(!shown||document.hidden||reading)return;
  const version=generation;
  reading=true;button.disabled=true;status.textContent='正在整理持倉行情…';
- const assets=[...indices,...watchAssets().filter(a=>!['fund','collection'].includes(a.type)&&symbols(a).length)];
+ const assets=[...indices,...watchAssets().filter(securityInWatch)];
  let ok=0, fail=0;
  try {
    const cfg=await fetchSecurityWithDeadline('quote-config.json',4000);
@@ -135,6 +146,38 @@ async function refresh(){
    if(version===generation)status.textContent=(ok?'已查詢 '+ok+' 項指數／標的。':'')+(fail?' '+fail+' 檔未能更新，保留最近可用報價。':'')+'加密貨幣狀態以各列為準。';
  }catch(e){if(version===generation)status.textContent=e.message+'；保留已有資料。';}
  finally{if(version===generation){reading=false;button.disabled=false;draw();}}
+}
+let fundCheckedAt=0;
+async function refreshFundHistory(){
+ const now=Date.now(),version=generation;
+ if(!watchAssets().some(chartedFund)||now-fundCheckedAt<1200000)return;
+ fundCheckedAt=now;
+ try{
+  const r=await fetchSecurityWithDeadline('fund-history.json',6000);
+  if(!r.ok||r.data?.schema!=='mono-public-fund-nav-v1'||version!==generation){fundCheckedAt=0;return;}
+  for(const a of watchAssets().filter(chartedFund)){
+   const entry=r.data?.funds?.[a.id];if(entry?.currency!=='TWD'||!Array.isArray(entry.daily_closes))continue;
+   const daily=[...new Map(entry.daily_closes.filter(x=>dateValid(x.date)&&x.date<=twDate()&&verified(x.value)).map(x=>[x.date,Number(x.value)])).entries()].sort((a,b)=>a[0].localeCompare(b[0])).slice(-90).map(([date,value])=>({date,value}));
+   if(daily.length)series.set(a.id,{daily});
+  }
+  queueDraw();
+ }catch(_){fundCheckedAt=0;}
+}
+async function refreshCryptoHistory(){
+ const version=generation,now=Date.now(),sec=Math.floor(now/1000),assets=watchAssets().filter(isCrypto);
+ await Promise.all(assets.map(async a=>{
+  if(now-(dailyLoadedAt.get(a.id)||0)<600000)return;
+  dailyLoadedAt.set(a.id,now);
+  try{
+   const uri=new URL('https://api.bitopro.com/v3/trading-history/'+a.id.toLowerCase()+'_twd');
+   uri.search=new URLSearchParams({resolution:'1d',from:String(sec-90*86400),to:String(sec)});
+   const r=await fetchSecurityWithDeadline(uri,7500);
+   if(!r.ok||!Array.isArray(r.data?.data)||version!==generation)return;
+   const daily=r.data.data.map(x=>({t:Number(x.timestamp),value:Number(x.close)})).filter(x=>Number.isFinite(x.t)&&x.t%86400000===0&&x.t+86400000<=Date.now()&&verified(x.value)).map(x=>({date:new Date(x.t).toISOString().slice(0,10),value:x.value}));
+   if(daily.length)series.set(a.id,{daily});
+   queueDraw();
+  }catch(_){}
+ }));
 }
 function stopStreams(){for(const sock of sockets){sock.onclose=null;sock.close();}sockets=[];clearTimeout(reattempt);reattempt=0;}
 function connectStreams(){
@@ -175,8 +218,8 @@ entry.addEventListener('click',()=>{
  oldScroll=window.scrollY;shown=true;generation++;
  document.querySelectorAll('main>section').forEach(el=>el.classList.toggle('hidden',el!==pane));
  window.scrollTo(0,0);byId('watchHeading')?.focus({preventScroll:true});
- draw();connectStreams();void refresh();
- clearInterval(timer);timer=setInterval(()=>{if(shown&&!document.hidden){draw();void refresh();}},30000);
+ draw();connectStreams();void refresh();void refreshCryptoHistory();void refreshFundHistory();
+ clearInterval(timer);timer=setInterval(()=>{if(shown&&!document.hidden){draw();void refresh();void refreshCryptoHistory();void refreshFundHistory();}},30000);
 });
 list.addEventListener('click',e=>{
  const trigger=e.target.closest('[data-watch-health]');if(!trigger)return;
@@ -187,5 +230,5 @@ list.addEventListener('click',e=>{
 byId('watchBack').addEventListener('click',close);button.addEventListener('click',refresh);
 document.addEventListener('keydown',e=>{if(shown&&!byId('watchHealthDialog').open&&e.key==='Escape'){e.preventDefault();close();}});
 document.querySelectorAll('[data-tab]').forEach(el=>el.addEventListener('click',()=>{if(shown)stop();},true));
-document.addEventListener('visibilitychange',()=>{if(!shown)return;if(document.hidden)stopStreams();else{draw();connectStreams();void refresh();}});
+document.addEventListener('visibilitychange',()=>{if(!shown)return;if(document.hidden)stopStreams();else{draw();connectStreams();void refresh();void refreshCryptoHistory();void refreshFundHistory();}});
 })();

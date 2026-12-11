@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#10151f">
 <link rel="manifest" href="manifest.webmanifest">
-<title>MONO WEALTH V27.1212.021200</title>
+<title>MONO WEALTH V27.1212.023400</title>
 <style>
 :root{
   font-family:-apple-system,BlinkMacSystemFont,'Noto Sans TC',sans-serif;
@@ -633,8 +633,8 @@ main>header{margin:4px 0 12px}main>header h1{font-size:18px;margin:0;letter-spac
 #compactPortfolioSortMenu button[aria-checked=true]:before{content:'✓ ';color:#9cc3f5}
 #compactPortfolioSortMenu button:focus-visible,#compactPortfolioSortButton:focus-visible{outline:2px solid #a5cafa;outline-offset:-1px}
 
-#assetGrid .watch-trigger{display:inline-flex;align-items:center;gap:.3rem;justify-content:center;padding:0 11px;min-height:44px;color:#c7dfff;font-size:13px;letter-spacing:.05em;background:#182638;border:1px solid #39506f;border-radius:10px;white-space:nowrap;flex:0 0 auto;margin:0}
-.watch-trigger svg{width:18px;height:18px}.watch-card{padding:14px 12px}.watch-head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px}.watch-head h2{margin:0;text-align:center;font-size:19px;line-height:1.3}.watch-head button{padding:0 10px;min-width:44px;min-height:44px;margin:0;background:#182638;color:#c7dfff;border:1px solid #39506f;border-radius:9px}.watch-note{color:#a6b5c9;font-size:12px;line-height:1.5;margin:11px 0}
+#assetGrid .watch-trigger{display:inline-flex;align-items:center;gap:.3rem;justify-content:center;padding:0 11px;height:32px;min-height:32px;position:relative;color:#c7dfff;font-size:13px;letter-spacing:.05em;background:#182638;border:1px solid #39506f;border-radius:10px;white-space:nowrap;flex:0 0 auto;margin:0}
+#assetGrid .watch-trigger::after{content:"";position:absolute;inset:-6px 0} .watch-trigger svg{width:18px;height:18px}.watch-card{padding:14px 12px}.watch-head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px}.watch-head h2{margin:0;text-align:center;font-size:19px;line-height:1.3}.watch-head button{padding:0 10px;min-width:44px;min-height:44px;margin:0;background:#182638;color:#c7dfff;border:1px solid #39506f;border-radius:9px}.watch-note{color:#a6b5c9;font-size:12px;line-height:1.5;margin:11px 0}
 .watch-columns,.watch-row{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(39px,.45fr) minmax(0,1fr) 48px;gap:5px;align-items:center}.watch-columns{color:#a6b5c9;font-size:11px;padding:5px 4px}.watch-row{padding:10px 4px;border-top:1px solid #29384d;min-height:64px}.watch-columns>:nth-child(3),.watch-quote{text-align:right}.watch-columns>:last-child{text-align:center}.watch-title,.watch-quote{min-width:0}.watch-title b,.watch-quote b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}.watch-quote b{font-variant-numeric:tabular-nums}.watch-row small{display:block;margin-top:3px;color:#a6b5c9;font-size:10px;line-height:1.35}.watch-chart{height:33px;display:grid;place-items:center;min-width:0}.watch-chart svg{display:block;width:100%;height:30px}.watch-up,.watch-row small.watch-up{color:#ff7882}.watch-down,.watch-row small.watch-down{color:#53cda1}.watch-empty{color:#a6b5c9;padding:14px 4px}.watch-row .watch-meta{font-size:10px;overflow-wrap:anywhere}
 .watch-lamp{padding:3px 0;min-height:44px;min-width:44px;margin:0;display:grid;place-content:center;justify-items:center;gap:2px;background:transparent;border:0;color:#a6b5c9;border-radius:8px}.watch-lamp:focus-visible{outline:1px solid #83b8ff}.watch-lamp span{display:block;width:9px;height:9px;border-radius:50%;background:currentColor}.watch-lamp small{margin:0!important;color:inherit}.watch-lamp-green{color:#53cda1}.watch-lamp-yellow{color:#edc86d}.watch-lamp-red{color:#ff7882}.watch-lamp-gray{color:#94a5bb}#watchHealthWhy{white-space:pre-line;line-height:1.8}
 .watch-index-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:12px 0}.watch-index{min-width:0;border:1px solid #2c405a;border-radius:10px;background:#152136;padding:9px;display:flex;justify-content:space-between;align-items:center;gap:5px}.watch-index:nth-child(-n+2){grid-column:span 2;border-color:#456081}.watch-index b{display:block;font-size:13px}.watch-index strong{font-size:14px}.watch-index small{display:block;font-size:10px;margin-top:3px}.watch-index time{font-size:10px;color:#a6b5c9}.watch-index-data{text-align:right;white-space:nowrap}
@@ -699,7 +699,6 @@ body.risk-mode #market-risk{padding-top:12px;}
 </style><style>#valuationHero .hero-actions{position:relative!important}#overviewRefreshNote{position:absolute;top:calc(100% + 1px);right:0;margin:0;font-size:9px;line-height:1.15;white-space:nowrap;text-align:right;color:#b5c8df;pointer-events:none}#overviewRefreshNote[hidden]{display:none!important}</style></head>
 
 <body>
-<div class="market-ticker" aria-label="主要市場指數與報價"><div class="market-ticker-track" id="marketTicker"><span>市場指數行情讀取中…</span></div></div>
 <main>
 <header>
 <h1>✦ MONO <span style="color:#b6d5ff">WEALTH</span> </h1>
@@ -1042,12 +1041,12 @@ BTC/TWD 請輸入一枚 BTC 的台幣價格。
 </nav>
 
 <script src="market-calendar.js?v=271210100000"></script>
-<script src="app.js?v=271212021200"></script>
-<script src="holdings-watch.js?v=271212021200"></script>
+<script src="app.js?v=271212023400"></script>
+<script src="holdings-watch.js?v=271212023400"></script>
 <script src="risk.js?v=261121201500"></script>
 <script>
 if('serviceWorker' in navigator){
-  navigator.serviceWorker.register('./sw.js?v=271212021200');
+  navigator.serviceWorker.register('./sw.js?v=271212023400');
 }
 </script>
 <dialog id="watchHealthDialog"><form method="dialog"><button>關閉</button></form><h2 id="watchHealthName">技術健康燈</h2><p id="watchHealthWhy"></p><p class="watch-note">技術面觀察不等於資產安全或買賣建議；不衡量信用風險，也不保證未來走勢。</p></dialog><dialog id="assetDetailDialog"><button type="button" onclick="this.closest('dialog').close()">返回</button><div id="assetDetailBody"></div></dialog></body>
