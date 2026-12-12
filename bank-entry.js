@@ -55,8 +55,8 @@ renderMonthlyBudget=function(){
  for(const button of panel?.querySelectorAll('button[onclick]')||[]) if(button.getAttribute('onclick').includes('[data-tab=allocate]'))button.remove();
 };
 updateBuildVersion=function(){
- const small=document.querySelector('h1 small');if(small)small.textContent='V27.1212.163700';
- document.title='MONO WEALTH V27.1212.163700';
+ const small=document.querySelector('h1 small');if(small)small.textContent='V27.1212.230600';
+ document.title='MONO WEALTH V27.1212.230600';
 };
 installBankEntry();
 renderBank();
