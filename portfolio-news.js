@@ -4,6 +4,7 @@
 const entry=document.getElementById('newsOpen'), dialog=document.getElementById('portfolio-news');
 if(!entry||!dialog)return;
 const filter=document.getElementById('portfolioNewsFilter'), status=document.getElementById('portfolioNewsStatus'), list=document.getElementById('portfolioNewsItems'), refresh=document.getElementById('portfolioNewsRefresh');
+const liveRemote='https://mono-wealth-quotes.nber0910.workers.dev/public-news';
 const remote='https://raw.githubusercontent.com/nber0910-bot/marlowe-wealth/main/public-news.json';
 const allowHosts=new Set(['mops.twse.com.tw','www.federalreserve.gov','www.sec.gov','www.cftc.gov','www.cna.com.tw','news.ltn.com.tw','ec.ltn.com.tw']);
 const scopes=[
@@ -17,7 +18,7 @@ const eventZone='Asia/Taipei', eventDate=new Intl.DateTimeFormat('en-CA',{timeZo
 const EVENT_HOSTS=new Set(['mops.twse.com.tw','www.federalreserve.gov','www.bls.gov','www.cbc.gov.tw','investor.nvidia.com','investors.coca-colacompany.com']);
 let showMore=false;
 const fmt=new Intl.DateTimeFormat('zh-TW',{timeZone:'Asia/Taipei',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
-let feed=null, stamp=0, req=null, oldScroll=0;
+let feed=null, media=null, stamp=0, req=null, oldScroll=0, liveFailed=false;
 const isOpen=()=>!dialog.classList.contains('hidden');
 const node=(tag,txt,cls)=>{const n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;if(cls)n.className=cls;return n;};
 const symbol=(s)=>String(s??'').toUpperCase().replace(/\.(TW|TWO)$/,'').replace(/\./g,'-');
@@ -92,7 +93,8 @@ function renderEvents(aa){
 function render(){
  if(!feed)return;
  const aa=assets().filter(a=>filter.value==='all'||filter.value==='asset:'+a.id), hits=[];
- for(const article of feed.items){
+ const merged=media?.items?.length?clean({...feed,items:[...media.items,...feed.items]}).items:feed.items;
+ for(const article of merged){
   const direct=aa.filter(a=>directMatch(article,a)).map(a=>a.name);
   const related=direct.length?[]:[...new Set(aa.map(a=>topicMatch(article,a)).filter(Boolean))];
   if(direct.length||related.length)hits.push({article,direct,related});
@@ -113,13 +115,19 @@ function render(){
  renderEvents(aa);
  const lag=Date.now()-Date.parse(feed.updated_at)>8*3600000?' · 資料未於 8 小時內更新':'';
  const partial=Array.isArray(feed.unavailable)&&feed.unavailable.length?' · '+feed.unavailable.length+' 個來源暫未更新':'';
- status.textContent=(hits.length?'符合 '+hits.length+' 則'+(hits.length>60?'，顯示前 60 則':''):'最近 14 天的已接入來源沒有符合此篩選的新聞')+' · 整理時間 '+fmt.format(new Date(feed.updated_at))+lag+partial;
+ status.textContent=(hits.length?'符合 '+hits.length+' 則'+(hits.length>60?'，顯示前 60 則':''):'最近 14 天的已接入來源沒有符合此篩選的新聞')+' · 整理時間 '+fmt.format(new Date(feed.updated_at))+lag+partial+(media?' · 媒體查詢 '+ago(media.checked_at):'')+(liveFailed?' · 直查暫時失敗，保留已整理資料':media?.cached?' · 短暫快取':'');
 }
 async function load(force=false){
  if(req)return;
  if(!force&&feed&&Date.now()-stamp<300000){render();return;}
  req=new AbortController();refresh.disabled=true;status.textContent='讀取公開新聞…';
  try{
+  liveFailed=false;
+  const liveTask=fetch(liveRemote,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(8000)}).then(async r=>{
+   if(!r.ok)throw Error('no live feed');
+   const x=await r.json();if(x.schema!=='mono-live-news-v1'||!validDate(x.checked_at)||!Array.isArray(x.items))throw Error('invalid live feed');
+   return x;
+  }).then(x=>{media=x;}).catch(()=>{liveFailed=true;});
   const result=await Promise.allSettled([remote,'public-news.json'].map(async path=>{
    const abort=new AbortController();const timeout=setTimeout(()=>abort.abort(),8500);const stop=()=>abort.abort();req.signal.addEventListener('abort',stop,{once:true});
    try{
@@ -128,8 +136,11 @@ async function load(force=false){
     return clean(await r.json());
    }finally{clearTimeout(timeout);}
   }));
+  await liveTask;
   const newest=result.flatMap(r=>r.status==='fulfilled'?[r.value]:[]).sort((a,b)=>Date.parse(b.updated_at)-Date.parse(a.updated_at))[0];
-  if(!newest)throw Error('新聞資料暫時無法載入。');
+  if(!newest&&!feed&&!media)throw Error('新聞資料暫時無法載入。');
+  if(!newest&&media&&!feed){feed=clean({schema:'mono-public-news-v1',updated_at:media.checked_at,items:[],events:[]});stamp=Date.now();if(isOpen())render();return;}
+  if(!newest&&feed){stamp=Date.now();if(isOpen()){render();status.textContent+=' · 官方整理檔未更新';}return;}
   feed=newest;stamp=Date.now();if(isOpen())render();
  }catch(e){if(isOpen()){if(feed){render();status.textContent+=' · 更新失敗，保留上次資料';}else{list.replaceChildren();status.textContent='新聞暫時無法載入，請稍後按「更新」。';}}}
  finally{req=null;refresh.disabled=false;}
@@ -139,6 +150,8 @@ entry.addEventListener('click',()=>{
  document.querySelectorAll('main>section').forEach(el=>el.classList.toggle('hidden',el!==dialog));
  window.scrollTo(0,0);document.getElementById('portfolioNewsTitle').focus({preventScroll:true});void load();
 });
+setInterval(()=>{if(isOpen()&&!document.hidden)void load(true);},30*60000);
+document.addEventListener('visibilitychange',()=>{if(isOpen()&&!document.hidden)void load();});
 more?.addEventListener('click',()=>{showMore=!showMore;render();});filter.addEventListener('change',()=>{showMore=false;render();});refresh.addEventListener('click',()=>void load(true));
 document.getElementById('portfolioNewsBack').addEventListener('click',()=>{
  document.querySelector('[data-tab="overview"]')?.click();

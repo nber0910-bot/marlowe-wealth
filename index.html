@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#10151f">
 <link rel="manifest" href="manifest.webmanifest">
-<title>MONO WEALTH V27.1212.123800</title>
+<title>MONO WEALTH V27.1212.163700</title>
 <style>
 :root{
   font-family:-apple-system,BlinkMacSystemFont,'Noto Sans TC',sans-serif;
@@ -644,7 +644,7 @@ main>header{margin:4px 0 12px}main>header h1{font-size:18px;margin:0;letter-spac
 
 button[data-watch-chart]{display:block;min-width:0;width:100%;margin:0;padding:0;border:0;background:transparent;color:inherit;font:inherit;cursor:pointer;text-align:left;border-radius:4px}button.watch-quote[data-watch-chart]{text-align:right}button[data-watch-chart]>*{pointer-events:none}button[data-watch-chart]:focus-visible{outline:2px solid #a5cafa}button[data-watch-chart]:active{background:#263850}
 .watch-index{width:100%;margin:0;text-align:left;color:#eef4ff;font-weight:normal;cursor:pointer}.watch-index:focus-visible{outline:2px solid #a5cafa;outline-offset:1px}span.watch-lamp{cursor:default}#indexCandlesDialog{width:min(660px,calc(100% - 24px));max-height:85vh;box-sizing:border-box;background:#101a28;color:#ebf3ff;border:1px solid #50627a;border-radius:14px;padding:14px;overflow:auto}#indexCandlesDialog::backdrop{background:#05080da8}.candle-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.candle-head h2{margin:0}.candle-head button,#candleRange button{min-height:40px;margin:0;font-size:13px;background:#1e2f46;color:#e6eefc;border:1px solid #405574}.candle-range[hidden]{display:none}.candle-range{display:flex;gap:6px;margin:10px 0}.candle-range button[aria-pressed="true"]{background:#385e8c}.candle-panel{min-width:0;margin-top:8px}.candle-panel svg{width:100%;height:auto;display:block}.candle-picker{display:flex;align-items:center;justify-content:center;gap:10px}.candle-picker button{min-height:38px;margin:0}.candle-detail{font-size:12px;color:#dbe8fb;line-height:1.8}.candle-status,.candle-credit{font-size:11px;color:#a6b5c9;line-height:1.65}
-</style>
+#bankdetails .bank-entry{padding:12px}#bankdetails input{box-sizing:border-box;width:100%;min-width:0;max-width:100%;font-size:16px}#bankdetails h3{font-size:15px;margin:12px 0 4px}.bank-extra{margin:8px 0;color:#afc4dd}.bank-extra summary{cursor:pointer}.bank-history-row{display:grid;grid-template-columns:1fr auto;gap:5px;border-top:1px solid #2d3f56;padding:8px 0}.bank-history-row small{grid-column:1/-1;color:#9db1c7}#bankSaveStatus:empty{display:none}</style>
 <style>#market-risk{padding:18px 4px 110px;color:#e8f0fc}.risk-title{font-size:20px;font-weight:800;letter-spacing:1px}.risk-title span{color:#a6caff}.risk-muted,.risk-panel p{color:#9eafc6;font-size:13px;line-height:1.7}.risk-panel,.risk-tile{background:#131e2e;border:1px solid #405572;border-radius:18px;padding:18px;margin:14px 0}.risk-panel h2{font-size:26px}.risk-panel small,.risk-tile small{color:#a3b5cb}.risk-panel button{background:#1b2d45;color:#fff;border:1px solid #607b9c;border-radius:10px;padding:9px 16px}.risk-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.risk-tile{margin:0;padding:15px;min-width:0}.risk-tile strong{display:block;font-size:23px;margin:13px 0}.risk-tile small{font-size:11px;line-height:1.6}
 /* V26.1121.110000: vertical, faster, single-line market ticker; risk full-screen */
 .market-ticker{height:38px!important;overflow:hidden!important;display:block!important;padding:0 10px!important;}
@@ -799,7 +799,7 @@ body.risk-mode #market-risk{padding-top:12px;}
 </section>
 
 <!-- TRADE -->
-<section id="allocate" class="hidden"><div class="card"><h2>收入分配 <small>ALLOCATE</small></h2><label>收入類型<select id="incomeType"><option value="salary">631 固定收入</option><option value="extra">721 額外收入</option></select></label><label>可分配淨收入（TWD）<input id="incomeAmount" type="number" min="0" step="0.01" value="30000"></label><label>日期<input id="incomeDate" type="date"></label><label>來源／備註<input id="incomeNote"></label><div id="incomePreview"></div><button id="incomeSave">儲存分配計畫</button><p class="hint">計畫不等於成交。先扣除必要支出及交割款。</p></div><div class="card"><h2>收入紀錄 <small>HISTORY</small></h2><div id="incomeHistory"></div></div><div class="card"><h2>銀行存款 <small>BANK</small></h2><p id="bankCurrent"></p><label>實際元大銀行儲備餘額<input id="bankAmount" type="number" min="0" step="0.01"></label><label>確認日期<input id="bankDate" type="date"></label><label>本次新增固定收入儲備（非必要，僅計一次）<input id="bankContribution" type="number" min="0" step="0.01"></label><button id="bankSave">確認餘額</button><p class="hint">不自動匯入舊存款或交割現金；交割扣款後請更新實際餘額。銀行不計入金融投資損益。</p></div></section><section id="trade" class="hidden">
+<section id="trade" class="hidden">
 <div class="card" id="newTradeCard">
 <h2>新增交易</h2>
 <label>資金來源<select id="tradeIncomeSource"><option value="salary">固定收入／一般</option><option value="extra">額外收入</option></select></label>
@@ -1047,21 +1047,31 @@ BTC/TWD 請輸入一枚 BTC 的台幣價格。
 <nav class="tabs">
 <button data-tab="overview" class="active">總覽</button>
 <button data-tab="holdings">持倉</button>
-<button data-tab="allocate">分配</button><button data-tab="trade">交易</button>
+<button data-tab="trade">交易</button>
 <button data-tab="records">紀錄</button>
 <button data-tab="calendar">日曆</button>
 <button data-tab="settings">設定</button>
 </nav>
 
 <script src="market-calendar.js?v=271210100000"></script>
+<div hidden id="legacyBankInit"><select id="incomeType"><option value="salary">631</option></select><input id="incomeAmount" type="number"><input id="incomeDate" type="date"><input id="incomeNote"><div id="incomePreview"></div><button id="incomeSave" type="button"></button><div id="incomeHistory"></div><input id="bankDate" type="date"><button id="bankSave" type="button"></button></div><template id="bankEntryTemplate"><div class="bank-entry">
+<b>元大銀行 · 台幣儲備</b><p id="bankCurrent"></p>
+<form id="bankEditForm">
+<label>實際銀行餘額（TWD）<input id="bankAmount" type="number" inputmode="decimal" required min="0" step="0.01"></label>
+<label>餘額確認日期<input id="bankDate" type="date" required></label>
+<details class="bank-extra"><summary>新增固定收入儲備（選填）</summary><label>本次新增金額<input id="bankContribution" type="number" inputmode="decimal" min="0" step="0.01"></label><small>只計一次，不累加到輸入的銀行餘額。</small></details>
+<button id="bankSave" type="submit">儲存餘額</button><p id="bankSaveStatus" class="hint" role="status" aria-live="polite"></p>
+</form><h3>手動輸入紀錄</h3><p class="hint">紀錄保存在這台裝置，依實際輸入時間排序（台灣時間）。</p><div id="bankHistory"></div>
+</div></template>
 <script src="app.js?v=271212123800"></script>
-<script src="holdings-watch.js?v=271212123800"></script>
-<script defer src="watch-candles.js?v=271212123800"></script>
-<script defer src="portfolio-news.js?v=271212123800"></script>
+<script src="bank-entry.js?v=271212163700"></script>
+<script src="holdings-watch.js?v=271212163700"></script>
+<script defer src="watch-candles.js?v=271212163700"></script>
+<script defer src="portfolio-news.js?v=271212163700"></script>
 <script src="risk.js?v=261121201500"></script>
 <script>
 if('serviceWorker' in navigator){
-  navigator.serviceWorker.register('./sw.js?v=271212123800');
+  navigator.serviceWorker.register('./sw.js?v=271212163700');
 }
 </script>
 
