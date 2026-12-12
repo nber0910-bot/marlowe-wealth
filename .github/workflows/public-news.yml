@@ -20,6 +20,27 @@ jobs:
         with:
           python-version: '3.12'
       - run: python build_public_news.py
+      - name: Cache offline translation model
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/mono-news-en-zh
+          key: mono-news-opus-en-zh-433e7c4
+      - name: Translate public headlines offline
+        continue-on-error: true
+        run: |
+          set -eu
+          # OPUS-MT by Jörg Tiedemann and Santhosh Thottingal, CC-BY 4.0; Argos packaging v1.9.
+          MODEL_DIR="$HOME/.cache/mono-news-en-zh"
+          MODEL="$MODEL_DIR/en-zh.argosmodel"
+          mkdir -p "$MODEL_DIR"
+          if [ ! -s "$MODEL" ]; then
+            curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --max-time 65 https://argos-net.com/v1/translate-en_zh-1_9.argosmodel -o "$MODEL"
+          fi
+          printf '%s  %s\n' 433e7c4f034d87fbe2353161e05f18646d7999452f801a4e1f0378522b9850ab "$MODEL" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/mono-news-model"
+          unzip -oq "$MODEL" 'translate-en_zh-1_9/model/*' 'translate-en_zh-1_9/sentencepiece.model' -d "$RUNNER_TEMP/mono-news-model"
+          python -m pip install ctranslate2==4.6.2 sentencepiece==0.2.1 opencc-python-reimplemented==0.1.7
+          python translate_public_news.py "$RUNNER_TEMP/mono-news-model/translate-en_zh-1_9"
       - name: Publish only the public data file
         run: |
           git config user.name 'github-actions[bot]'
