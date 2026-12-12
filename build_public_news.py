@@ -10,6 +10,7 @@ import sys
 from urllib.parse import urlparse
 from zoneinfo import ZoneInfo
 import xml.etree.ElementTree as ET
+from public_events import build_events
 
 NOW=dt.datetime.now(dt.timezone.utc)
 OUT=Path(__file__).with_name('public-news.json')
@@ -21,9 +22,14 @@ SOURCES={
  'cftc':'https://www.cftc.gov/RSS/RSSGP/rssgp.xml',
  'filings':'https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&type=8-K&count=100&output=atom',
  'tickers':'https://www.sec.gov/files/company_tickers.json',
+ 'bls':'https://www.bls.gov/schedule/news_release/bls.ics',
+ 'cna_finance':'https://feeds.feedburner.com/rsscna/finance',
+ 'cna_tech':'https://feeds.feedburner.com/rsscna/technology',
+ 'ltn_finance':'https://news.ltn.com.tw/rss/business.xml',
+ 'ltn_world':'https://news.ltn.com.tw/rss/world.xml',
 }
-NAMES={'twse':'公開資訊觀測站','fed':'美國聯準會','sec':'美國 SEC 公告','cftc':'美國 CFTC 公告','filings':'美國 SEC｜公司重大事件申報'}
-HOSTS={'mops.twse.com.tw','www.federalreserve.gov','www.sec.gov','www.cftc.gov'}
+NAMES={'twse':'公開資訊觀測站','fed':'美國聯準會','sec':'美國 SEC 公告','cftc':'美國 CFTC 公告','filings':'美國 SEC｜公司重大事件申報','cna_finance':'中央通訊社','cna_tech':'中央通訊社','ltn_finance':'自由時報','ltn_world':'自由時報'}
+HOSTS={'mops.twse.com.tw','www.federalreserve.gov','www.sec.gov','www.cftc.gov','www.cna.com.tw','news.ltn.com.tw','ec.ltn.com.tw'}
 
 def fetch(pair):
  key,url=pair
@@ -74,7 +80,16 @@ def parse(data,k,tickers):
    except (ValueError,TypeError):continue
  else:
   for e in root.findall('./channel/item'):
-   try:yield item(k,e.findtext('title',''),e.findtext('link','').strip(),email.utils.parsedate_to_datetime(e.findtext('pubDate','')))
+   try:
+    head=e.findtext('title','');link=e.findtext('link','').strip();extra={}
+    if re.search(r'廣告|業配|工商服務|品牌專區|贊助內容',head):continue
+    if k.startswith('cna'):
+     origin=e.findtext('{http://rssnamespace.org/feedburner/ext/1.0}origLink','').strip()
+     if origin:link=origin
+     desc=e.findtext('description','')
+     dateline=re.search(r'（中央社[^）]{1,45}）',desc)
+     if dateline:extra['dateline']=dateline[0]
+    yield item(k,head,link,email.utils.parsedate_to_datetime(e.findtext('pubDate','')),**extra)
    except (ValueError,TypeError):continue
 
 def main():
@@ -93,15 +108,23 @@ def main():
   except (ValueError,ET.ParseError,TypeError,AttributeError):
    status[k]=None
  if not any(n is not None for n in status.values()):raise SystemExit('No source succeeded; existing file left intact')
- try:old=json.loads(OUT.read_text()).get('items',[])
- except (ValueError,OSError,AttributeError):old=[]
+ try:
+  previous=json.loads(OUT.read_text());old=previous.get('items',[])
+ except (ValueError,OSError,AttributeError):previous={};old=[]
+ prior={(a['url'],a['title']):a for a in old if a.get('title_zh')}
  result={}
  for a in [*new,*old]:
+  translated=prior.get((a['url'],a['title']))
+  if translated:
+   a.update({k:translated[k] for k in ('title_zh','translation') if k in translated})
   if (NOW-dt.datetime.fromisoformat(a['date'])).days>=14:continue
   key=(a['source'],a['title'].casefold(),tuple(a['symbols'])) if a.get('detail')=='mops' else (a['url'],)
   if key not in result:result[key]=a
  rows=sorted(result.values(),key=lambda x:x['date'],reverse=True)[:3200]
- payload={'schema':'mono-public-news-v1','updated_at':iso(NOW),'unavailable':[k for k,n in status.items() if n is None],'items':rows}
+ try:meetings=json.loads(got['twse']) if got['twse'] else []
+ except ValueError:meetings=[]
+ events=build_events(got['bls'],meetings,previous.get('events',[]),NOW)
+ payload={'events':events,'events_updated':iso(NOW) if got['bls'] else previous.get('events_updated'),'schema':'mono-public-news-v1','updated_at':iso(NOW),'unavailable':[k for k,n in status.items() if n is None],'items':rows}
  tmp=OUT.with_suffix('.tmp');tmp.write_text(json.dumps(payload,ensure_ascii=False,separators=(',',':'))+'\n');tmp.replace(OUT)
  print(f'{len(rows)} public headlines:',status)
 if __name__=='__main__':main()

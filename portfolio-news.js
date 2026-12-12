@@ -5,14 +5,17 @@ const entry=document.getElementById('newsOpen'), dialog=document.getElementById(
 if(!entry||!dialog)return;
 const filter=document.getElementById('portfolioNewsFilter'), status=document.getElementById('portfolioNewsStatus'), list=document.getElementById('portfolioNewsItems'), refresh=document.getElementById('portfolioNewsRefresh');
 const remote='https://raw.githubusercontent.com/nber0910-bot/marlowe-wealth/main/public-news.json';
-const allowHosts=new Set(['mops.twse.com.tw','www.federalreserve.gov','www.sec.gov','www.cftc.gov']);
+const allowHosts=new Set(['mops.twse.com.tw','www.federalreserve.gov','www.sec.gov','www.cftc.gov','www.cna.com.tw','news.ltn.com.tw','ec.ltn.com.tw']);
 const scopes=[
- {tag:'台灣市場',types:['tw','fund'],words:/台股|臺股|台灣加權|臺灣加權|台灣央行|臺灣央行|台灣證券交易所|臺灣證券交易所/i},
- {tag:'美國市場',types:['us','fund','collection'],words:/S&P\s*500|Nasdaq(?:\s*100)?|美股|美國公債殖利率|federal open market committee|FOMC|federal funds rate/i},
+ {tag:'台灣市場',types:['tw','fund'],words:/台股|臺股|台灣加權|臺灣加權|台灣央行|臺灣央行|台灣證券交易所|臺灣證券交易所|台積電|台灣50|外資(?:買超|賣超)/i},
+ {tag:'美國市場',types:['us','fund','collection'],words:/S&P\s*500|Nasdaq(?:[ -]?100| Composite| 指數)|美股|美國公債殖利率|道瓊|標普|那斯達克(?:指數|100)|美國(?:CPI|PPI|通膨|就業)|federal open market committee|FOMC|federal funds rate/i},
  {tag:'利率／債券',types:['bond'],words:/利率決策|美債|公債殖利率|federal open market committee|FOMC|federal funds rate|Treasury yields|Treasury bond/i},
  {tag:'黃金市場',types:['gold','metal'],words:/金價|黃金|gold prices|gold futures|gold bullion/i},
  {tag:'加密市場',types:['crypto'],words:/比特幣|以太幣|加密資產|加密貨幣|\b(?:bitcoin|ethereum|crypto(?:currency|currencies)?|digital assets)\b/i}
 ];
+const eventZone='Asia/Taipei', eventDate=new Intl.DateTimeFormat('en-CA',{timeZone:eventZone,year:'numeric',month:'2-digit',day:'2-digit'}), eventClock=new Intl.DateTimeFormat('zh-TW',{timeZone:eventZone,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}), eventsRoot=document.getElementById('portfolioEventsRows'), more=document.getElementById('newsMore');
+const EVENT_HOSTS=new Set(['mops.twse.com.tw','www.federalreserve.gov','www.bls.gov','www.cbc.gov.tw','investor.nvidia.com','investors.coca-colacompany.com']);
+let showMore=false;
 const fmt=new Intl.DateTimeFormat('zh-TW',{timeZone:'Asia/Taipei',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
 let feed=null, stamp=0, req=null, oldScroll=0;
 const isOpen=()=>!dialog.classList.contains('hidden');
@@ -31,7 +34,9 @@ function assets(){
 function directMatch(article,a){
  if(Array.isArray(article.symbols)&&article.symbols.some(code=>symbol(code)===a.symbol))return true;
  if(allowHosts.has(new URL(article.url).hostname)&&a.name.length>=4&&a.name!==a.id){
-  const n=a.name.normalize('NFKC').toLowerCase().replace(/[\s-]/g,'');
+  const alias={NVDA:/輝達|英偉達/,KO:/可口可樂/,BTC:/比特幣/,ETH:/以太幣|以太坊/}[a.symbol];
+ if(alias?.test(article.title))return true;
+ const n=a.name.normalize('NFKC').toLowerCase().replace(/[\s-]/g,'');
   const headline=article.title.normalize('NFKC').toLowerCase().replace(/[\s-]/g,'');
   if(n.length>=4&&headline.includes(n))return true;
  }
@@ -68,6 +73,22 @@ function refreshFilters(){
  for(const a of assets()){const o=node('option',a.name);o.value='asset:'+a.id;filter.append(o);}
  if([...filter.options].some(o=>o.value===old))filter.value=old;
 }
+function renderEvents(aa){
+ if(!eventsRoot)return;
+ const today=eventDate.format(new Date()),ids=new Set(aa.map(x=>x.symbol));
+ const rows=(Array.isArray(feed?.events)?feed.events:[]).filter(e=>{
+  if(typeof e?.title!=='string'||typeof e.kind!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(e.taipei_date))return false;
+  if(e.symbol&&!ids.has(symbol(e.symbol))||(e.end_date||e.taipei_date)<today)return false;
+  if(e.starts_at&&(!validDate(e.starts_at)||Date.parse(e.starts_at)<Date.now()))return false;
+  try{const u=new URL(e.url);return u.protocol==='https:'&&!u.username&&!u.password&&EVENT_HOSTS.has(u.hostname);}catch{return false;}
+ }).sort((a,b)=>a.taipei_date.localeCompare(b.taipei_date)||(a.starts_at||'z').localeCompare(b.starts_at||'z'));
+ if(!rows.length){eventsRoot.replaceChildren(node('p','目前沒有已確認的近期日期。','portfolio-news-note'));return;}
+ eventsRoot.replaceChildren(...rows.slice(0,14).map(e=>{
+  const r=node('article',undefined,'portfolio-event-row'),when=node('span',e.taipei_date.slice(5).replace('-','/')+(e.end_date?'–'+e.end_date.slice(5).replace('-','/'):'')+' '+(e.starts_at?eventClock.format(new Date(e.starts_at)):e.note||'時間待定'),'portfolio-event-when');
+  const a=node('a',e.title,'portfolio-event-title');a.href=e.url;a.target='_blank';a.rel='noopener noreferrer';
+  const src=node('small',e.kind+' · '+e.source,'portfolio-news-meta');r.append(when,a,src);return r;
+ }));
+}
 function render(){
  if(!feed)return;
  const aa=assets().filter(a=>filter.value==='all'||filter.value==='asset:'+a.id), hits=[];
@@ -77,15 +98,19 @@ function render(){
   if(direct.length||related.length)hits.push({article,direct,related});
  }
  hits.sort((a,b)=>Date.parse(b.article.date)-Date.parse(a.article.date)||Number(!!b.direct.length)-Number(!!a.direct.length));
- list.replaceChildren(...hits.slice(0,60).map(({article:a,direct})=>{
+ if(more){more.hidden=hits.length<=18;more.textContent=showMore?'收合較早快訊':'顯示更多快訊';}
+ list.replaceChildren(...hits.slice(0,showMore?60:18).map(({article:a,direct})=>{
   const card=node('article',undefined,'portfolio-news-card');
-  const link=node('a',a.title.slice(0,200));link.href=a.url;link.target='_blank';link.rel='noopener noreferrer';
-  const meta=node('p',a.source+' · '+ago(a.date)+(typeof a.reference==='string'?' · '+a.reference.slice(0,35):''),'portfolio-news-meta');
-  if(a.detail==='mops')link.setAttribute('aria-label',a.title+'（前往公開資訊觀測站，依代號與日期查詢）');
+  const ch=/[\u3400-\u9fff]/;
+  const heading=typeof a.title_zh==='string'&&ch.test(a.title_zh)?a.title_zh:ch.test(a.title)?a.title:'繁中標題暫未提供';
+  const link=node('a',heading.slice(0,200));link.href=a.url;link.target='_blank';link.rel='noopener noreferrer';
+  const meta=node('p',a.source+' · '+ago(a.date)+(typeof a.reference==='string'?' · '+a.reference.slice(0,35):'')+(a.dateline?' '+a.dateline:''),'portfolio-news-meta');
+  if(a.detail==='mops')link.setAttribute('aria-label',heading+'（前往公開資訊觀測站，依代號與日期查詢）');
   const tone=lightFor(a,direct),lamp=node('span',undefined,'portfolio-news-light news-light-'+tone);
   lamp.setAttribute('role','img');lamp.setAttribute('aria-label',newsLights[tone]);lamp.title=newsLights[tone];
   card.append(link,meta,lamp);return card;
  }));
+ renderEvents(aa);
  const lag=Date.now()-Date.parse(feed.updated_at)>8*3600000?' · 資料未於 8 小時內更新':'';
  const partial=Array.isArray(feed.unavailable)&&feed.unavailable.length?' · '+feed.unavailable.length+' 個來源暫未更新':'';
  status.textContent=(hits.length?'符合 '+hits.length+' 則'+(hits.length>60?'，顯示前 60 則':''):'最近 14 天的已接入來源沒有符合此篩選的新聞')+' · 整理時間 '+fmt.format(new Date(feed.updated_at))+lag+partial;
@@ -114,7 +139,7 @@ entry.addEventListener('click',()=>{
  document.querySelectorAll('main>section').forEach(el=>el.classList.toggle('hidden',el!==dialog));
  window.scrollTo(0,0);document.getElementById('portfolioNewsTitle').focus({preventScroll:true});void load();
 });
-filter.addEventListener('change',render);refresh.addEventListener('click',()=>void load(true));
+more?.addEventListener('click',()=>{showMore=!showMore;render();});filter.addEventListener('change',()=>{showMore=false;render();});refresh.addEventListener('click',()=>void load(true));
 document.getElementById('portfolioNewsBack').addEventListener('click',()=>{
  document.querySelector('[data-tab="overview"]')?.click();
  window.scrollTo(0,oldScroll);entry.focus({preventScroll:true});
