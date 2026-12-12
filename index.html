@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#10151f">
 <link rel="manifest" href="manifest.webmanifest">
-<title>MONO WEALTH V27.1212.231400</title>
+<title>MONO WEALTH V27.1212.231900</title>
 <style>
 :root{
   font-family:-apple-system,BlinkMacSystemFont,'Noto Sans TC',sans-serif;
@@ -722,6 +722,28 @@ body.risk-mode #market-risk{padding-top:12px;}
  #pnlCalendarCard .calendar-view{margin-block:6px}
  #pnlCalendarCard .calendar-note,#pnlCalendarCard .calendar-detail p{line-height:1.4}
 }
+</style><style id="compact-pnl-calendar">
+@media (max-width:600px){
+ #pnlCalendarCard{padding:12px 10px}
+ #pnlCalendarCard>div:first-child h2{margin:4px 0}
+ #pnlCalendarCard .calendar-toolbar{margin:0 0 3px}
+ #pnlCalendarCard .calendar-arrow{min-width:44px;min-height:44px;margin:0;padding:0 8px;line-height:1}
+ #pnlCalendarCard .calendar-summary{margin:3px 0 6px;gap:8px}
+ #pnlCalendarCard .calendar-stat{padding:0 0 4px}
+ #pnlCalendarCard .calendar-stat strong{margin-top:3px;line-height:1.15}
+ #pnlCalendarCard .calendar-view{margin:4px 0}
+ #pnlCalendarCard .calendar-view button{margin:0;min-height:44px;padding-block:5px}
+ #pnlCalendarCard #calendarCoveragePanel{padding:7px 9px!important;margin:6px 0 4px!important;line-height:1.3}
+ #pnlCalendarCard #calendarCoveragePanel p{margin:3px 0!important;line-height:1.3;font-size:.9em}
+ #pnlCalendarCard #calendarCoveragePanel small{display:block;line-height:1.3}
+ #pnlCalendarCard .calendar-head{padding:3px 0;line-height:1.15}
+ #pnlCalendarCard .calendar-grid{gap:3px}
+ #pnlCalendarCard .calendar-cell{box-sizing:border-box;min-height:56px!important;padding:4px 1px;gap:2px;line-height:1.2}
+ #pnlCalendarCard .calendar-cell .calendar-day{margin-bottom:1px}
+ #pnlCalendarCard .calendar-amount{max-width:100%;font-size:clamp(9px,2.54vw,10px);letter-spacing:-.3px;line-height:1.12}
+ #pnlCalendarCard .calendar-archive-dot,#pnlCalendarCard .calendar-history-figure{margin:0;line-height:1.1}
+ #pnlCalendarCard .calendar-week-row{padding:4px 7px;margin:1px 0 4px}
+}
 </style></head>
 
 <body>
@@ -1083,14 +1105,14 @@ BTC/TWD 請輸入一枚 BTC 的台幣價格。
 </form><h3>手動輸入紀錄</h3><p class="hint">紀錄保存在這台裝置，依實際輸入時間排序（台灣時間）。</p><div id="bankHistory"></div>
 </div></template>
 <script src="app.js?v=271212123800"></script>
-<script src="bank-entry.js?v=271212231400"></script>
+<script src="bank-entry.js?v=271212231900"></script>
 <script src="holdings-watch.js?v=271212163700"></script>
 <script defer src="watch-candles.js?v=271212163700"></script>
 <script defer src="portfolio-news.js?v=271212163700"></script>
 <script src="risk.js?v=261121201500"></script>
 <script>
 if('serviceWorker' in navigator){
-  navigator.serviceWorker.register('./sw.js?v=271212231400');
+  navigator.serviceWorker.register('./sw.js?v=271212231900');
 }
 </script>
 
