@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#10151f">
 <link rel="manifest" href="manifest.webmanifest">
-<title>MONO WEALTH V27.1212.230600</title>
+<title>MONO WEALTH V27.1212.231400</title>
 <style>
 :root{
   font-family:-apple-system,BlinkMacSystemFont,'Noto Sans TC',sans-serif;
@@ -704,7 +704,25 @@ body.risk-mode #market-risk{padding-top:12px;}
 #strategyOverview .hint{margin:5px 0;font-size:11px;line-height:1.5}
 #strategyTarget .strategy-bar{height:7px;margin:4px 0 8px}
 @media(prefers-reduced-motion:reduce){#strategyOverview .strategy-body,#strategyOverview .strategy-collapse svg{transition:none}}
-</style><style>#valuationHero .hero-actions{position:relative!important}#overviewRefreshNote{position:absolute;top:calc(100% + 1px);right:0;margin:0;font-size:9px;line-height:1.15;white-space:nowrap;text-align:right;color:#b5c8df;pointer-events:none}#overviewRefreshNote[hidden]{display:none!important}</style></head>
+</style><style>#valuationHero .hero-actions{position:relative!important}#overviewRefreshNote{position:absolute;top:calc(100% + 1px);right:0;margin:0;font-size:9px;line-height:1.15;white-space:nowrap;text-align:right;color:#b5c8df;pointer-events:none}#overviewRefreshNote[hidden]{display:none!important}</style><style id="compact-phone-layout">
+@media (max-width:600px){
+ #holdings .card,#tradeLedgerPanel,#settings .card,#pnlCalendarCard{padding-top:14px;padding-bottom:14px}
+ #holdlist .item,#tradeLedgerList .item,#marketinfo .item{padding-block:8px;line-height:1.3}
+ #holdlist .item small,#tradeLedgerList .item small,#marketinfo .item small{line-height:1.3}
+ #holdlist .item>p,#tradeLedgerList .item>p,#marketinfo .item>p{margin-block:5px}
+ #holdlist .item>details{margin-block:5px 0}
+ #holdlist .item>details>summary{padding-block:4px;line-height:1.35}
+ #tradeLedgerPanel>p.hint,#settings #feeddate{line-height:1.4;margin-block:6px}
+ #tradeLedgerList .item>div:has(>button[data-edit-trade]){margin-top:5px!important}
+ #tradeLedgerList button[data-edit-trade],#tradeLedgerList button[data-delete-trade]{min-height:44px;min-width:44px;margin-block:0}
+ #settings #marketinfo .item{line-height:1.3}
+ #pnlCalendarCard .calendar-toolbar{margin:4px 0 8px}
+ #pnlCalendarCard .calendar-stat{padding:5px 0 8px}
+ #pnlCalendarCard .calendar-stat strong{line-height:1.2}
+ #pnlCalendarCard .calendar-view{margin-block:6px}
+ #pnlCalendarCard .calendar-note,#pnlCalendarCard .calendar-detail p{line-height:1.4}
+}
+</style></head>
 
 <body>
 <main>
@@ -1065,14 +1083,14 @@ BTC/TWD 請輸入一枚 BTC 的台幣價格。
 </form><h3>手動輸入紀錄</h3><p class="hint">紀錄保存在這台裝置，依實際輸入時間排序（台灣時間）。</p><div id="bankHistory"></div>
 </div></template>
 <script src="app.js?v=271212123800"></script>
-<script src="bank-entry.js?v=271212230600"></script>
+<script src="bank-entry.js?v=271212231400"></script>
 <script src="holdings-watch.js?v=271212163700"></script>
 <script defer src="watch-candles.js?v=271212163700"></script>
 <script defer src="portfolio-news.js?v=271212163700"></script>
 <script src="risk.js?v=261121201500"></script>
 <script>
 if('serviceWorker' in navigator){
-  navigator.serviceWorker.register('./sw.js?v=271212230600');
+  navigator.serviceWorker.register('./sw.js?v=271212231400');
 }
 </script>
 
