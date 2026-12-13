@@ -128,6 +128,8 @@ MARKET_SECURITIES = [
     ("SPSB", "SPSB"),
     ("GLDM", "GLDM"),
     ("IGLD", "IGLD"),
+    ("O", "O"),
+    ("9917", "9917.TW"),
     ("QQQM", "QQQM"),
     ("TSLA", "TSLA"),
     ("AAPL", "AAPL"),

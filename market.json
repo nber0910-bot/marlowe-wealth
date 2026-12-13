@@ -6,6 +6,16 @@
     "source": "Yahoo Finance daily close (delayed)"
   },
   "prices": {
+    "2330": {
+      "value": 2010,
+      "date": "2026-12-11",
+      "source": "Yahoo Finance daily close (delayed)"
+    },
+    "9917": {
+      "value": 105.5,
+      "date": "2026-12-11",
+      "source": "Yahoo Finance daily close (delayed)"
+    },
     "009816": {
       "value": 12.71,
       "date": "2026-12-11",
@@ -154,11 +164,6 @@
       "date": "2026-12-11",
       "source": "Yahoo Finance daily close (delayed)"
     },
-    "2330": {
-      "value": 2010.0,
-      "date": "2026-12-11",
-      "source": "Yahoo Finance daily close (delayed)"
-    },
     "PAAA": {
       "value": 51.400002,
       "date": "2026-12-11",
@@ -171,6 +176,11 @@
     },
     "SPHY": {
       "value": 22.16,
+      "date": "2026-12-11",
+      "source": "Yahoo Finance daily close (delayed)"
+    },
+    "O": {
+      "value": 58.790001,
       "date": "2026-12-11",
       "source": "Yahoo Finance daily close (delayed)"
     }
@@ -187,6 +197,35 @@
     }
   },
   "etf_income": {
+    "2330": {
+      "history": [
+        {
+          "ex_date": "2025-12-11",
+          "amount": 5.000011
+        },
+        {
+          "ex_date": "2026-03-17",
+          "amount": 6.000036
+        },
+        {
+          "ex_date": "2026-06-11",
+          "amount": 6.000036
+        },
+        {
+          "ex_date": "2026-09-16",
+          "amount": 7.000001
+        },
+        {
+          "ex_date": "2026-12-10",
+          "amount": 7.000001
+        }
+      ],
+      "last_distribution": 7.000001,
+      "date": "2026-12-10",
+      "trailing_yield_pct": 1.5422927860696518,
+      "source": "Yahoo Finance cash distributions; not SEC yield",
+      "retrieved_at": "2026-12-13T13:30:38+00:00"
+    },
     "00713": {
       "history": [
         {
@@ -199,7 +238,7 @@
         },
         {
           "ex_date": "2026-06-22",
-          "amount": 1.0
+          "amount": 1
         },
         {
           "ex_date": "2026-09-21",
@@ -724,35 +763,6 @@
       "last_distribution": 1.654,
       "date": "2026-09-21",
       "trailing_yield_pct": 1.7689839572192512,
-      "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-13T13:30:38+00:00"
-    },
-    "2330": {
-      "history": [
-        {
-          "ex_date": "2025-12-11",
-          "amount": 5.000011
-        },
-        {
-          "ex_date": "2026-03-17",
-          "amount": 6.000036
-        },
-        {
-          "ex_date": "2026-06-11",
-          "amount": 6.000036
-        },
-        {
-          "ex_date": "2026-09-16",
-          "amount": 7.000001
-        },
-        {
-          "ex_date": "2026-12-10",
-          "amount": 7.000001
-        }
-      ],
-      "last_distribution": 7.000001,
-      "date": "2026-12-10",
-      "trailing_yield_pct": 1.5422927860696518,
       "source": "Yahoo Finance cash distributions; not SEC yield",
       "retrieved_at": "2026-12-13T13:30:38+00:00"
     },
