@@ -1028,6 +1028,53 @@ body.risk-mode #market-risk{padding-top:12px;}
 <h2>行情與估值</h2>
 <small id="feedstatus">—</small>
 <p class="hint" id="feeddate"></p>
+<div id="quoteOnlySettings" hidden></div>
+<script>
+addEventListener('DOMContentLoaded', () => {
+  const target = document.getElementById('quoteOnlySettings');
+  const symbols = [
+    ['9917', '9917 中保科', 'TWD'],
+    ['O', 'O · Realty Income', 'USD']
+  ];
+  const quoteMoney = new Intl.NumberFormat('zh-TW', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+  function refreshQuoteOnlySettings() {
+    const assets = typeof state !== 'undefined' && Array.isArray(state.assets) ? state.assets : [];
+    const prices = typeof feed !== 'undefined' ? feed.prices : null;
+    const rows = symbols.filter(([id]) => !assets.some(a => a.id === id));
+    target.replaceChildren();
+    target.hidden = rows.length === 0;
+    if (!rows.length) return;
+    const heading = document.createElement('h3');
+    heading.textContent = '追蹤行情（不計入持倉）';
+    target.append(heading);
+    for (const [id, name, currency] of rows) {
+      const quote = prices?.[id];
+      const valid = Number.isFinite(quote?.value) && quote.value > 0;
+      const row = document.createElement('div');
+      row.className = 'item';
+      const line = document.createElement('div');
+      line.className = 'between';
+      const title = document.createElement('b');
+      title.textContent = name;
+      const price = document.createElement('small');
+      price.textContent = valid ? (currency === 'USD' ? 'US$' : 'NT$') + quoteMoney.format(quote.value) : '尚無有效行情';
+      line.append(title, price);
+      row.append(line);
+      if (valid) {
+        const note = document.createElement('small');
+        const date = /^\d{4}-\d{2}-\d{2}$/.test(quote.date) ? quote.date : '日期未提供';
+        note.textContent = date + ' · ' + (quote.source?.startsWith('Yahoo Finance') ? 'Yahoo Finance 延遲行情' : quote.source || '來源未提供');
+        row.append(note);
+      }
+      target.append(row);
+    }
+  }
+  addEventListener('wealth:feed-loaded', refreshQuoteOnlySettings);
+  const assetsList = document.getElementById('marketinfo');
+  new MutationObserver(refreshQuoteOnlySettings).observe(assetsList, {childList: true});
+  refreshQuoteOnlySettings();
+});
+</script>
 <div id="marketinfo"></div>
 <button class="secondary" onclick="loadFeed(true)">
 重新讀取行情
