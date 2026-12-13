@@ -744,7 +744,24 @@ body.risk-mode #market-risk{padding-top:12px;}
  #pnlCalendarCard .calendar-archive-dot,#pnlCalendarCard .calendar-history-figure{margin:0;line-height:1.1}
  #pnlCalendarCard .calendar-week-row{padding:4px 7px;margin:1px 0 4px}
 }
-</style></head>
+</style><style>
+/* Overview only: preserve the existing portfolio row and category totals. */
+:is(#twdetails,#usdetails) .equity-group {margin:0 10px 5px;border:1px solid #293649;border-radius:9px;background:#121b28;}
+.equity-group>summary {display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:7px;min-height:44px;padding:5px 8px;cursor:pointer;list-style:none;font-size:12px;}
+.equity-group>summary::-webkit-details-marker {display:none}
+.equity-group>summary:focus-visible {outline:2px solid #a5cafa;outline-offset:-2px;border-radius:8px;}
+.equity-summary-label {display:flex;align-items:center;gap:4px;font-weight:700;line-height:1.22}
+.equity-group .equity-chevron {display:inline-block;min-width:10px;color:#a3b7d0;}
+.equity-group[open] .equity-chevron {transform:rotate(90deg)}
+.equity-stat {display:flex;flex-direction:column;align-items:flex-end;white-space:nowrap;line-height:1.2;font-variant-numeric:tabular-nums;}
+.equity-stat small {font-size:9px;color:#a3b1c3;}
+.equity-stat b {font-size:clamp(9px,2.8vw,12px);}
+.equity-stat .positive {color:#ff747e}
+.equity-stat .negative {color:#63c895}
+.equity-group .equity-empty {margin:0;padding:5px 10px 8px;}
+.equity-group .equity-unit-price {opacity:.9}
+</style>
+</head>
 
 <body>
 <main>
@@ -1169,5 +1186,90 @@ if('serviceWorker' in navigator){
 <div id="candleStatus" class="candle-status" role="status" aria-live="polite"></div><div class="candle-panel" id="candleGraph"></div>
 <div class="candle-picker" id="candlePicker" hidden><button type="button" id="candlePrev" aria-label="前一根 K 線">‹</button><span id="candleDate"></span><button type="button" id="candleNext" aria-label="下一根 K 線">›</button></div>
 <div id="candleDetail" class="candle-detail" aria-live="polite"></div><div id="candleCredit" class="candle-credit"></div></dialog>
-<dialog id="watchHealthDialog"><form method="dialog"><button>關閉</button></form><h2 id="watchHealthName">技術健康燈</h2><p id="watchHealthWhy"></p><p class="watch-note" id="watchHealthDisclaimer">技術面觀察不等於資產安全或買賣建議；不衡量信用風險，也不保證未來走勢。</p></dialog><dialog id="assetDetailDialog"><button type="button" onclick="this.closest('dialog').close()">返回</button><div id="assetDetailBody"></div></dialog></body>
+<dialog id="watchHealthDialog"><form method="dialog"><button>關閉</button></form><h2 id="watchHealthName">技術健康燈</h2><p id="watchHealthWhy"></p><p class="watch-note" id="watchHealthDisclaimer">技術面觀察不等於資產安全或買賣建議；不衡量信用風險，也不保證未來走勢。</p></dialog><dialog id="assetDetailDialog"><button type="button" onclick="this.closest('dialog').close()">返回</button><div id="assetDetailBody"></div></dialog><script>
+addEventListener('DOMContentLoaded', () => {
+  // Public instrument codes, not a holdings list. Prefer explicit metadata when available.
+  const tickers = {
+    tw: {
+      etf: new Set(['0050','0056','00646','00713','00918','00919','00929','009816']),
+      stock: new Set(['2330','2412','2891','9917'])
+    },
+    us: {
+      etf: new Set(['VOO','VT','VTI','IVV','SPY','QQQ','QQQM','SCHD','USMV','SPHY','PAAA','SGOV','IAUM','IGLD','VRIG','FLRN','SPSB','GLDM']),
+      stock: new Set(['O','ADP','PG','NVDA','KO','AAPL','DIS','TSLA','COKE','MCD','NKE','LOGI','MSFT'])
+    }
+  };
+  const el = (tag, text, cls) => {
+    const node = document.createElement(tag);
+    if (text !== undefined) node.textContent = text;
+    if (cls) node.className = cls;
+    return node;
+  };
+  function kind(asset, market, id) {
+    const meta = String(asset?.instrumentType || asset?.quoteType || feed?.prices?.[id]?.quoteType || '').toUpperCase();
+    if (meta === 'ETF') return 'etf';
+    if (['STOCK','EQUITY','REIT'].includes(meta)) return 'stock';
+    const symbol = id.toUpperCase().replace(/\.(TW|TWO)$/, '');
+    if (tickers[market].etf.has(symbol)) return 'etf';
+    if (tickers[market].stock.has(symbol)) return 'stock';
+    return 'unknown';
+  }
+  const stat = (label, value, cls) => {
+    const node = el('span', undefined, 'equity-stat');
+    node.append(el('small',label),el('b',value,cls));
+    return node;
+  };
+  for (const [market,label] of [['tw','台股'],['us','美股']]) {
+    const root = document.getElementById(market + 'details');
+    if (!root) continue;
+    const openState = new Map();
+    const group = () => {
+      if (root.firstElementChild?.classList.contains('equity-group')) return;
+      const rows = [...root.children].filter(node => node.matches('.portfolio-position[data-asset-detail]'));
+      const assets = new Map((state?.assets || []).map(a => [a.id,a]));
+      const groups = {stock: [], etf: [], unknown: []};
+      for (const row of rows) {
+        const id = row.dataset.assetDetail;
+        const asset = assets.get(id);
+        const z = asset ? valuation(asset) : null;
+        if (asset && z && validQuote(z.p)) {
+          row.querySelector('.position-value')?.append(el('small','單價 '+money(Number(z.p.value),asset.currency),'equity-unit-price'));
+        }
+        groups[kind(asset,market,id)].push({row,z});
+      }
+      const fragment = document.createDocumentFragment();
+      for (const [key,name] of [['stock',label+'個股'],['etf',label+' ETF'],['unknown','類型待確認']]) {
+        const members = groups[key];
+        if (key === 'unknown' && !members.length) continue;
+        const details = el('details',undefined,'equity-group');
+        details.dataset.equityKind = key;
+        details.open = openState.get(key) === true;
+        details.addEventListener('toggle', () => { if (details.isConnected) openState.set(key,details.open); });
+        const summary = el('summary');
+        const title = el('span',undefined,'equity-summary-label');
+        const arrow = el('span','›','equity-chevron');
+        arrow.setAttribute('aria-hidden','true');
+        title.append(arrow,el('span', name+' ('+members.length+')'));
+        const values = [], pnl = [];
+        for (const {z} of members) {
+          if (Number.isFinite(z?.value)) values.push(z.value);
+          if (Number.isFinite(z?.value) && Number.isFinite(z?.costTwd)) pnl.push(z.value-z.costTwd);
+        }
+        const sum = xs => xs.reduce((a,b)=>a+b,0);
+        const valueText = values.length ? (values.length<members.length?'部分 ':'')+money(sum(values)) : members.length?'待估值':'—';
+        const profit = sum(pnl);
+        const pnlText = pnl.length ? (pnl.length<members.length?'部分 ':'')+(profit>=0?'+':'')+money(profit) : members.length?'待確認':'—';
+        summary.append(title,stat('市值',valueText),stat('損益',pnlText,pnl.length?(profit<0?'negative':'positive'):''));
+        details.append(summary,...members.map(x=>x.row));
+        if (!members.length) details.append(el('p','目前沒有持倉','hint equity-empty'));
+        fragment.append(details);
+      }
+      root.replaceChildren(fragment);
+    };
+    new MutationObserver(group).observe(root,{childList:true});
+    group();
+  }
+});
+</script>
+</body>
 </html>
