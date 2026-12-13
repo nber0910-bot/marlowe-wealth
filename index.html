@@ -746,20 +746,19 @@ body.risk-mode #market-risk{padding-top:12px;}
 }
 </style><style>
 /* Overview only: preserve the existing portfolio row and category totals. */
-:is(#twdetails,#usdetails) .equity-group {margin:0 10px 5px;border:1px solid #293649;border-radius:9px;background:#121b28;}
-.equity-group>summary {display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:7px;min-height:44px;padding:5px 8px;cursor:pointer;list-style:none;font-size:12px;}
+:is(#twdetails,#usdetails) .equity-group {margin:0;border:0;border-radius:0;background:transparent;}
+.equity-group>summary {display:grid;grid-template-columns:41% 28% 31%;align-items:center;gap:0;min-height:44px;padding:6px 9px;cursor:pointer;list-style:none;font-size:12px;background:rgba(165,202,250,.055);border-bottom:1px solid #292e38;box-sizing:border-box;}
 .equity-group>summary::-webkit-details-marker {display:none}
 .equity-group>summary:focus-visible {outline:2px solid #a5cafa;outline-offset:-2px;border-radius:8px;}
 .equity-summary-label {display:flex;align-items:center;gap:4px;font-weight:700;line-height:1.22}
 .equity-group .equity-chevron {display:inline-block;min-width:10px;color:#a3b7d0;}
 .equity-group[open] .equity-chevron {transform:rotate(90deg)}
-.equity-stat {display:flex;flex-direction:column;align-items:flex-end;white-space:nowrap;line-height:1.2;font-variant-numeric:tabular-nums;}
-.equity-stat small {font-size:9px;color:#a3b1c3;}
-.equity-stat b {font-size:clamp(9px,2.8vw,12px);}
+.equity-stat {min-width:0;text-align:right;line-height:1.25;font-variant-numeric:tabular-nums;}
+.equity-stat b {font-size:11px;overflow-wrap:anywhere;}
+@media(max-width:390px){.equity-group>summary{padding-inline:5px}.equity-stat b{font-size:11px}}
 .equity-stat .positive {color:#ff747e}
 .equity-stat .negative {color:#63c895}
 .equity-group .equity-empty {margin:0;padding:5px 10px 8px;}
-.equity-group .equity-unit-price {opacity:.9}
 </style>
 </head>
 
@@ -1216,7 +1215,9 @@ addEventListener('DOMContentLoaded', () => {
   }
   const stat = (label, value, cls) => {
     const node = el('span', undefined, 'equity-stat');
-    node.append(el('small',label),el('b',value,cls));
+    const amount = el('b',value,cls);
+    amount.setAttribute('aria-label',label+' '+value);
+    node.append(amount);
     return node;
   };
   for (const [market,label] of [['tw','台股'],['us','美股']]) {
@@ -1232,9 +1233,6 @@ addEventListener('DOMContentLoaded', () => {
         const id = row.dataset.assetDetail;
         const asset = assets.get(id);
         const z = asset ? valuation(asset) : null;
-        if (asset && z && validQuote(z.p)) {
-          row.querySelector('.position-value')?.append(el('small','單價 '+money(Number(z.p.value),asset.currency),'equity-unit-price'));
-        }
         groups[kind(asset,market,id)].push({row,z});
       }
       const fragment = document.createDocumentFragment();
