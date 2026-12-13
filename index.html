@@ -760,6 +760,15 @@ body.risk-mode #market-risk{padding-top:12px;}
 .equity-stat .negative {color:#63c895}
 .equity-group .equity-empty {margin:0;padding:5px 10px 8px;}
 </style>
+<style>
+.mw-calendar-attribution{margin:8px 0 12px;padding:9px 10px;border:1px solid #334155;border-radius:8px;background:#131c28}
+.mw-calendar-attribution h4,.mw-calendar-attribution h5{font-size:13px;margin:4px 0}
+.mw-calendar-attribution ul{list-style:none;margin:0;padding:0}
+.mw-calendar-attribution li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:7px 0;border-bottom:1px solid #293649;font-size:12px;align-items:start}
+.mw-calendar-attribution li small{display:block;color:#a3b1c3;font-size:10px;line-height:1.35;margin-top:2px}
+.mw-calendar-attribution li strong{font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mw-calendar-attribution .hint{font-size:11px;margin:4px 0}
+</style>
 </head>
 
 <body>
@@ -1268,6 +1277,127 @@ addEventListener('DOMContentLoaded', () => {
     group();
   }
 });
+</script>
+<script>
+(() => {
+  // Reconcile with the day already shown. Read only: no feeds, snapshots or ledger writes.
+  const isoDay = x => typeof x === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x);
+  const known = x => x == null ? '' : String(x);
+  const validNumber = x => Number.isFinite(Number(x));
+  const toQuote = (v, date) => ({value:v,date});
+  function archivedInputs(previous,current,snapshots,observations,trades) {
+    const ordered = snapshots.filter(s=>isoDay(s.date)&&s.positions&&s.prices).sort((a,b)=>a.date.localeCompare(b.date));
+    const anchor = ordered.filter(s=>s.date<=previous).at(-1);
+    if(!anchor) return null;
+    const positions = new Map(Object.entries(anchor.positions).map(([id,p])=>[id,{...p}]));
+    const days = new Map();
+    for (const t of trades) {
+      if (!isoDay(t.date) || t.date <= anchor.date || t.date > current) continue;
+      if (!days.has(t.date)) days.set(t.date, []);
+      days.get(t.date).push(t);
+    }
+    for (const [date,entries] of [...days].sort(([a],[b])=>a.localeCompare(b))) {
+      for (const t of entries) {
+        if (date===current) {if (t.estimated || t.side!=='buy') return null;continue;}
+        const p=positions.get(t.asset),qty=Number(t.qty);
+        if(!p || !Number.isFinite(qty) || qty<=0 || t.estimated) return null;
+        if(t.side==='buy')p.q=Number(p.q)+qty;
+        else if(t.side==='sell' && Number(p.q)>=qty)p.q=Number(p.q)-qty;
+        else return null;
+      }
+    }
+    function quotes(date) {
+      const local=ordered.find(s=>s.date===date);
+      if(local)return {prices:Object.fromEntries(Object.entries(local.prices).map(([id,v])=>[id,toQuote(v,local.quoteDates?.[id])])),fx:local.fx};
+      const archive=observations.filter(s=>s.date===date && s.prices && typeof s.prices==='object').at(-1);
+      return archive ? {prices:archive.prices,fx:archive.fx?.value} : null;
+    }
+    return {positions,before:quotes(previous),after:quotes(current)};
+  }
+  function calculateAttribution(x,{snapshots=[],observations=[],trades=[]}={}) {
+    if(!x || !Number.isFinite(x.amount))return null;
+    const a=x.previous,b=x.current;
+    if(!isoDay(a?.date)||!isoDay(b?.date))return null;
+    let inputs;
+    if(x.source==='daily-history.json') inputs=archivedInputs(a.date,b.date,snapshots,observations,trades);
+    else if(x.method?.includes('期初持倉按兩次行情估值')&&a.positions&&a.prices&&b.prices){
+      const convert=s=>({prices:Object.fromEntries(Object.entries(s.prices).map(([id,v])=>[id,toQuote(v,s.quoteDates?.[id])])),fx:s.fx});
+      inputs={positions:new Map(Object.entries(a.positions)),before:convert(a),after:convert(b)};
+    }
+    if(!inputs?.before||!inputs.after)return null;
+    const {positions,before,after}=inputs, rows=[];
+    for(const [id,pos] of positions){
+      const q=Number(pos.q);
+      if(!Number.isFinite(q) || q<0)return null;
+      if(!q)continue;
+      if(!['TWD','USD'].includes(pos.currency))return null;
+      const p0=before.prices[id], p1=after.prices[id];
+      const r0=pos.currency==='USD'?Number(before.fx):1, r1=pos.currency==='USD'?Number(after.fx):1;
+      const start=Number(p0?.value),end=Number(p1?.value);
+      if(![start,end,r0,r1].every(v=>Number.isFinite(v)&&v>0))return null;
+      const amount= x.source==='daily-history.json' ? q*end*r1-q*start*r0 : q*(end*r1-start*r0);
+      const nativePct=(end/start-1)*100, fx=q*end*(r1-r0);
+      if(![amount,nativePct,fx].every(Number.isFinite))return null;
+      rows.push({id,amount,nativePct,fx,d0:known(p0.date),d1:known(p1.date)});
+    }
+    const sum=rows.reduce((v,row)=>v+row.amount,0);
+    if(!rows.length||Math.abs(sum-x.amount)>=.005)return null;
+    return rows;
+  }
+
+  if(typeof module!=='undefined')module.exports={calculateAttribution};
+  if(typeof document==='undefined')return;
+  addEventListener('DOMContentLoaded',()=>{
+    const detail=document.getElementById('calendarDetail');
+    if(!detail)return;
+    const make=(tag,text,cls)=>{
+      const n=document.createElement(tag);
+      if(text!==undefined)n.textContent=text;
+      if(cls)n.className=cls;
+      return n;
+    };
+    const amountFmt=new Intl.NumberFormat('zh-TW',{minimumFractionDigits:2,maximumFractionDigits:2});
+    const signed=n=> (n<-.0049999?'−':n>.0049999?'+':'')+'NT$'+amountFmt.format(Math.abs(n));
+    function display(){
+      if(detail.querySelector(':scope > .mw-calendar-attribution') || !detail.firstElementChild)return;
+      if(typeof calendarSelected==='undefined' || !isoDay(calendarSelected)||typeof calendarDailyChanges!=='function')return;
+      const x=calendarDailyChanges()[calendarSelected];
+      if(!x)return;
+      const section=make('section',undefined,'mw-calendar-attribution');
+      section.append(make('h4','這天哪些標的影響損益？'));
+      const rows=calculateAttribution(x,{snapshots:calendarSnapshots(),observations:dailyMarketArchive.observations||[],trades:state.trades||[]});
+      if(!rows){
+        section.append(make('p','這天只有總額，缺少可對帳的逐檔資料，不推算個別貢獻。','hint'));
+      }else{
+        section.append(make('p','以期初庫存及當時報價估算，含匯率影響、不含當天新買入本金。報價日期可能不同。','hint'));
+        const names=new Map(state.assets.map(a=>[a.id,a.name]));
+        const shown=rows.filter(r=>Math.abs(r.amount)>=.005).sort((a,b)=>Math.abs(b.amount)-Math.abs(a.amount)||a.id.localeCompare(b.id));
+        for(const [label,subset,cls] of [['拖累損益',shown.filter(r=>r.amount<0),'negative'],['拉高損益',shown.filter(r=>r.amount>0),'positive']]){
+          if(!subset.length)continue;
+          section.append(make('h5',label+' · 小計 '+signed(subset.reduce((v,r)=>v+r.amount,0)),cls));
+          const list=make('ul');
+          for(const row of subset){
+            const name=names.get(row.id);
+            const percent=(Math.abs(row.nativePct)<.005?'0.00':(row.nativePct>0?'+':'')+row.nativePct.toFixed(2))+'%';
+            const li=make('li'), left=make('span');
+            left.append(make('b',name&&name!==row.id?name+' · '+row.id:row.id));
+            const quoteDates=isoDay(row.d0)&&isoDay(row.d1)?row.d0.slice(5)+' → '+row.d1.slice(5):'報價日未完整記錄';
+            left.append(make('small','原幣漲跌 '+percent+' · '+quoteDates+(Math.abs(row.fx)>=.005?' · 其中匯率 '+signed(row.fx):'')));
+            li.append(left,make('strong',signed(row.amount),cls)); list.append(li);
+          }
+          section.append(list);
+        }
+        if(!shown.length)section.append(make('p','各檔估值貢獻皆不足 NT$0.01。','hint'));
+        section.append(make('p','逐檔合計 '+signed(x.amount)+' · 四捨五入可能有尾差。','hint'));
+      }
+      const first=detail.firstElementChild;
+      const insertAfter=first.nextElementSibling?.tagName==='P'?first.nextElementSibling:first;
+      insertAfter.after(section);
+    }
+    new MutationObserver(display).observe(detail,{childList:true});
+    display();
+  });
+})();
 </script>
 </body>
 </html>
