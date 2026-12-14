@@ -1424,5 +1424,114 @@ addEventListener('DOMContentLoaded', () => {
   });
 })();
 </script>
+<script>
+/* Separate security return from USD/TWD settlement accounting. No portfolio data. */
+(() => {
+'use strict';
+const positive=x=>Number.isFinite(Number(x))&&Number(x)>0;
+const dateOk=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d);
+const cents=n=>Math.round((n+Number.EPSILON)*100)/100;
+const usdCost=t=>cents(Number(t.qty)*Number(t.price)+Number(t.fee||0));
+function reference(t,data) {
+  const allowed=r=>r&&positive(r.rate)&&dateOk(r.date)&&(!dateOk(t.date)||r.date<=t.date);
+  if(allowed(t.settlementEstimate))return t.settlementEstimate;
+  const broker=[t.brokerSettlementReference,data?.brokerSettlementReference].filter(allowed).sort((a,b)=>b.date.localeCompare(a.date))[0];
+  if(broker)return {...broker,source:'券商交割參考'};
+  const known=[];
+  if(allowed(data?.settlementReference))known.push(data.settlementReference);
+  if(!t.estimated&&positive(t.fxAtEntry)&&dateOk(t.date)&&t.settlementVerified!==true)
+    return {rate:Number(t.fxAtEntry),date:t.fxReferenceDate||t.date,source:'原交易記錄匯率'};
+  for(const other of data?.trades||[]){
+    const r={rate:Number(other.fxAtEntry),date:other.settlementDate||other.date,source:'近期已確認交割'};
+    if(other!==t&&other.settlementVerified===true&&positive(other.twdTotal)&&allowed(r))known.push(r);
+  }
+  return known.filter(r=>!dateOk(t.date)||(Date.parse(t.date)-Date.parse(r.date))/86400000<=30).sort((a,b)=>b.date.localeCompare(a.date))[0]||null;
+}
+function amount(t,data) {
+ const ref=reference(t,data), cost=usdCost(t);
+ const estimate=ref&&positive(cost)?cents(cost*Number(ref.rate)):null;
+ const actual=!t.estimated&&positive(t.twdTotal)&&(!t.settlementPending||t.settlementVerified===true)?Number(t.twdTotal):null;
+ const delta=actual!==null&&positive(estimate)?(actual-estimate)/estimate:null;
+ return {ref,estimate,actual,delta,value:actual??estimate,anomaly:delta!==null&&Math.abs(delta)>.0100000001};
+}
+function native(q,c,p){if(!positive(q)||!positive(c)||!positive(p))return null;const pnl=cents(q*p-c);return {value:cents(q*p),pnl,ret:(q*p-c)/c*100};}
+if(typeof module!=='undefined'&&module.exports){module.exports={amount,native,usdCost};return;}
+
+const label=(r)=>r.actual!==null?'台幣實扣 '+money(r.actual)+(r.anomaly?' · ⚠ 與暫估差 '+(r.delta*100).toFixed(2)+'%，需核對':''):r.estimate!==null?'台幣成本暫估 '+money(r.estimate)+'（'+Number(r.ref.rate).toFixed(3)+' · '+r.ref.date+' · '+(r.ref.source||'參考')+'）':'台幣交割待確認';
+const isUsd=t=>state.assets.some(a=>a.id===t.asset&&a.currency==='USD');
+const isEstimate=t=>t.side==='buy'&&isUsd(t)&&amount(t,state).actual===null;
+const oldFixed=fixedCost;
+fixedCost=function(a){
+ if(a.currency!=='USD')return oldFixed(a);
+ let q=Number(a.qty)||0,c=Number(a.cost)||0;
+ const b=reconciledOpening[a.id];
+ let cost=q===0?0:b&&Math.abs(q-b.qty)<1e-8&&Math.abs(c-b.cost)<.01?b.twd:positive(a.costTwdAtEntry)?Number(a.costTwdAtEntry):null;
+ const rows=state.trades.filter(t=>t.asset===a.id).sort((x,y)=>String(x.date).localeCompare(String(y.date))||(x.created||0)-(y.created||0));
+ for(const t of rows){const n=Number(t.qty)||0;if(t.side==='buy'){const v=amount(t,state).value;cost=cost===null||v===null?null:cost+v;q+=n;}else if(t.side==='sell'&&n<=q&&q>0){if(cost!==null)cost*=1-n/q;q-=n;if(q<1e-8){q=0;cost=0;}}}
+ return cost;
+};
+budgetLedger=function(month,source='salary'){
+ let amountSum=0,unknown=[];
+ for(const t of state.trades){if(t.side!=='buy'||!String(t.date||'').startsWith(month)||(source==='extra'?t.incomeSource!=='extra':t.incomeSource==='extra'))continue;
+ const a=state.assets.find(x=>x.id===t.asset);if(!a)continue;
+ const cost=a.currency==='USD'?amount(t,state).value:Number(t.qty)*Number(t.price)+Number(t.fee||0);
+ if(cost!==null&&Number.isFinite(cost)&&cost>=0)amountSum+=cost;else unknown.push(a.id+' '+t.date);
+ }return {amount:amountSum,unknown};
+};
+const add=addTrade;
+addTrade=function(){const before=state.trades.length;const rv=add.apply(this,arguments);if(state.trades.length===before+1){
+ const t=state.trades.at(-1);if(isUsd(t)&&!positive(t.twdTotal)){const r=reference(t,state);if(r)t.settlementEstimate={...r};t.settlementPending=true;save();render();}
+ }return rv;};
+const edit=editTrade;
+editTrade=function(t,i){
+ const ret=edit.apply(this,arguments);if(!isUsd(t))return ret;
+ const holder=document.getElementById('trade-editor-'+i), b=holder?.querySelector('[data-save-edit]');if(!b)return ret;
+ const ref=reference(t,state), oldTotal=t.twdTotal, wasPending=t.settlementPending;
+ // Apply metadata only after the existing editor has actually saved the entered amount.
+ b.addEventListener('click',()=>{
+ const raw=holder.querySelector('[data-trade-field="twdTotal"]')?.value.trim()||'';
+ queueMicrotask(()=>{
+ if(!holder.isConnected&&positive(raw)&&Number(t.twdTotal)===Number(raw)&&(wasPending||Number(oldTotal)!==Number(raw))){
+  if(ref&&!t.settlementEstimate)t.settlementEstimate={...ref};
+  delete t.settlementPending; t.settlementVerified=true; save();render();
+ }
+ });
+ },true);
+ return ret;
+};
+const oldLedger=renderTradeLedger;
+renderTradeLedger=function(){
+ oldLedger.apply(this,arguments);
+ for(const button of document.querySelectorAll('#tradeLedgerList [data-edit-trade]')){
+  const t=state.trades[Number(button.dataset.editTrade)];if(!t||!isUsd(t))continue;
+  const item=button.closest('.item'),el=[...item.children].find(x=>x.tagName==='SMALL'&&x.textContent.startsWith('台幣金額：'));
+  if(el){const r=amount(t,state);el.textContent=label(r);if(r.actual===null&&r.estimate!==null)item.querySelector('p.hint')?.remove();}
+ }
+};
+const oldCategory=renderCategoryDetails;
+renderCategoryDetails=function(){
+ oldCategory.apply(this,arguments);
+ for(const row of document.querySelectorAll('#assetGrid [data-asset-detail]')){
+  const a=state.assets.find(x=>x.id===row.dataset.assetDetail);if(a?.currency!=='USD')continue;
+  const z=valuation(a),p=native(z.q,z.c,z.p?.value),detail=row.querySelector('.position-pnl');if(!detail)continue;
+  const title=detail.querySelector('b'),sub=detail.querySelector('small');if(!title||!sub)continue;
+  if(p){title.textContent=(p.pnl>=0?'+':'')+money(p.pnl,'USD');sub.textContent='美元 '+(p.ret>=0?'+':'')+p.ret.toFixed(2)+'%';detail.className='position-pnl '+(p.pnl<0?'negative':'positive');}
+  const flags=state.trades.filter(t=>t.asset===a.id&&isEstimate(t));
+  const conversion=z.costTwd!==null&&z.value!==null&&p?z.value-z.costTwd-p.pnl*fx():null;
+  const v=document.createElement('small');v.textContent=flags.length?'台幣成本暫估／待交割':conversion!==null?'含匯率影響 '+money(conversion):'台幣待估值';detail.append(v);
+ }
+};
+const oldRender=render;
+render=function(){
+ const ret=oldRender.apply(this,arguments);
+ if(state.trades.some(isEstimate)){
+  const el=byId('heroCost');if(el&&!el.textContent.includes('含暫估'))el.textContent+='（含暫估）';
+  const note=byId('coverage');if(note)note.textContent+=' 美股個別報酬以美元計算；分類與整體以台幣計算，可能含匯兌影響與暫估成本。';
+ }
+ return ret;
+};
+render();
+})();
+</script>
 </body>
 </html>
