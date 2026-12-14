@@ -1515,10 +1515,7 @@ renderCategoryDetails=function(){
   const a=state.assets.find(x=>x.id===row.dataset.assetDetail);if(a?.currency!=='USD')continue;
   const z=valuation(a),p=native(z.q,z.c,z.p?.value),detail=row.querySelector('.position-pnl');if(!detail)continue;
   const title=detail.querySelector('b'),sub=detail.querySelector('small');if(!title||!sub)continue;
-  if(p){title.textContent=(p.pnl>=0?'+':'')+money(p.pnl,'USD');sub.textContent='美元 '+(p.ret>=0?'+':'')+p.ret.toFixed(2)+'%';detail.className='position-pnl '+(p.pnl<0?'negative':'positive');}
-  const flags=state.trades.filter(t=>t.asset===a.id&&isEstimate(t));
-  const conversion=z.costTwd!==null&&z.value!==null&&p?z.value-z.costTwd-p.pnl*fx():null;
-  const v=document.createElement('small');v.textContent=flags.length?'台幣成本暫估／待交割':conversion!==null?'含匯率影響 '+money(conversion):'台幣待估值';detail.append(v);
+  if(p){title.textContent=(p.pnl>=0?'+':'')+money(p.pnl,'USD');sub.textContent=(p.ret>=0?'+':'')+p.ret.toFixed(2)+'%';detail.className='position-pnl '+(p.pnl<0?'negative':'positive');}
  }
 };
 const oldRender=render;
