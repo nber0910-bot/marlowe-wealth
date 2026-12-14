@@ -107,14 +107,68 @@ function row(a,s){
   action('watch-quote',chartedFund(a)?'查看淨值圖':'查看 K 線圖','<b>'+safe(s.value!==null&&s.value!==undefined?watchAmount(s.value,a.currency):'—')+'</b><small class="'+sign+'">'+(delta==='—'?'—':safe(s.period+' '+delta))+'</small>');
  return '<div class="watch-row" data-watch-symbol="'+safe(a.id)+'">'+cells+light+'</div>';
 }
+// Personal, direct provider connection: no key persisted, proxied or put in the URL.
+let taiexSocket=null, taiexKey='', taiexTick=null, taiexPending=0, taiexNeedsAttention=false;
+const fugleLabel=byId('taiexLiveStatus'), fugleForm=byId('taiexLiveForm'), fugleKeyInput=byId('taiexLiveKey');
+const dayFugle=(t)=>new Intl.DateTimeFormat('sv-SE',{timeZone:twZone}).format(new Date(t));
+function fugleFresh(t, now=Date.now()){return t<=now+2000&&now-t<=30000;}
+function fugleIndex(payload, now=Date.now()){
+ const d=payload?.data;
+ if(!['snapshot','data'].includes(payload?.event)||payload.channel!=='indices'||d?.symbol!=='IX0001'||d.exchange!=='TWSE'||d.type!=='INDEX'||typeof d.index!=='number'||!verified(d.index)||!Number.isSafeInteger(d.time)||d.time<1e15)return null;
+ const time=Math.floor(d.time/1000), day=dayFugle(time);
+ if(!actualTime(time)||time>now+2000||day!==dayFugle(now))return null;
+ return {time,value:d.index,day};
+}
+function stopFugle(){
+ clearTimeout(taiexPending);taiexPending=0;
+ const s=taiexSocket;taiexSocket=null;if(s)s.close();
+}
+function startFugle(){
+ if(!taiexKey||!shown||document.hidden||taiexSocket||taiexNeedsAttention)return;
+ let s;
+ try{s=new WebSocket('wss://api.fugle.tw/marketdata/v1.0/stock/streaming');}catch{fugleLabel.textContent='無法建立連線';return;}
+ taiexSocket=s;fugleLabel.textContent='等待富果行情';
+ const fail=(message)=>{if(taiexSocket!==s)return;taiexNeedsAttention=true;stopFugle();fugleLabel.textContent=message;queueDraw();};
+ taiexPending=setTimeout(()=>fail('尚未收到盤中行情'),12000);
+ let authenticated=false;
+ s.onopen=()=>{if(taiexSocket===s)s.send(JSON.stringify({event:'auth',data:{apikey:taiexKey}}));};
+ s.onmessage=({data})=>{
+  if(taiexSocket!==s||typeof data!=='string'||data.length>65536)return;
+  let m;try{m=JSON.parse(data);}catch{return;}
+  if(m?.event==='authenticated'&&!authenticated){
+   authenticated=true;
+   s.send(JSON.stringify({event:'subscribe',data:{channel:'indices',symbol:'IX0001'}}));return;
+  }
+  if(m?.event==='error'){fail('連線未開通，請確認富果金鑰及方案');return;}
+  if(!authenticated)return;
+  const tick=fugleIndex(m);
+  if(!tick||tick.time<(taiexTick?.time??0))return;
+  clearTimeout(taiexPending);taiexTick=tick;fugleLabel.textContent='';queueDraw();
+ };
+ s.onclose=()=>fail('富果行情已斷線，可重新連線');
+ s.onerror=()=>fail('富果行情無法連線，可重新連線');
+}
+byId('taiexLiveOpen').addEventListener('click',()=>byId('taiexLiveDialog').showModal());
+byId('taiexLiveCancel').addEventListener('click',()=>byId('taiexLiveDialog').close());
+byId('taiexLiveDialog').addEventListener('close',()=>{fugleKeyInput.value='';});
+fugleForm.addEventListener('submit',e=>{
+ e.preventDefault();const key=fugleKeyInput.value.trim();if(!key)return;
+ taiexKey=key;fugleKeyInput.value='';taiexNeedsAttention=false;stopFugle();
+ byId('taiexLiveDialog').close();startFugle();
+});
+
 function drawIndices(){
  const grid=byId('watchIndexGrid');
  grid.innerHTML=indices.map(a=>{
-  const live=securities.get(a.id), shared=feed.indices?.[a.id], q=live||shared, t=stamp(q?.quote_time||q?.retrieved_at);
+  const live=securities.get(a.id), shared=feed.indices?.[a.id], stream=a.id==='TWII' ? taiexTick : null,
+   q=stream&&stream.time>=stamp(live?.quote_time||0)?{value:stream.value,quote_time:stream.time}:live||shared,
+   t=stamp(q?.quote_time||(a.id==='TWII'?null:q?.retrieved_at));
   const data=series.get(a.id), raw=live&&data?.date===live.date?pct(live.value,data.prev_close):(live?null:shared?.change_pct), change=raw===null||raw===undefined||raw===''?null:Number(raw);
-  const css=Number.isFinite(change)?change>0?'watch-up':change<0?'watch-down':'':'';
-  const label=Number.isFinite(change)?(change>0?'+':'')+change.toFixed(2)+'%':'—';
-  return '<button class="watch-index" type="button" data-index-chart="'+safe(a.id)+'" aria-haspopup="dialog" aria-label="'+safe(a.name+' K 線')+'"><div><b>'+safe(a.name)+'</b><time>'+safe(actualTime(t)?clock(t):q?.date||(errors.has(a.id)?'暫無行情':'待查詢'))+'</time></div><div class="watch-index-data"><strong>'+safe(verified(q?.value)?Number(q.value).toLocaleString('zh-TW',{maximumFractionDigits:2}):'—')+'</strong><small class="'+css+'">'+label+'</small></div></button>';
+  const streaming=!!stream&&q?.quote_time===stream.time;
+  const displayChange=streaming?(live?.date===stream.day?pct(stream.value,data?.prev_close):null):change;
+  const css=Number.isFinite(displayChange)?displayChange>0?'watch-up':displayChange<0?'watch-down':'':'';
+  const label=Number.isFinite(displayChange)?(displayChange>0?'+':'')+displayChange.toFixed(2)+'%':'—';
+  return '<button class="watch-index" type="button" data-index-chart="'+safe(a.id)+'" aria-haspopup="dialog" aria-label="'+safe(a.name+' K 線')+'"><div><b>'+safe(a.name)+'</b><time>'+safe(actualTime(t)?clock(t):q?.date||(errors.has(a.id)?'暫無行情':'待查詢'))+'</time>'+ (a.id==='TWII' ? '<small>'+safe(streaming?(fugleFresh(stream.time)&&taiexSocket?'富果・盤中串流':'最近有效指數'):'備援・可能延遲')+'</small>' : '') + '</div><div class="watch-index-data"><strong>'+safe(verified(q?.value)?Number(q.value).toLocaleString('zh-TW',{maximumFractionDigits:2}):'—')+'</strong><small class="'+css+'">'+label+'</small></div></button>';
  }).join('');
 }
 function draw(){
@@ -246,13 +300,13 @@ function connectStreams(){
  };
  try{open('trades');open('tickers');}catch(_){for(const pair of allowed)cryptoErrors.set(pair.split('_')[0],'無法啟動串流');draw();}
 }
-function stop(){shown=false;generation++;reading=false;button.disabled=false;clearInterval(timer);clearTimeout(pendingRender);pendingRender=0;stopStreams();}
+function stop(){stopFugle();shown=false;generation++;reading=false;button.disabled=false;clearInterval(timer);clearTimeout(pendingRender);pendingRender=0;stopStreams();}
 function close(){stop();document.querySelector('[data-tab="overview"]')?.click();if(byId('overview')?.classList.contains('hidden')){document.querySelectorAll('main>section').forEach(el=>el.classList.toggle('hidden',el.id!=='overview'));document.body.classList.remove('risk-mode');}window.scrollTo(0,oldScroll);entry.focus({preventScroll:true});}
 entry.addEventListener('click',()=>{
  oldScroll=window.scrollY;shown=true;generation++;
  document.querySelectorAll('main>section').forEach(el=>el.classList.toggle('hidden',el!==pane));
  window.scrollTo(0,0);byId('watchHeading')?.focus({preventScroll:true});
- draw();connectStreams();void refresh();void refreshCryptoHistory();void refreshFundHistory();
+ draw();connectStreams();startFugle();void refresh();void refreshCryptoHistory();void refreshFundHistory();
  clearInterval(timer);timer=setInterval(()=>{if(shown&&!document.hidden){draw();void refresh();void refreshCryptoHistory();void refreshFundHistory();}},30000);
 });
 byId('watchIndexGrid').addEventListener('click',e=>{
@@ -277,8 +331,8 @@ list.addEventListener('click',e=>{
  byId('watchHealthName').textContent=(a.name||a.id)+' · '+h.label;byId('watchHealthWhy').textContent=h.reason;
  byId('watchHealthDialog').showModal();
 });
-byId('watchBack').addEventListener('click',close);button.addEventListener('click',refresh);
-document.addEventListener('keydown',e=>{if(shown&&!byId('watchHealthDialog').open&&!byId('indexCandlesDialog')?.open&&e.key==='Escape'){e.preventDefault();close();}});
+byId('watchBack').addEventListener('click',close);button.addEventListener('click',()=>{startFugle();void refresh();});
+document.addEventListener('keydown',e=>{if(shown&&!byId('taiexLiveDialog')?.open&&!byId('watchHealthDialog').open&&!byId('indexCandlesDialog')?.open&&e.key==='Escape'){e.preventDefault();close();}});
 document.querySelectorAll('[data-tab]').forEach(el=>el.addEventListener('click',()=>{if(shown)stop();},true));
-document.addEventListener('visibilitychange',()=>{if(!shown)return;if(document.hidden)stopStreams();else{draw();connectStreams();void refresh();void refreshCryptoHistory();void refreshFundHistory();}});
+document.addEventListener('visibilitychange',()=>{if(!shown)return;if(document.hidden){stopStreams();stopFugle();}else{draw();connectStreams();startFugle();void refresh();void refreshCryptoHistory();void refreshFundHistory();}});
 })();

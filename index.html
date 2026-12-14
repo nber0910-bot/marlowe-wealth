@@ -769,7 +769,7 @@ body.risk-mode #market-risk{padding-top:12px;}
 .mw-calendar-attribution li strong{font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .mw-calendar-attribution .hint{font-size:11px;margin:4px 0}
 </style>
-</head>
+<style>#taiexLiveOpen{padding:4px 10px;font-size:13px;min-height:36px}#taiexLiveDialog{width:min(360px,calc(100% - 40px));padding:18px;border-radius:14px;border:1px solid #33506d;background:#151f2e;color:#edf5ff}#taiexLiveDialog::backdrop{background:#0009}#taiexLiveDialog h2{font-size:18px;margin:0 0 12px}#taiexLiveDialog input{display:block;width:100%;box-sizing:border-box;margin:6px 0 12px;min-height:44px;font-size:16px}#taiexLiveDialog p{font-size:14px;line-height:1.45}#taiexLiveDialog button{min-height:44px;margin-right:6px}</style></head>
 
 <body>
 <main>
@@ -1145,7 +1145,7 @@ BTC/TWD 請輸入一枚 BTC 的台幣價格。
 <section id="dividends" class="hidden"><div class="card"><button id="dividendBack" type="button">‹ 返回總覽</button><h2>配息 <small>DIVIDENDS</small></h2><div id="dividendSummary"></div><div class="hero-icon-row"><button data-div-mode="upcoming">即將到來</button><button data-div-mode="received">我的股利</button><button data-div-mode="catalog">配息標的</button></div><div id="dividendBody"></div></div></section><section id="market-risk" class="hidden"><div class="risk-title">✦ MONO <span>MARKET RISK</span></div><h2>全球市場風險</h2><p class="risk-muted">六項指標 · 每項顯示資料日期</p><div class="risk-panel"><small>GLOBAL RISK MONITOR</small><h2 id="riskStatus">⚪ 資料檢查中</h2><p id="riskSummary">未取得足夠資料前，不提供推測燈號。</p><button id="riskRefresh">↻ 更新</button></div><div id="riskGrid" class="risk-grid"></div><div class="risk-panel"><b>風險判讀</b><p>同時觀察波動、信用市場、利率與槓桿壓力。風險燈號不是買賣指示。再次點擊「總覽」即可返回資產頁。</p></div></section>
 <section id="holdings-market" class="hidden" aria-labelledby="watchHeading"><div class="card watch-card">
 <header class="watch-head"><button type="button" id="watchBack" aria-label="返回總覽">‹ 返回</button><h2 id="watchHeading" tabindex="-1">持倉行情</h2><button type="button" id="watchRefresh" aria-label="重新查價">↻</button></header>
-<p id="watchStatus" class="watch-note" role="status" aria-live="polite"></p><div id="watchIndexGrid" class="watch-index-grid" aria-label="主要指數"></div>
+<p id="watchStatus" class="watch-note" role="status" aria-live="polite"></p><p class="watch-note"><button type="button" id="taiexLiveOpen">加權即時連線</button> <span id="taiexLiveStatus" role="status"></span></p><div id="watchIndexGrid" class="watch-index-grid" aria-label="主要指數"></div>
 <div class="watch-columns"><span>持有標的</span><span>小走勢</span><span>最新價／漲跌</span><span>健康</span></div><div id="watchRows"></div>
 <p class="watch-note">股票、ETF 與指數行情可能延遲；顯示來源的報價時間，漲跌幅相對前一交易日收盤。加密貨幣顯示近 24 小時。基金、收藏及存款並非逐筆行情。</p>
 </div></section>
@@ -1178,7 +1178,8 @@ BTC/TWD 請輸入一枚 BTC 的台幣價格。
 </div></template>
 <script src="app.js?v=271212123800"></script>
 <script src="bank-entry.js?v=271212231900"></script>
-<script src="holdings-watch.js?v=271212163700"></script>
+<dialog id="taiexLiveDialog"><form id="taiexLiveForm"><h2>加權指數即時行情</h2><label for="taiexLiveKey">富果行情金鑰</label><input id="taiexLiveKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" required maxlength="512"><p>金鑰只在本次頁面使用，直接送給富果驗證。不寫入備份，也不提供交易權限。</p><button type="submit">連線</button><button id="taiexLiveCancel" type="button">取消</button></form></dialog>
+<script src="holdings-watch.js?v=taiex-stream-1214"></script>
 <script defer src="watch-candles.js?v=271212163700"></script>
 <script defer src="portfolio-news.js?v=271212163700"></script>
 <script src="risk.js?v=261121201500"></script>
