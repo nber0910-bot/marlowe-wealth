@@ -1508,21 +1508,11 @@ renderTradeLedger=function(){
   if(el){const r=amount(t,state);el.textContent=label(r);if(r.actual===null&&r.estimate!==null)item.querySelector('p.hint')?.remove();}
  }
 };
-const oldCategory=renderCategoryDetails;
-renderCategoryDetails=function(){
- oldCategory.apply(this,arguments);
- for(const row of document.querySelectorAll('#assetGrid [data-asset-detail]')){
-  const a=state.assets.find(x=>x.id===row.dataset.assetDetail);if(a?.currency!=='USD')continue;
-  const z=valuation(a),p=native(z.q,z.c,z.p?.value),detail=row.querySelector('.position-pnl');if(!detail)continue;
-  const title=detail.querySelector('b'),sub=detail.querySelector('small');if(!title||!sub)continue;
-  if(p){title.textContent=(p.pnl>=0?'+':'')+money(p.pnl,'USD');sub.textContent=(p.ret>=0?'+':'')+p.ret.toFixed(2)+'%';detail.className='position-pnl '+(p.pnl<0?'negative':'positive');}
- }
-};
 const oldRender=render;
 render=function(){
  const ret=oldRender.apply(this,arguments);
  if(state.trades.some(isEstimate)){
-  const note=byId('coverage');if(note)note.textContent+=' 美股個別報酬以美元計算；分類與整體以台幣計算，可能含匯兌影響與暫估成本。';
+  const note=byId('coverage');if(note)note.textContent+=' 總覽以台幣計算，包含匯兌影響與待交割部位的暫估成本。';
  }
  return ret;
 };
