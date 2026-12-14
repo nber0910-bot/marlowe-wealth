@@ -1522,7 +1522,6 @@ const oldRender=render;
 render=function(){
  const ret=oldRender.apply(this,arguments);
  if(state.trades.some(isEstimate)){
-  const el=byId('heroCost');if(el&&!el.textContent.includes('含暫估'))el.textContent+='（含暫估）';
   const note=byId('coverage');if(note)note.textContent+=' 美股個別報酬以美元計算；分類與整體以台幣計算，可能含匯兌影響與暫估成本。';
  }
  return ret;
