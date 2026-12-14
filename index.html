@@ -839,6 +839,7 @@ body.risk-mode #market-risk{padding-top:12px;}
         <div id="strategyBack" hidden>
           <div id="strategyTarget"></div>
           <div class="strategy-gap"><div id="strategyHealthyDetails"></div><p id="strategyGap" class="hint"></p></div>
+          <button type="button" id="strategyClassOpen" hidden>攻防分類與計算明細</button>
         </div>
       </div>
     </div>
@@ -1176,7 +1177,29 @@ BTC/TWD 請輸入一枚 BTC 的台幣價格。
 <button id="bankSave" type="submit">儲存餘額</button><p id="bankSaveStatus" class="hint" role="status" aria-live="polite"></p>
 </form><h3>手動輸入紀錄</h3><p class="hint">紀錄保存在這台裝置，依實際輸入時間排序（台灣時間）。</p><div id="bankHistory"></div>
 </div></template>
+<dialog id="strategyClassDialog" aria-labelledby="strategyClassTitle">
+  <form method="dialog"><button>關閉</button></form>
+  <h2 id="strategyClassTitle">攻防分類與計算明細</h2>
+  <p id="strategyCompare" class="hint"></p>
+  <p class="hint">分類獨立於資產類別，防守不代表沒有風險。待分類市值仍計入分母；無有效行情或匯率的部位不計。一般資產配置圓餅圖不變。</p>
+  <p id="strategyCashInfo" class="hint"></p>
+  <form id="strategyCashForm">
+    <label>上述銀行餘額仍包含的待扣款（TWD，選填）<input id="strategyCashOverlap" type="number" min="0" step="0.01" inputmode="decimal" placeholder="未確認則留空"></label>
+    <p class="hint">只填已納入持倉、但這筆銀行餘額仍含的買進交割款。填 0 表示已核對無重疊；重新記錄銀行餘額後須重新核對。</p>
+    <button type="submit">儲存本次餘額的交割核對</button>
+  </form>
+  <p id="strategyClassStatus" class="hint" aria-live="polite"></p>
+  <div id="strategyClassList"></div>
+</dialog>
+<style>
+#strategyClassDialog{width:min(94vw,560px);max-height:85vh;overflow:auto}
+#strategyClassList .strategy-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(92px,30%);gap:8px;align-items:center;border-top:1px solid #8295ad40;padding:8px 0}
+#strategyClassList small{display:block;overflow-wrap:anywhere}#strategyClassList select{min-width:0;width:100%;margin:0}
+.strategy-unclassified{color:#aab7c9}#strategyActual .strategy-ratio-value{flex-wrap:wrap;justify-content:flex-end}
+#strategyClassOpen{margin-top:6px}
+</style>
 <script src="app.js?v=271212123800"></script>
+<script src="strategy-classification.js?v=271214100100"></script>
 <script src="bank-entry.js?v=271212231900"></script>
 <dialog id="taiexLiveDialog"><form id="taiexLiveForm"><h2>加權指數即時行情</h2><label for="taiexLiveKey">富果行情金鑰</label><input id="taiexLiveKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" required maxlength="512"><p>金鑰只在本次頁面使用，直接送給富果驗證。不寫入備份，也不提供交易權限。</p><button type="submit">連線</button><button id="taiexLiveCancel" type="button">取消</button></form></dialog>
 <script src="holdings-watch.js?v=taiex-stream-1214"></script>
