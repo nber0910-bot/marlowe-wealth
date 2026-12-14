@@ -107,9 +107,50 @@ function row(a,s){
   action('watch-quote',chartedFund(a)?'查看淨值圖':'查看 K 線圖','<b>'+safe(s.value!==null&&s.value!==undefined?watchAmount(s.value,a.currency):'—')+'</b><small class="'+sign+'">'+(delta==='—'?'—':safe(s.period+' '+delta))+'</small>');
  return '<div class="watch-row" data-watch-symbol="'+safe(a.id)+'">'+cells+light+'</div>';
 }
-// Personal, direct provider connection: no key persisted, proxied or put in the URL.
+// Personal, direct provider connection. Optional device storage stays out of the portfolio and URL.
 let taiexSocket=null, taiexKey='', taiexTick=null, taiexPending=0, taiexNeedsAttention=false;
 const fugleLabel=byId('taiexLiveStatus'), fugleForm=byId('taiexLiveForm'), fugleKeyInput=byId('taiexLiveKey');
+
+const keyVault=(()=>{
+ const dbName='mono-wealth-fugle-device-v1', box='vault', recordId='taiex-quote-key';
+ function opened(){return new Promise((ok,no)=>{
+  const r=indexedDB.open(dbName,1);
+  r.onupgradeneeded=()=>r.result.createObjectStore(box);
+  r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);
+ });}
+ async function access(mode,op){
+  const db=await opened();
+  try{return await new Promise((ok,no)=>{
+   const tx=db.transaction(box,mode), req=op(tx.objectStore(box));
+   tx.oncomplete=()=>ok(req.result);tx.onabort=tx.onerror=()=>no(tx.error||req.error);
+  });}finally{db.close();}
+ }
+ return {
+  async read(){
+   const v=await access('readonly',s=>s.get(recordId));if(!v)return '';
+   return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:v.iv},v.cryptoKey,v.encrypted));
+  },
+  async save(value){
+   const cryptoKey=await crypto.subtle.generateKey({name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+   const iv=crypto.getRandomValues(new Uint8Array(12));
+   const encrypted=await crypto.subtle.encrypt({name:'AES-GCM',iv},cryptoKey,new TextEncoder().encode(value));
+   await access('readwrite',s=>s.put({iv,cryptoKey,encrypted},recordId));
+  },
+  forget(){return access('readwrite',s=>s.delete(recordId));}
+ };
+})();
+let taiexIntent=0, rememberOnAuth=false, vaultQueue=Promise.resolve();
+const fugleRemember=byId('taiexLiveRemember'), fugleForget=byId('taiexLiveForget'), fugleStorageStatus=byId('taiexLiveStorageStatus');
+function vaultWrite(op){const job=vaultQueue.then(op);vaultQueue=job.catch(()=>{});return job;}
+async function restoreFugle(){
+ const intent=taiexIntent;
+ try{
+  const key=await keyVault.read();
+  if(intent!==taiexIntent||!key)return;
+  taiexKey=key;fugleRemember.checked=true;fugleStorageStatus.textContent='已在這台裝置保存';startFugle();
+ }catch{if(intent===taiexIntent)fugleStorageStatus.textContent='無法讀取裝置儲存，可使用本次連線';}
+}
+
 const dayFugle=(t)=>new Intl.DateTimeFormat('sv-SE',{timeZone:twZone}).format(new Date(t));
 function fugleFresh(t, now=Date.now()){return t<=now+2000&&now-t<=30000;}
 function fugleIndex(payload, now=Date.now()){
@@ -137,6 +178,13 @@ function startFugle(){
   let m;try{m=JSON.parse(data);}catch{return;}
   if(m?.event==='authenticated'&&!authenticated){
    authenticated=true;
+   if(rememberOnAuth){
+    rememberOnAuth=false;
+    const intent=taiexIntent, key=taiexKey;
+    vaultWrite(()=>keyVault.save(key)).then(()=>{
+     if(intent===taiexIntent)fugleStorageStatus.textContent='已在這台裝置保存';
+    }).catch(()=>{if(intent===taiexIntent)fugleStorageStatus.textContent='無法保存金鑰，本次仍可使用';});
+   }
    s.send(JSON.stringify({event:'subscribe',data:{channel:'indices',symbol:'IX0001'}}));return;
   }
   if(m?.event==='error'){fail('連線未開通，請確認富果金鑰及方案');return;}
@@ -153,9 +201,23 @@ byId('taiexLiveCancel').addEventListener('click',()=>byId('taiexLiveDialog').clo
 byId('taiexLiveDialog').addEventListener('close',()=>{fugleKeyInput.value='';});
 fugleForm.addEventListener('submit',e=>{
  e.preventDefault();const key=fugleKeyInput.value.trim();if(!key)return;
+ const intent=++taiexIntent;
  taiexKey=key;fugleKeyInput.value='';taiexNeedsAttention=false;stopFugle();
+ rememberOnAuth=fugleRemember.checked;
+ fugleStorageStatus.textContent=rememberOnAuth?'驗證成功後儲存':'僅本次使用';
+ // Invalidate any queued write and retire a previously saved key when replacing it.
+ vaultWrite(()=>keyVault.forget()).catch(()=>{if(intent===taiexIntent)fugleStorageStatus.textContent='無法清除舊金鑰，請清除網站資料';});
  byId('taiexLiveDialog').close();startFugle();
 });
+
+fugleForget.addEventListener('click',async()=>{
+ const intent=++taiexIntent;
+ taiexKey='';taiexTick=null;rememberOnAuth=false;taiexNeedsAttention=false;
+ stopFugle();fugleRemember.checked=false;fugleKeyInput.value='';fugleLabel.textContent='';queueDraw();
+ try{await vaultWrite(()=>keyVault.forget());if(intent===taiexIntent)fugleStorageStatus.textContent='已忘記金鑰';}
+ catch{if(intent===taiexIntent)fugleStorageStatus.textContent='無法刪除儲存，請清除網站資料';}
+});
+void restoreFugle();
 
 function drawIndices(){
  const grid=byId('watchIndexGrid');
@@ -334,5 +396,5 @@ list.addEventListener('click',e=>{
 byId('watchBack').addEventListener('click',close);button.addEventListener('click',()=>{startFugle();void refresh();});
 document.addEventListener('keydown',e=>{if(shown&&!byId('taiexLiveDialog')?.open&&!byId('watchHealthDialog').open&&!byId('indexCandlesDialog')?.open&&e.key==='Escape'){e.preventDefault();close();}});
 document.querySelectorAll('[data-tab]').forEach(el=>el.addEventListener('click',()=>{if(shown)stop();},true));
-document.addEventListener('visibilitychange',()=>{if(!shown)return;if(document.hidden){stopStreams();stopFugle();}else{draw();connectStreams();startFugle();void refresh();void refreshCryptoHistory();void refreshFundHistory();}});
+document.addEventListener('visibilitychange',()=>{if(!shown)return;if(document.hidden){stopStreams();stopFugle();}else{draw();connectStreams();taiexNeedsAttention=false;startFugle();void refresh();void refreshCryptoHistory();void refreshFundHistory();}});
 })();

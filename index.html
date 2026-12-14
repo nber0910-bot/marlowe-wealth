@@ -1201,8 +1201,8 @@ BTC/TWD 請輸入一枚 BTC 的台幣價格。
 <script src="app.js?v=271212123800"></script>
 <script src="strategy-classification.js?v=271214100100"></script>
 <script src="bank-entry.js?v=271212231900"></script>
-<dialog id="taiexLiveDialog"><form id="taiexLiveForm"><h2>加權指數即時行情</h2><label for="taiexLiveKey">富果行情金鑰</label><input id="taiexLiveKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" required maxlength="512"><p>金鑰只在本次頁面使用，直接送給富果驗證。不寫入備份，也不提供交易權限。</p><button type="submit">連線</button><button id="taiexLiveCancel" type="button">取消</button></form></dialog>
-<script src="holdings-watch.js?v=taiex-stream-1214"></script>
+<dialog id="taiexLiveDialog"><form id="taiexLiveForm"><h2>加權指數即時行情</h2><label for="taiexLiveKey">富果行情金鑰</label><input id="taiexLiveKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" required maxlength="512"><label for="taiexLiveRemember"><input id="taiexLiveRemember" type="checkbox" style="display:inline-block;width:auto;height:auto;min-height:0;margin:0 6px 0 0">記住這台裝置</label><p>預設只用一次。選擇記住後，金鑰只存於本機網頁資料，不進備份。清除網站資料後需重輸。</p><p id="taiexLiveStorageStatus" role="status"></p><button id="taiexLiveForget" type="button">忘記金鑰</button><button type="submit">連線</button><button id="taiexLiveCancel" type="button">取消</button></form></dialog>
+<script src="holdings-watch.js?v=taiex-device-1214"></script>
 <script defer src="watch-candles.js?v=271212163700"></script>
 <script defer src="portfolio-news.js?v=271212163700"></script>
 <script src="risk.js?v=261121201500"></script>
