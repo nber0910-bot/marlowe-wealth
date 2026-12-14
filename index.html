@@ -1519,5 +1519,101 @@ render=function(){
 render();
 })();
 </script>
+<style>
+#assetGrid .position-name,.mono-hold-title{min-width:0;overflow:hidden}
+#assetGrid .mono-display-name,.mono-hold-title .mono-display-name{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mono-hold-title{flex:1}
+#monoRenameDialog{box-sizing:border-box;width:min(calc(100% - 32px),420px);max-width:420px;border:1px solid #3f5169;border-radius:18px;padding:18px;background:#151e2c;color:#e7edf8}
+#monoRenameDialog::backdrop{background:#0009}
+#monoRenameDialog input{box-sizing:border-box;width:100%}
+.mono-rename-actions{display:flex;gap:8px;flex-wrap:wrap}
+#holdlist [data-mono-rename]{margin:8px 0}
+</style>
+<dialog id="monoRenameDialog" aria-labelledby="monoRenameHeading">
+ <form id="monoRenameForm">
+  <h2 id="monoRenameHeading">改名</h2>
+  <p id="monoRenameSymbol" class="hint"></p>
+  <label for="monoRenameInput">顯示名稱（最多 60 字）</label>
+  <input id="monoRenameInput" autocomplete="off" aria-describedby="monoRenameHint">
+  <p id="monoRenameHint" class="hint">清空後儲存，即可還原預設名稱。</p>
+  <p id="monoRenameMessage" role="status"></p>
+  <div class="mono-rename-actions"><button type="submit">儲存名稱</button><button class="secondary" type="button" id="monoRenameReset">清空</button><button class="secondary" type="button" id="monoRenameCancel">取消</button></div>
+ </form>
+</dialog>
+<script>
+/* Labels are presentation metadata only; instrument IDs and ledger are immutable here. */
+(() => {
+'use strict';
+const defaults=Object.freeze({
+ '009816':'凱基台灣TOP50', '9917':'中興保全科技', SGOV:'iShares 0-3月美國公債ETF',
+ VOO:'Vanguard標普500指數ETF', O:'Realty Income Corporation',
+ SPHY:'State Street SPDR 投資組合非投資等級債券指數 ETF', PAAA:'PGIM AAA級CLO債券主動型ETF',
+ IGLD:'FT Vest黃金策略目標收益主動型ETF', IAUM:'iShares微型黃金信託ETF'
+});
+const limit=60, size=x=>Array.from(x).length;
+const names=data=>data.displayNames&&typeof data.displayNames==='object'&&!Array.isArray(data.displayNames)?data.displayNames:{};
+function displayName(data,asset){
+ const saved=names(data)[asset.id];
+ return Object.hasOwn(names(data),asset.id)&&typeof saved==='string'&&saved.trim()&&size(saved)<=limit?saved:
+  Object.hasOwn(defaults,asset.id)?defaults[asset.id]:asset.name||asset.id;
+}
+function storeName(data,id,raw){
+ if(!data.assets.some(a=>a.id===id)||typeof raw!=='string')return false;
+ const cleaned=raw.trim().replace(/\s+/g,' ');
+ if(size(cleaned)>limit)return false;
+ const copy={...names(data)};
+ if(cleaned)Object.defineProperty(copy,id,{value:cleaned,enumerable:true,configurable:true,writable:true});
+ else delete copy[id];
+ data.displayNames=copy;
+ return true;
+}
+if(typeof module!=='undefined'&&module.exports){module.exports={defaults,displayName,storeName,limit};return;}
+const dialog=document.getElementById('monoRenameDialog'), form=document.getElementById('monoRenameForm'),
+ field=document.getElementById('monoRenameInput'), code=document.getElementById('monoRenameSymbol'),
+ message=document.getElementById('monoRenameMessage'), hold=document.getElementById('holdlist');
+let activeId=null;
+const nameAt=(node,a)=>{const text=displayName(state,a);node.classList.add('mono-display-name');node.textContent=text;node.title=text;};
+function applyDisplayNames(){
+ const assets=new Map(state.assets.map(a=>[a.id,a]));
+ document.querySelectorAll('#assetGrid [data-asset-detail]').forEach(row=>{
+  const a=assets.get(row.dataset.assetDetail), node=row.querySelector('.position-name > b');
+  if(a&&node)nameAt(node,a);
+ });
+ for(const field of hold.querySelectorAll('input[id^="q-"]')){
+  const a=assets.get(field.id.slice(2)), item=field.closest('.item'), head=item?.querySelector(':scope > .between');
+  if(!a||!item||!head)continue;
+  const title=head.querySelector(':scope > b')||head.querySelector('.mono-hold-title > b');
+  if(title){nameAt(title,a);if(!title.parentElement.classList.contains('mono-hold-title')){
+   const wrap=document.createElement('span'), sub=document.createElement('small');
+   wrap.className='mono-hold-title';sub.className='muted';sub.textContent=a.id;title.before(wrap);wrap.append(title,sub);
+   const meta=item.querySelector(':scope > p.muted'), prefix=a.id+' · ';
+   if(meta?.textContent.startsWith(prefix))meta.textContent=meta.textContent.slice(prefix.length);
+  }}
+  const panel=field.closest('details');if(!panel||panel.querySelector('[data-mono-rename]'))continue;
+  const button=document.createElement('button');button.type='button';button.className='secondary';
+  button.textContent='改名';button.dataset.monoRename=a.id;panel.querySelector('summary').after(button);
+ }
+}
+hold.addEventListener('click',event=>{
+ const button=event.target.closest('[data-mono-rename]');if(!button)return;
+ const asset=state.assets.find(a=>a.id===button.dataset.monoRename);if(!asset)return;
+ activeId=asset.id;code.textContent='代碼：'+activeId+'（不可修改）';field.value=displayName(state,asset);message.textContent='';
+ if(!dialog.open)dialog.showModal();
+ field.focus();
+});
+document.getElementById('monoRenameCancel').addEventListener('click',()=>dialog.close());
+document.getElementById('monoRenameReset').addEventListener('click',()=>{field.value='';field.focus();});
+form.addEventListener('submit',event=>{
+ event.preventDefault();
+ if(!storeName(state,activeId,field.value)){message.textContent='名稱最多 '+limit+' 字。';return;}
+ save();dialog.close();render();
+ const row=document.getElementById('q-'+activeId)?.closest('details');
+ if(row){row.open=true;row.querySelector('[data-mono-rename]')?.focus({preventScroll:true});}
+});
+const oldRender=render;
+render=function(){const result=oldRender.apply(this,arguments);applyDisplayNames();return result;};
+applyDisplayNames();
+})();
+</script>
 </body>
 </html>
