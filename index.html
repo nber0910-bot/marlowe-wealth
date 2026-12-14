@@ -1051,6 +1051,23 @@ body.risk-mode #market-risk{padding-top:12px;}
 <!-- SETTINGS -->
 <section id="settings" class="hidden">
 <div class="card">
+<h2>資料備份</h2>
+<button onclick="exportData()">匯出 JSON</button>
+<button class="secondary"
+ onclick="document.getElementById('importfile').click()">
+匯入 JSON
+</button>
+<input id="importfile" type="file"
+ accept="application/json" style="display:none"
+ onchange="importData(event)">
+<p class="hint">
+資料保存在目前瀏覽器 localStorage。
+更新程式不會主動清除既有資料，
+但仍請先匯出備份。
+</p>
+</div>
+
+<div class="card">
 <h2>行情與估值</h2>
 <small id="feedstatus">—</small>
 <p class="hint" id="feeddate"></p>
@@ -1126,22 +1143,6 @@ BTC/TWD 請輸入一枚 BTC 的台幣價格。
 <button onclick="saveFx()">更新匯率</button>
 </div>
 
-<div class="card">
-<h2>資料備份</h2>
-<button onclick="exportData()">匯出 JSON</button>
-<button class="secondary"
- onclick="document.getElementById('importfile').click()">
-匯入 JSON
-</button>
-<input id="importfile" type="file"
- accept="application/json" style="display:none"
- onchange="importData(event)">
-<p class="hint">
-資料保存在目前瀏覽器 localStorage。
-更新程式不會主動清除既有資料，
-但仍請先匯出備份。
-</p>
-</div>
 </section>
 <section id="dividends" class="hidden"><div class="card"><button id="dividendBack" type="button">‹ 返回總覽</button><h2>配息 <small>DIVIDENDS</small></h2><div id="dividendSummary"></div><div class="hero-icon-row"><button data-div-mode="upcoming">即將到來</button><button data-div-mode="received">我的股利</button><button data-div-mode="catalog">配息標的</button></div><div id="dividendBody"></div></div></section><section id="market-risk" class="hidden"><div class="risk-title">✦ MONO <span>MARKET RISK</span></div><h2>全球市場風險</h2><p class="risk-muted">六項指標 · 每項顯示資料日期</p><div class="risk-panel"><small>GLOBAL RISK MONITOR</small><h2 id="riskStatus">⚪ 資料檢查中</h2><p id="riskSummary">未取得足夠資料前，不提供推測燈號。</p><button id="riskRefresh">↻ 更新</button></div><div id="riskGrid" class="risk-grid"></div><div class="risk-panel"><b>風險判讀</b><p>同時觀察波動、信用市場、利率與槓桿壓力。風險燈號不是買賣指示。再次點擊「總覽」即可返回資產頁。</p></div></section>
 <section id="holdings-market" class="hidden" aria-labelledby="watchHeading"><div class="card watch-card">
