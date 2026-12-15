@@ -769,17 +769,7 @@ body.risk-mode #market-risk{padding-top:12px;}
 .mw-calendar-attribution li strong{font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .mw-calendar-attribution .hint{font-size:11px;margin:4px 0}
 </style>
-<style>#taiexLiveOpen{padding:4px 10px;font-size:13px;min-height:36px}#taiexLiveDialog{width:min(360px,calc(100% - 40px));padding:18px;border-radius:14px;border:1px solid #33506d;background:#151f2e;color:#edf5ff}#taiexLiveDialog::backdrop{background:#0009}#taiexLiveDialog h2{font-size:18px;margin:0 0 12px}#taiexLiveDialog input{display:block;width:100%;box-sizing:border-box;margin:6px 0 12px;min-height:44px;font-size:16px}#taiexLiveDialog p{font-size:14px;line-height:1.45}#taiexLiveDialog button{min-height:44px;margin-right:6px}</style><style>
-#monoPrivacyEye.mini-refresh{width:28px;height:28px;min-height:28px;padding:0;flex:none;display:grid;place-items:center}
-#monoPrivacyEye svg{width:15px;height:15px;pointer-events:none}
-#monoPrivacyEye .mono-eye-slash{display:none}
-#monoPrivacyEye[aria-pressed=true] .mono-eye-slash{display:block}
-#monoPrivacyEye[aria-pressed=true]{color:#accffa;background:#26384f}
-html[data-mono-hide] body:not([data-mono-privacy-ready]){visibility:hidden}
-html[data-mono-hide] :is(input:not([type=checkbox]):not([type=radio]),textarea,[contenteditable],canvas,#assetTrendPlot,#miniTrendSvg,#allocationDonut,.strategy-bar,#heroSavingsProgressFill,#progress,#assetDetailBody svg,#candleDetail svg,.watch-chart){visibility:hidden!important}
-</style>
-<script>try{if(localStorage.getItem('mono_wealth_hide_screen_numbers_v1')==='1')document.documentElement.setAttribute('data-mono-hide','');}catch{}</script>
-</head>
+<style>#taiexLiveOpen{padding:4px 10px;font-size:13px;min-height:36px}#taiexLiveDialog{width:min(360px,calc(100% - 40px));padding:18px;border-radius:14px;border:1px solid #33506d;background:#151f2e;color:#edf5ff}#taiexLiveDialog::backdrop{background:#0009}#taiexLiveDialog h2{font-size:18px;margin:0 0 12px}#taiexLiveDialog input{display:block;width:100%;box-sizing:border-box;margin:6px 0 12px;min-height:44px;font-size:16px}#taiexLiveDialog p{font-size:14px;line-height:1.45}#taiexLiveDialog button{min-height:44px;margin-right:6px}</style></head>
 
 <body>
 <main>
@@ -790,7 +780,7 @@ html[data-mono-hide] :is(input:not([type=checkbox]):not([type=radio]),textarea,[
 <!-- OVERVIEW -->
 <section id="overview">
 <div class="card" id="valuationHero">
-<div class="hero-topline"><div><b class="hero-label" id="heroViewTitle">個人總資產</b> </div><div class="hero-actions"><div class="hero-icon-row"><button id="monoPrivacyEye" class="mini-refresh" type="button" aria-label="隱藏數字" aria-pressed="false" title="隱藏數字"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.6"/><path class="mono-eye-slash" d="M4 3l16 18"/></svg></button><button type="button" id="overviewRefreshButton" class="mini-refresh" aria-label="更新行情">↻</button><button type="button" id="dividendOpen" class="mini-refresh" aria-label="配息">息</button></div><span id="heroUpdatedAt">尚未更新</span><span id="overviewRefreshNote" role="status" aria-live="polite" hidden></span></div></div>
+<div class="hero-topline"><div><b class="hero-label" id="heroViewTitle">個人總資產</b> </div><div class="hero-actions"><div class="hero-icon-row"><button type="button" id="overviewRefreshButton" class="mini-refresh" aria-label="更新行情">↻</button><button type="button" id="dividendOpen" class="mini-refresh" aria-label="配息">息</button></div><span id="heroUpdatedAt">尚未更新</span><span id="overviewRefreshNote" role="status" aria-live="polite" hidden></span></div></div>
 <div id="heroOverviewContent"><div class="hero-total" id="heroModeSwitch" role="button" tabindex="0" aria-label="切換總資產、走勢與資產里程碑"><strong id="total">—</strong></div>
 <small id="heroBankNote"></small><div class="hero-summary" id="heroSummary"><button type="button" id="heroToggleView" class="summary-click" aria-label="切換期間盈虧"><small>預估損益 ›</small><strong id="heroPnlValue">—</strong></button><div><small>報酬率</small><strong id="heroReturn">—</strong></div><div><small>總投入成本</small><strong id="heroCost">—</strong></div></div>
 <div id="heroSavingsProgress" hidden><div id="heroSavingsProgressFill"></div></div><div class="hero-summary" id="heroSavingsSummary" hidden><div><small>資產目標</small><strong id="heroGoalAmount">$200,000</strong></div><div><small>完成進度</small><strong id="heroSavingsPercent">0.00%</strong></div><div><small>本月平均每日投入</small><strong id="heroSavingsRemaining">—</strong></div></div><div id="heroTrendWrap" hidden><div id="assetTrendCard" class="trend-card"><div class="trend-compact-title"><b id="trendPeriodTitle">資產走勢（30 日）</b><span id="trendObservationCount" class="trend-count">—</span></div><div class="trend-plot" id="assetTrendPlot"></div><div class="trend-footer"><small id="assetTrendCaption">使用實際歷史快照，不補造資料</small><div class="trend-controls"><button type="button" data-days="7">7 日</button><button type="button" data-days="30" class="selected">30 日</button><button type="button" data-days="90">90 日</button></div></div><svg id="miniTrendSvg" hidden></svg><span id="miniTrendHint" hidden></span></div></div><div class="hero-period-view" id="heroPeriodView" hidden><div class="period-metrics"><div class="period-metric" id="periodTodayReturn" role="button" tabindex="0" aria-label="點擊今日盈虧返回總覽"><small>今日盈虧 ↩</small><strong id="periodToday">—</strong><span id="periodTodayHint">—</span></div><div class="period-metric"><small>7 日累積盈虧</small><strong id="period7">—</strong><span id="period7Hint">—</span></div><div class="period-metric"><small>30 日累積盈虧</small><strong id="period30">—</strong><span id="period30Hint">—</span></div></div></div></div>
@@ -1623,87 +1613,6 @@ form.addEventListener('submit',event=>{
 const oldRender=render;
 render=function(){const result=oldRender.apply(this,arguments);applyDisplayNames();return result;};
 applyDisplayNames();
-})();
-</script>
-<script>
-/* Screen-only privacy; no portfolio storage keys, data, or backup files are changed. */
-(() => {
-'use strict';
-const key='mono_wealth_hide_screen_numbers_v1';
-const digits=/[+\-−]?(?:(?:NT|US)\$\s*|[\$€£¥]\s*)?\p{Nd}+(?:[.,:/-]\p{Nd}+)*(?:\s*[%％])?/gu;
-const mask=value=>typeof value==='string'?value.replace(digits,'•••'):value;
-function swap(record,current,hide){
- if(!hide)return {value:record&&current===record.masked?record.source:current,record:null};
- if(record&&current===record.masked)return {value:current,record};
- const redacted=mask(current);
- return {value:redacted,record:redacted===current?null:{source:current,masked:redacted}};
-}
-if(typeof module!=='undefined'&&module.exports){module.exports={mask,swap};return;}
-const root=document.documentElement, body=document.body, eye=document.getElementById('monoPrivacyEye');
-const excluded='script,style,template,noscript,#monoPrivacyEye';
-const attrs=['title','aria-label','aria-description','aria-valuetext','alt','placeholder'];
-const texts=new WeakMap(), attributes=new WeakMap();
-let active=root.hasAttribute('data-mono-hide'), busy=false;
-const observer=new MutationObserver(changes=>{
- if(!active)return;
- mutate(()=>{
-  for(const change of changes){
-   if(change.type==='childList'){
-    for(const n of change.removedNodes)if(!n.isConnected)walk(n,false);
-    // New text and elements get masked before the browser paints.
-    for(const n of change.addedNodes)if(n.isConnected)walk(n,true);
-   }else if(change.target.isConnected){
-    if(change.type==='attributes')element(change.target,true,[change.attributeName]);
-    else txt(change.target,true);
-   }
-  }
- });
-});
-function ignored(el){return !!el?.closest(excluded);}
-function txt(n,hide){
- if(hide&&(!n.parentElement||ignored(n.parentElement)))return;
- const previous=texts.get(n), result=swap(previous,n.data,hide);
- if(result.record)texts.set(n,result.record);else if(previous)texts.delete(n);
- if(result.value!==n.data)n.data=result.value;
-}
-function element(el,hide,keys=attrs){
- if(hide&&ignored(el))return;
- const memo=attributes.get(el)||new Map();
- for(const key of keys){
-  const current=el.getAttribute(key),before=memo.get(key),result=swap(before,current,hide);
-  if(result.record)memo.set(key,result.record);else if(before)memo.delete(key);
-  if(result.value!==current&&result.value!==null)el.setAttribute(key,result.value);
- }
- if(memo.size)attributes.set(el,memo);else attributes.delete(el);
-}
-function walk(n,hide){
- if(n.nodeType===3){txt(n,hide);return;}
- if(n.nodeType!==1||hide&&ignored(n))return;
- element(n,hide);
- for(let child=n.firstChild;child;child=child.nextSibling)walk(child,hide);
-}
-function mutate(action){
- if(busy)return;
- busy=true;observer.disconnect();
- try{action();}finally{
-  busy=false;
-  if(active)observer.observe(body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:attrs});
- }
-}
-function toggle(hide){
- active=hide;
- mutate(()=>walk(body,active));
- root.toggleAttribute('data-mono-hide',active);
- const label=active?'顯示數字':'隱藏數字';
- eye.setAttribute('aria-label',label);eye.setAttribute('title',label);eye.setAttribute('aria-pressed',String(active));
- body.setAttribute('data-mono-privacy-ready','');
-}
-eye.addEventListener('click',()=>{toggle(!active);try{localStorage.setItem(key,active?'1':'0');}catch{}});
-window.addEventListener('storage',event=>{if(event.key===key)toggle(event.newValue==='1');});
-const alert=window.alert.bind(window), confirm=window.confirm.bind(window);
-window.alert=(message)=>alert(active?mask(String(message)):message);
-window.confirm=(message)=>confirm(active?mask(String(message)):message);
-toggle(active);
 })();
 </script>
 </body>
