@@ -3000,6 +3000,199 @@
       "kind": "latest_available_observation",
       "note": "Mixed quote dates; NOT verified synchronized closing P&L.",
       "formal": false
+    },
+    {
+      "date": "2026-12-17",
+      "captured_at": "2026-12-17T05:46:17.296135+08:00",
+      "market_updated_at": "2026-12-16T18:29:11+00:00",
+      "fx": {
+        "value": 33.118,
+        "date": "2026-12-16",
+        "source": "Yahoo Finance daily close (delayed)"
+      },
+      "prices": {
+        "2330": {
+          "value": 2020.0,
+          "date": "2026-12-16",
+          "source": "Yahoo Finance daily close (delayed)"
+        },
+        "9917": {
+          "value": 104.0,
+          "date": "2026-12-16",
+          "source": "Yahoo Finance daily close (delayed)"
+        },
+        "009816": {
+          "value": 12.75,
+          "date": "2026-12-16",
+          "source": "Yahoo Finance daily close (delayed)"
+        },
+        "00646": {
+          "value": 72.5,
+          "date": "2026-12-16",
+          "source": "Yahoo Finance daily close (delayed)"
+        },
+        "00713": {
+          "value": 58.599998,
+          "date": "2026-12-16",
+          "source": "Yahoo Finance daily close (delayed)"
+        },
+        "VOO": {
+          "value": 636.695007,
+          "date": "2026-12-16",
+          "source": "Yahoo Finance daily close (delayed)"
+        },
+        "NVDA": {
+          "value": 120.330002,
+          "date": "2026-12-16",
+          "source": "Yahoo Finance daily close (delayed)"
+        },
+        "BTC": {
+          "value": 1413906.774,
+          "date": "2026-12-16",
+          "source": "Coinbase Exchange USD spot · USD/TWD converted",
+          "retrieved_at": "2026-12-16T18:28:59+00:00",
+          "quote_time": "2026-12-16T18:28:58.575504+00:00",
+          "quote_type": "usd_spot_converted",
+          "currency": "TWD",
+          "pair": "btc_twd",
+          "usd_price": 42693.0,
+          "usd_twd": 33.118,
+          "fx_date": "2026-12-16",
+          "usd_source": "Coinbase Exchange USD spot"
+        },
+        "YUANTA_NEW": {
+          "value": 112.26,
+          "date": "2026-12-16",
+          "source": "MoneyDJ published fund NAV"
+        },
+        "YUANTA_DIV": {
+          "value": 35.14,
+          "date": "2026-12-16",
+          "source": "MoneyDJ published fund NAV"
+        },
+        "FUBON_SP500": {
+          "value": 10.8,
+          "date": "2026-12-15",
+          "source": "富邦投信官方基金淨值 · 106A"
+        },
+        "FUBON_NASDAQ100": {
+          "value": 10.6,
+          "date": "2026-12-15",
+          "source": "富邦投信官方基金淨值 · 107A"
+        },
+        "ETH": {
+          "value": 43776.69712,
+          "date": "2026-12-16",
+          "source": "Coinbase Exchange USD spot · USD/TWD converted",
+          "retrieved_at": "2026-12-16T18:28:59+00:00",
+          "quote_time": "2026-12-16T18:28:58.646664+00:00",
+          "quote_type": "usd_spot_converted",
+          "currency": "TWD",
+          "pair": "eth_twd",
+          "usd_price": 1321.84,
+          "usd_twd": 33.118,
+          "fx_date": "2026-12-16",
+          "usd_source": "Coinbase Exchange USD spot"
+        },
+        "KO": {
+          "value": 93.035004,
+          "date": "2026-12-16",
+          "source": "Yahoo Finance daily close (delayed)"
+        },
+        "SGOV": {
+          "value": 100.576599,
+          "date": "2026-12-16",
+          "source": "Yahoo Finance daily close (delayed)"
+        },
+        "GLDM": {
+          "value": 71.550003,
+          "date": "2026-12-16",
+          "source": "Yahoo Finance daily close (delayed)"
+        },
+        "IGLD": {
+          "value": 17.465,
+          "date": "2026-12-16",
+          "source": "Yahoo Finance daily close (delayed)"
+        },
+        "QQQM": {
+          "value": 260.845001,
+          "date": "2026-12-16",
+          "source": "Yahoo Finance daily close (delayed)"
+        },
+        "TSLA": {
+          "value": 363.464996,
+          "date": "2026-12-16",
+          "source": "Yahoo Finance daily close (delayed)"
+        },
+        "AAPL": {
+          "value": 326.649994,
+          "date": "2026-12-16",
+          "source": "Yahoo Finance daily close (delayed)"
+        },
+        "DIS": {
+          "value": 125.959999,
+          "date": "2026-12-16",
+          "source": "Yahoo Finance daily close (delayed)"
+        },
+        "COKE": {
+          "value": 212.320007,
+          "date": "2026-12-16",
+          "source": "Yahoo Finance daily close (delayed)"
+        },
+        "VRIG": {
+          "value": 25.059999,
+          "date": "2026-12-16",
+          "source": "Yahoo Finance daily close (delayed)"
+        },
+        "FLRN": {
+          "value": 30.735001,
+          "date": "2026-12-16",
+          "source": "Yahoo Finance daily close (delayed)"
+        },
+        "SPSB": {
+          "value": 29.592899,
+          "date": "2026-12-16",
+          "source": "Yahoo Finance daily close (delayed)"
+        },
+        "MCD": {
+          "value": 281.480011,
+          "date": "2026-12-16",
+          "source": "Yahoo Finance daily close (delayed)"
+        },
+        "NKE": {
+          "value": 33.549999,
+          "date": "2026-12-16",
+          "source": "Yahoo Finance daily close (delayed)"
+        },
+        "LOGI": {
+          "value": 90.629997,
+          "date": "2026-12-16",
+          "source": "Yahoo Finance daily close (delayed)"
+        },
+        "PAAA": {
+          "value": 51.414902,
+          "date": "2026-12-16",
+          "source": "Yahoo Finance daily close (delayed)"
+        },
+        "IAUM": {
+          "value": 36.047401,
+          "date": "2026-12-16",
+          "source": "Yahoo Finance daily close (delayed)"
+        },
+        "SPHY": {
+          "value": 22.094999,
+          "date": "2026-12-16",
+          "source": "Yahoo Finance daily close (delayed)"
+        },
+        "O": {
+          "value": 58.110001,
+          "date": "2026-12-16",
+          "source": "Yahoo Finance daily close (delayed)"
+        }
+      },
+      "kind": "latest_available_observation",
+      "note": "Mixed quote dates; NOT verified synchronized closing P&L.",
+      "formal": false
     }
   ]
 }
