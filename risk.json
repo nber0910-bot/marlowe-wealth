@@ -1,29 +1,29 @@
 {
-  "updated_at": "2026-12-15T10:10:56+00:00",
+  "updated_at": "2026-12-16T06:00:35+00:00",
   "metrics": {
     "vix": {
-      "value": 23.25,
-      "date": "2026-12-11",
+      "value": 24.61,
+      "date": "2026-12-14",
       "source": "FRED · CBOE VIX",
       "unit": "index"
     },
     "dxy": {
-      "value": 105.96,
-      "date": "2026-12-15",
+      "value": 106.018,
+      "date": "2026-12-16",
       "source": "Yahoo Finance · DX-Y.NYB (delayed)",
       "unit": "index",
-      "change_5d_pct": 1.165
+      "change_5d_pct": 1.22
     },
     "us10y": {
-      "value": 4.88,
-      "date": "2026-12-11",
+      "value": 4.86,
+      "date": "2026-12-14",
       "source": "FRED · US Treasury 10Y",
       "unit": "%",
-      "change_5d": -0.13
+      "change_5d": -0.15
     },
     "hyspread": {
-      "value": 3.8,
-      "date": "2026-12-11",
+      "value": 3.85,
+      "date": "2026-12-14",
       "source": "FRED · ICE BofA US HY OAS",
       "unit": "percentage points"
     },
