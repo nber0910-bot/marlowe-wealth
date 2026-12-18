@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#10151f">
 <link rel="manifest" href="manifest.webmanifest">
-<title>MONO WEALTH V27.1218.202600</title>
+<title>MONO WEALTH V27.1218.203700</title>
 <style>
 :root{
   font-family:-apple-system,BlinkMacSystemFont,'Noto Sans TC',sans-serif;
@@ -751,8 +751,15 @@ body.risk-mode #market-risk{padding-top:12px;}
 .equity-group>summary::-webkit-details-marker {display:none}
 .equity-group>summary:focus-visible {outline:2px solid #a5cafa;outline-offset:-2px;border-radius:8px;}
 .equity-summary-label {display:flex;align-items:center;gap:4px;font-weight:700;line-height:1.22}
-.equity-label-text{min-width:0}
-#assetGrid .equity-label-en{display:block;font-size:9px;color:#9eaec2;line-height:1.12;font-weight:500;white-space:nowrap}
+.equity-label-text{display:inline-flex;min-width:0;align-items:baseline;gap:3px;white-space:nowrap}
+.equity-label-count{flex:none;font-size:.9em}
+@media(max-width:350px){
+ .equity-group>summary{grid-template-columns:46% 25% 29%}
+ .equity-summary-label{font-size:11px;gap:2px}
+ .equity-label-text{gap:2px}
+ #assetGrid .equity-label-text .equity-label-en{font-size:8px}
+}
+#assetGrid .equity-label-en{display:inline;font-size:9px;color:#9eaec2;line-height:1.12;font-weight:500;white-space:nowrap}
 #assetGrid .portfolio-position[data-mono-role="attack"]{background-color:rgba(0,0,0,.20)}
 #assetGrid .portfolio-position[data-mono-role="defense"]{background-color:rgba(165,202,250,.065)}
 #assetGrid .portfolio-position .position-pnl .mono-fund-nav-note{color:#9eaec2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1248,7 +1255,7 @@ BTC/TWD 請輸入一枚 BTC 的台幣價格。
     }
     return result;
   };
-  const build='V27.1218.202600';
+  const build='V27.1218.203700';
   document.addEventListener('DOMContentLoaded',()=>{
     document.title='MONO WEALTH '+build;
     const versionLabel=document.querySelector('h1 small');
@@ -2037,8 +2044,8 @@ addEventListener('DOMContentLoaded', () => {
         const arrow = el('span','›','equity-chevron');
         arrow.setAttribute('aria-hidden','true');
         const titleText = el('span',undefined,'equity-label-text');
-        titleText.append(el('span',name+' ('+members.length+')'));
-        titleText.append(el('small',english[market][key]||'UNCLASSIFIED','equity-label-en'));
+        titleText.append(el('span',name),el('small',english[market][key]||'UNKNOWN','equity-label-en'),
+          el('span','('+members.length+')','equity-label-count'));
         title.append(arrow,titleText);
         const values = [], pnl = [];
         for (const {z} of members) {
