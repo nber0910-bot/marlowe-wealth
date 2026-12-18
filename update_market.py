@@ -488,6 +488,15 @@ try:
 except Exception as exc:
     print("Market radar unavailable", type(exc).__name__)
 
+# Dividend notices share the public quote refresh, but query the official
+# source only when a new Friday slot is due (retry after failures).
+announcements=old.get("dividend_notices",{})
+try:
+    from dividend_feed import refresh as refresh_dividends
+    announcements=refresh_dividends(announcements,utc_now(),download)
+except Exception as exc:
+    print("Dividend notices kept last verified",type(exc).__name__)
+
 # Write market.json only. All unknown old keys are retained within prices.
 payload = {
     "updated_at": iso_utc(utc_now()),
@@ -498,6 +507,7 @@ payload = {
     "etf_income": etf_income,
     "indices": indices,
     "radar": radar,
+    "dividend_notices": announcements,
     "update_status": {
         "successful_ids": sorted(set(successful)),
         "failed_ids": sorted(errors),
