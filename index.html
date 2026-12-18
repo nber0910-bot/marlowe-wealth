@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#10151f">
 <link rel="manifest" href="manifest.webmanifest">
-<title>MONO WEALTH V27.1218.110600</title>
+<title>MONO WEALTH V27.1218.112100</title>
 <style>
 :root{
   font-family:-apple-system,BlinkMacSystemFont,'Noto Sans TC',sans-serif;
@@ -1243,7 +1243,7 @@ BTC/TWD 請輸入一枚 BTC 的台幣價格。
     }
     return result;
   };
-  const build='V27.1218.110600';
+  const build='V27.1218.112100';
   document.addEventListener('DOMContentLoaded',()=>{
     document.title='MONO WEALTH '+build;
     const versionLabel=document.querySelector('h1 small');
@@ -1271,8 +1271,6 @@ updateHeroAssetMode=function(){
  const w=window.monoBrokerCash();
  if(w)window.monoTotalValue=Number(window.monoInvestmentValue||0)+bankBalance()+w.net;
  const r=hero.apply(this,arguments);
- const note=byId('heroBankNote');
- if(note&&w)note.textContent+=' · 券商錢包 '+money(w.net)+(w.pending?'（暫估）':'');
  return r;
 };
 const allocation=renderAllocation;
@@ -2347,9 +2345,6 @@ renderTradeLedger=function(){
 const oldRender=render;
 render=function(){
  const ret=oldRender.apply(this,arguments);
- const pending=state.trades.filter(t=>verifiedTwd(t)&&t.settlementPending===true);
- const heroNote=byId('heroBankNote');
- if(heroNote&&pending.length)heroNote.textContent+=' · 台股待交割 '+money(pending.reduce((s,t)=>s+t.confirmedBuyCostTwd,0))+(pending.every(t=>t.fundedOutsideTrackedCash===true)?'（由總覽外資金支應）':'（未扣現金）');
  if(state.trades.some(isEstimate)){
   const note=byId('coverage');if(note)note.textContent+=' 總覽以台幣計算，包含匯兌影響與待交割部位的暫估成本。';
  }
