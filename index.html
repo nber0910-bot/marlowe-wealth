@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#10151f">
 <link rel="manifest" href="manifest.webmanifest">
-<title>MONO WEALTH V27.1218.221700</title>
+<title>MONO WEALTH V27.1218.223600</title>
 <style>
 :root{
   font-family:-apple-system,BlinkMacSystemFont,'Noto Sans TC',sans-serif;
@@ -780,6 +780,20 @@ body.risk-mode #market-risk{padding-top:12px;}
 .mw-calendar-attribution li small{display:block;color:#a3b1c3;font-size:10px;line-height:1.35;margin-top:2px}
 .mw-calendar-attribution li strong{font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .mw-calendar-attribution .hint{font-size:11px;margin:4px 0}
+
+/* Calendar only: the Taiwan market color convention also applies to partial days. */
+#pnlCalendarCard .calendar-cell.positive-day{background:#36191f}
+#pnlCalendarCard .calendar-cell.negative-day{background:#102d25}
+#pnlCalendarCard .calendar-amount.negative,
+#calendarDetail>p.negative,
+#calendarDetail [data-pnl-direction="gain"]{color:#ff747e}
+#pnlCalendarCard .calendar-amount.positive,
+#calendarDetail>p.positive,
+#calendarDetail [data-pnl-direction="loss"]{color:#63c895}
+#calendarDetail .mono-market-close-total{margin:6px 0;font-size:16px;font-weight:650}
+#calendarDetail .mono-market-close-detail li span{overflow-wrap:anywhere}
+#calendarDetail .mono-market-close-detail li:last-child{border-bottom:0}
+#calendarDetail .mono-market-close-detail h5{margin-top:8px}
 </style>
 <style>#taiexLiveOpen{padding:4px 10px;font-size:13px;min-height:36px}#taiexLiveDialog{width:min(360px,calc(100% - 40px));padding:18px;border-radius:14px;border:1px solid #33506d;background:#151f2e;color:#edf5ff}#taiexLiveDialog::backdrop{background:#0009}#taiexLiveDialog h2{font-size:18px;margin:0 0 12px}#taiexLiveDialog input{display:block;width:100%;box-sizing:border-box;margin:6px 0 12px;min-height:44px;font-size:16px}#taiexLiveDialog p{font-size:14px;line-height:1.45}#taiexLiveDialog button{min-height:44px;margin-right:6px}</style><style>
 /* Keep incomplete opening estimates out of the visible summary during the first quote cycle. */
@@ -1171,7 +1185,7 @@ BTC/TWD 請輸入一枚 BTC 的台幣價格。
 </section>
 <section id="dividends" class="hidden"><div class="card"><button id="dividendBack" type="button">‹ 返回總覽</button><h2>配息 <small>DIVIDENDS</small></h2><div id="dividendSummary"></div><div class="hero-icon-row"><button data-div-mode="upcoming">即將到來</button><button data-div-mode="received">我的股利</button><button data-div-mode="catalog">配息標的</button></div><div id="dividendBody"></div></div></section><section id="market-risk" class="hidden"><div class="risk-title">✦ MONO <span>MARKET RISK</span></div><h2>全球市場風險</h2><p class="risk-muted">六項指標 · 每項顯示資料日期</p><div class="risk-panel"><small>GLOBAL RISK MONITOR</small><h2 id="riskStatus">⚪ 資料檢查中</h2><p id="riskSummary">未取得足夠資料前，不提供推測燈號。</p><button id="riskRefresh">↻ 更新</button></div><div id="riskGrid" class="risk-grid"></div><div class="risk-panel"><b>風險判讀</b><p>同時觀察波動、信用市場、利率與槓桿壓力。風險燈號不是買賣指示。再次點擊「總覽」即可返回資產頁。</p></div></section>
 <section id="holdings-market" class="hidden" aria-labelledby="watchHeading"><div class="card watch-card">
-<header class="watch-head"><button type="button" id="watchBack" aria-label="返回總覽">‹ 返回</button><h2 id="watchHeading" tabindex="-1">持倉行情</h2><button type="button" id="watchRefresh" aria-label="重新查價">↻</button></header>
+<header class="watch-head"><div class="watch-nav"><button type="button" id="watchBack" aria-label="返回總覽">‹ 返回</button><button type="button" id="watchRadarTW" aria-label="台股市場雷達">台</button><button type="button" id="watchRadarUS" aria-label="美股市場雷達">美</button></div><h2 id="watchHeading" tabindex="-1">持倉行情</h2><button type="button" id="watchRefresh" aria-label="重新查價">↻</button></header>
 <p id="watchStatus" class="watch-note" role="status" aria-live="polite"></p><p class="watch-note"><button type="button" id="taiexLiveOpen">加權即時連線</button> <span id="taiexLiveStatus" role="status"></span></p><div id="watchIndexGrid" class="watch-index-grid" aria-label="主要指數"></div>
 <div class="watch-columns"><span>持有標的</span><span>小走勢</span><button type="button" id="watchChangeSort" aria-label="按今日漲跌幅排序" title="按今日漲跌幅排序">最新價／漲跌<span id="watchChangeSortIcon" aria-hidden="true">↕</span></button><span>健康</span></div><div id="watchRows"></div>
 <p class="watch-note">點「漲跌」切換今日漲跌幅排序，沒有當日漲跌幅的標的排最後。股票、ETF 與指數行情可能延遲；顯示來源的報價時間，漲跌幅相對前一交易日收盤。加密貨幣顯示近 24 小時。基金、收藏及存款並非逐筆行情。</p>
@@ -1255,7 +1269,7 @@ BTC/TWD 請輸入一枚 BTC 的台幣價格。
     }
     return result;
   };
-  const build='V27.1218.221700';
+  const build='V27.1218.223600';
   document.addEventListener('DOMContentLoaded',()=>{
     document.title='MONO WEALTH '+build;
     const versionLabel=document.querySelector('h1 small');
@@ -1927,7 +1941,7 @@ sortButton?.addEventListener('click',()=>{
  draw();
 });
 byId('watchBack').addEventListener('click',close);button.addEventListener('click',()=>{startFugle();void refresh();});
-document.addEventListener('keydown',e=>{if(shown&&!byId('taiexLiveDialog')?.open&&!byId('watchHealthDialog').open&&!byId('indexCandlesDialog')?.open&&e.key==='Escape'){e.preventDefault();close();}});
+document.addEventListener('keydown',e=>{if(shown&&!byId('marketRadar')?.open&&!byId('taiexLiveDialog')?.open&&!byId('watchHealthDialog').open&&!byId('indexCandlesDialog')?.open&&e.key==='Escape'){e.preventDefault();close();}});
 document.querySelectorAll('[data-tab]').forEach(el=>el.addEventListener('click',()=>{if(shown)stop();},true));
 document.addEventListener('visibilitychange',()=>{if(!shown)return;if(document.hidden){stopStreams();stopFugle();}else{draw();connectStreams();taiexNeedsAttention=false;startFugle();void refresh();void refreshCryptoHistory();void refreshFundHistory();}});
 })();
@@ -2579,26 +2593,53 @@ function decorate(){
   const number=cell.querySelector('.calendar-amount');
   if(x.rows.length&&x.missing.length&&calendarMode==='daily'&&number?.textContent==='—'){
    number.textContent='≈'+(x.amount>=0?'+':'−')+Math.round(Math.abs(x.amount)).toLocaleString('zh-TW');
-   number.classList.add(x.amount>=0?'negative':'positive');
+    if(x.amount!==0){
+     cell.classList.add(x.amount>0?'positive-day':'negative-day');
+     number.classList.add(calendarTone(x.amount));
+    }
    let badge=cell.querySelector('.calendar-archive-dot');
    if(!badge){badge=document.createElement('span');badge.className='calendar-archive-dot';cell.append(badge);}
    badge.textContent='部分 '+x.rows.length+' 檔';
   }
   if(calendarSelected!==day)continue;
   const detail=byId('calendarDetail');if(!detail)continue;
-  const sec=document.createElement('section');sec.className='mw-calendar-attribution mono-market-close-detail';
-  const add=(tag,v)=>{const el=document.createElement(tag);el.textContent=v;sec.append(el);};
-  add('h4',x.rows.length?(x.missing.length?'部分損益 · ':'估值損益 · ')+calendarSigned(x.amount):'暫無可核對的行情對');
-  add('p','逐檔依實際報價日比較期初部位，含匯率影響，不含新買本金、股息或賣出損益。部分損益不併入月總額。');
-  for(const r of x.rows.slice().sort((a,b)=>Math.abs(b.amount)-Math.abs(a.amount))){
-   add('div',(r.name||r.id)+' · '+r.id+'：'+calendarSigned(r.amount)+'（'+formatDay(r.start)+' → '+formatDay(r.end)+'）');
-  }
-  if(x.missing.length)add('p','未計入：'+x.missing.join('、'));
-  if(x.newBuys.length)add('p','比較起點尚未持有：'+x.newBuys.join('、'));
-  if(x.closed.length)add('p','無新收盤：'+x.closed.join('、'));
-  const intro=detail.firstElementChild?.nextElementSibling;
-  if(intro?.tagName==='P'){if(x.rows.length&&x.missing.length)intro.textContent='完整數字仍缺資料，先顯示可核對的部分。';intro.after(sec);}
-  else detail.append(sec);
+   const make=(tag,value,cls)=>{
+    const el=document.createElement(tag);if(value!==undefined)el.textContent=value;
+    if(cls)el.className=cls;return el;
+   };
+   const tone=(el,amount)=>{if(amount!==0)el.dataset.pnlDirection=amount>0?'gain':'loss';return el;};
+   const signed=amount=>(amount<0?'−':amount>0?'+':'')+'NT$'+Math.abs(amount).toLocaleString('zh-TW',{minimumFractionDigits:2,maximumFractionDigits:2});
+   const partial=Boolean(x.rows.length&&x.missing.length);
+   const intro=detail.firstElementChild?.nextElementSibling;
+   if(partial&&intro?.tagName==='P'){
+    const total=tone(make('p','部分損益 '+signed(x.amount),'mono-market-close-total'),x.amount);
+    intro.replaceWith(total);
+   }
+   const sec=make('section',undefined,'mw-calendar-attribution mono-market-close-detail');
+   sec.append(make('h4',x.rows.length?'這天哪些標的影響損益？':'暫無可核對的行情對'));
+   sec.append(make('p','依各市場實際報價日比較期初部位，含匯率；不含新買本金、股息或賣出損益。'+(partial?'部分損益不併入月總額。':''),'hint'));
+   const ordered=x.rows.slice().sort((a,b)=>Math.abs(b.amount)-Math.abs(a.amount)||a.id.localeCompare(b.id));
+   for(const [label,rows] of [['拖累損益',ordered.filter(r=>r.amount<0)],['拉高損益',ordered.filter(r=>r.amount>0)]]){
+    if(!rows.length)continue;
+    const sum=rows.reduce((v,row)=>v+row.amount,0);
+    sec.append(tone(make('h5',label+' · 小計 '+signed(sum)),sum));
+    const list=make('ul');
+    for(const row of rows){
+     const li=make('li'), left=make('span');
+     left.append(make('b',row.name&&row.name!==row.id?row.name+' · '+row.id:row.id));
+     left.append(make('small',formatDay(row.start)+' → '+formatDay(row.end)+(Math.abs(row.fx)>=.005?' · 其中匯率 '+signed(row.fx):'')));
+     li.append(left,tone(make('strong',signed(row.amount)),row.amount));
+     list.append(li);
+    }
+    sec.append(list);
+   }
+   if(x.rows.length&&!ordered.some(r=>r.amount!==0))sec.append(make('p','各檔估值皆無變動。','hint'));
+   if(x.missing.length)sec.append(make('p','未計入：'+x.missing.join('、'),'hint'));
+   if(x.newBuys.length)sec.append(make('p','比較起點尚未持有：'+x.newBuys.join('、'),'hint'));
+   if(x.closed.length)sec.append(make('p','無新收盤：'+x.closed.join('、'),'hint'));
+   const summary=detail.firstElementChild?.nextElementSibling;
+   if(summary?.tagName==='P')summary.after(sec);
+   else detail.append(sec);
  }
 }
 const originalCalendar=renderCalendar;
@@ -2656,6 +2697,120 @@ const r=render;render=function(){const ret=r.apply(this,arguments);if(panel.open
 panel.addEventListener('toggle',()=>{if(panel.open)renderAudit();});
 })();
 
+</script>
+<dialog id="marketRadar" aria-labelledby="marketRadarTitle">
+ <header class="radar-head"><button id="radarBack" type="button">‹ 返回</button><h2 id="marketRadarTitle">市場雷達</h2><button id="radarRefresh" type="button" aria-label="重新讀取市場資料">↻</button></header>
+ <p id="radarStatus" class="radar-note" role="status"></p>
+ <h3>大盤狀態</h3><div id="radarCards" class="radar-cards"></div>
+ <h3>板塊資金流</h3>
+ <div id="radarRange" class="radar-range" aria-label="資金流期間"></div>
+ <div id="radarFlows"></div>
+ <h3>板塊漲跌</h3><div id="radarMoves"></div>
+ <p id="radarSources" class="radar-note"></p>
+</dialog>
+<style>
+.watch-head .watch-nav{display:flex;gap:4px;align-items:center}
+.watch-head .watch-nav button{white-space:nowrap;padding-inline:7px;min-height:44px}
+#marketRadar{box-sizing:border-box;width:min(100% - 20px,570px);max-width:none;max-height:calc(100dvh - 30px);padding:13px 14px;background:#141920;color:#eef1f5;border:1px solid #343d4c;border-radius:16px;overflow:auto}
+#marketRadar::backdrop{background:#090c11dd}
+#marketRadar .radar-head{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center}
+#marketRadar h2{margin:0;text-align:center;font-size:17px}
+#marketRadar h3{margin:16px 0 7px;font-size:14px}
+#marketRadar button{margin:0;min-height:44px}
+#marketRadar .radar-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#marketRadar .radar-stat{min-width:0;padding:8px 6px;border:1px solid #313a49;border-radius:9px;background:#1b222c}
+#marketRadar .radar-stat>span,#marketRadar .radar-stat>strong,#marketRadar .radar-stat>small{display:block;overflow-wrap:anywhere}
+#marketRadar .radar-stat>strong{font-size:16px;margin:4px 0}
+#marketRadar .radar-note,#marketRadar .radar-stat small{font-size:11px;color:#a5b3c7;line-height:1.4}
+#marketRadar .radar-note{margin:6px 0 4px}
+#marketRadar .radar-range{display:flex;gap:6px;margin-bottom:5px}
+#marketRadar .radar-range:empty{display:none}
+#marketRadar .radar-range button[aria-pressed="true"]{background:#2f4360;color:#fff}
+#marketRadar .radar-heat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;list-style:none;padding:0;margin:6px 0}
+#marketRadar .radar-heat li{min-width:0;display:flex;flex-direction:column;gap:4px;justify-content:space-between;padding:8px;border-radius:8px;background:var(--flow-bg,#252b36);border:1px solid #384459;font-size:12px;overflow-wrap:anywhere}
+#marketRadar .radar-heat strong{font-size:14px;font-variant-numeric:tabular-nums}
+#marketRadar .radar-list{margin:0;padding:0;list-style:none}
+#marketRadar .radar-list li{min-width:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center;padding:7px 3px;border-bottom:1px solid #2c3646;font-size:12px}
+#marketRadar .radar-list strong{white-space:nowrap;font-variant-numeric:tabular-nums}
+#marketRadar .radar-list span{overflow-wrap:anywhere}
+#marketRadar .radar-up{color:#ff858e}#marketRadar .radar-down{color:#76d5a5}
+</style>
+<script>
+(()=>{
+ 'use strict';
+ const el=(tag,t,cls)=>{const e=document.createElement(tag);if(t!==undefined)e.textContent=t;if(cls)e.className=cls;return e;};
+ const by=id=>document.getElementById(id), dlg=by('marketRadar');if(!dlg)return;
+ const publicCloseBaseline={"TW":{"date":"2026-12-18","index":{"value":38437.38,"change":0.44,"date":"2026-12-18"},"sectors":[{"name":"水泥窯製","change":-1.4},{"name":"塑膠化工","change":-3.38},{"name":"機電","change":0.73},{"name":"水泥","change":1.77},{"name":"食品","change":0.95},{"name":"塑膠","change":-5.71},{"name":"紡織纖維","change":0.8},{"name":"電機機械","change":4.02},{"name":"電器電纜","change":-0.11},{"name":"化學生技醫療","change":-0.08},{"name":"化學","change":-0.04},{"name":"生技醫療","change":-0.1},{"name":"玻璃陶瓷","change":-7.01},{"name":"造紙","change":0.57},{"name":"鋼鐵","change":0.95},{"name":"橡膠","change":-0.2},{"name":"汽車","change":0.79},{"name":"電子工業","change":0.68},{"name":"半導體","change":0.98},{"name":"電腦及週邊設備","change":2.08},{"name":"光電","change":-2.59},{"name":"通信網路","change":0.47},{"name":"電子零組件","change":-2.03},{"name":"電子通路","change":1.12},{"name":"資訊服務","change":-0.32},{"name":"其他電子","change":1.77},{"name":"建材營造","change":2.5},{"name":"航運","change":-0.4},{"name":"觀光餐旅","change":0.64},{"name":"金融保險","change":-0.59},{"name":"貿易百貨","change":0.47},{"name":"油電燃氣","change":-2.3},{"name":"綠能環保","change":0.27},{"name":"數位雲端","change":1.68},{"name":"運動休閒","change":2.52},{"name":"居家生活","change":1.32},{"name":"其他","change":1.06}],"source":"來源：臺灣證券交易所盤後行情、三大法人買賣超與上市公司產業分類。不含上櫃市場。","breadth":{"up":600,"down":411},"flows":{"1":{"label":"三大法人淨買賣估算：淨股數 × 當日成交均價（涵蓋 1078 檔上市股票）","start":"2026-12-18","end":"2026-12-18","rows":[{"name":"其他電子","value":5587974929.13},{"name":"通信網路","value":6387173194.97},{"name":"鋼鐵","value":203600312.68},{"name":"電腦及週邊設備","value":6883361317.23},{"name":"金融保險","value":-4183097737.01},{"name":"水泥","value":196957450.32},{"name":"電子通路","value":1188985353.9},{"name":"紡織纖維","value":328957697.41},{"name":"半導體","value":11319482373.49},{"name":"生技醫療","value":400476328.5},{"name":"光電","value":-1818469154.45},{"name":"塑膠","value":-2643501324.24},{"name":"電機機械","value":1307869508.64},{"name":"航運","value":339711183.31},{"name":"建材營造","value":-195420743.71},{"name":"資訊服務","value":370935293.18},{"name":"其他","value":288070052.61},{"name":"油電燃氣","value":117167975.45},{"name":"電子零組件","value":-2434331601.36},{"name":"數位雲端","value":66826352.42},{"name":"化學","value":56403907.71},{"name":"食品","value":89140743.17},{"name":"運動休閒","value":189895094.74},{"name":"貿易百貨","value":-64006306.6},{"name":"汽車","value":59067221.64},{"name":"電器電纜","value":-13476037.17},{"name":"綠能環保","value":-88322097.01},{"name":"造紙","value":-9963685.75},{"name":"玻璃陶瓷","value":-1406822323.01},{"name":"居家生活","value":21923630.64},{"name":"橡膠","value":-31775752.13},{"name":"觀光餐旅","value":9912365.23}]}}},"US":{"date":"2026-12-17","sectors":[{"name":"原物料 · XLB","change":1.0799250901409874},{"name":"通訊服務 · XLC","change":2.122080805269344},{"name":"能源 · XLE","change":2.5880820137369476},{"name":"金融 · XLF","change":1.9833574969502221},{"name":"工業 · XLI","change":2.1462759644411467},{"name":"科技 · XLK","change":5.611340379926166},{"name":"必需消費 · XLP","change":0.3412263198150134},{"name":"不動產 · XLRE","change":1.04627604368841},{"name":"公用事業 · XLU","change":1.7578848481703213},{"name":"醫療保健 · XLV","change":0.7069708731499258},{"name":"非必需消費 · XLY","change":1.7379315559248543}],"flows":{"1":{"label":"代表 ETF 推估淨申贖：每日發行股數增減 × 當日淨值","start":"2026-12-17","end":"2026-12-17","rows":[{"name":"原物料 · XLB","value":65421949.05},{"name":"通訊服務 · XLC","value":-16667962.8},{"name":"能源 · XLE","value":-5870642.9},{"name":"金融 · XLF","value":-165387518.8},{"name":"工業 · XLI","value":-139060783.7},{"name":"科技 · XLK","value":-74436871.5},{"name":"必需消費 · XLP","value":-88015581.0},{"name":"不動產 · XLRE","value":4421394.9},{"name":"公用事業 · XLU","value":-55517841.6},{"name":"醫療保健 · XLV","value":-97768688.6},{"name":"非必需消費 · XLY","value":-69205756.2}]},"5":{"label":"代表 ETF 推估淨申贖：每日發行股數增減 × 當日淨值","start":"2026-12-11","end":"2026-12-17","rows":[{"name":"原物料 · XLB","value":-8633690.85},{"name":"通訊服務 · XLC","value":-347623819.05},{"name":"能源 · XLE","value":-958119176.7},{"name":"金融 · XLF","value":-504451537.55},{"name":"工業 · XLI","value":-318427169.4},{"name":"科技 · XLK","value":-549930923.9},{"name":"必需消費 · XLP","value":-490813206.55},{"name":"不動產 · XLRE","value":-19168975.45},{"name":"公用事業 · XLU","value":-219281265.0},{"name":"醫療保健 · XLV","value":-108528678.3},{"name":"非必需消費 · XLY","value":-400205825.45}]},"10":{"label":"代表 ETF 推估淨申贖：每日發行股數增減 × 當日淨值","start":"2026-12-04","end":"2026-12-17","rows":[{"name":"原物料 · XLB","value":-8562859.35},{"name":"通訊服務 · XLC","value":-250417232.65},{"name":"能源 · XLE","value":-582942256.45},{"name":"金融 · XLF","value":-1318169251.2},{"name":"工業 · XLI","value":-608412407.65},{"name":"科技 · XLK","value":78408532.4},{"name":"必需消費 · XLP","value":-444279416.85},{"name":"不動產 · XLRE","value":40357024.85},{"name":"公用事業 · XLU","value":-218264284.0},{"name":"醫療保健 · XLV","value":-505985721.2},{"name":"非必需消費 · XLY","value":-1224230900.9}]}},"source":"來源：State Street 每日 ETF 淨值與發行股數、Cboe VIX。板塊資金流為代表 ETF 申贖估計，非全市場資金流。","index":{"date":"2026-12-17","value":718.748002,"change":3.182195117457498,"proxy":"SPY"},"vix":{"date":"2026-12-17","value":20.38}}};
+ let market='TW',period=1,feed=null,opener=null,seq=0,aborter=null;
+ const tone=n=>n>0?'radar-up':n<0?'radar-down':'';
+ const ok=n=>typeof n==='number'&&Number.isFinite(n);
+ const pct=n=>ok(n)?(n>0?'+':'')+n.toFixed(2)+'%':'—';
+ const fmt=n=>n.toLocaleString('zh-TW',{minimumFractionDigits:2,maximumFractionDigits:2});
+ const cash=(n,m)=> {const usd=m==='US';return (n>0?'+':n<0?'−':'')+(usd?'US$':'NT$')+fmt(Math.abs(n)/(usd?1e6:1e8))+(usd?'M':' 億');};
+ const note=t=>el('p',t,'radar-note');
+ function tile(label,value,detail,cls){const e=el('div',undefined,'radar-stat');e.append(el('span',label),el('strong',value,cls),el('small',detail));return e;}
+ function heat(items){
+  const ul=el('ul',undefined,'radar-heat'),max=Math.max(...items.map(o=>Math.abs(o.value)),1);
+  for(const o of items){
+   const row=el('li'),intensity=.10+.28*Math.sqrt(Math.abs(o.value)/max);
+   if(o.value!==0)row.style.setProperty('--flow-bg',(o.value>0?'rgba(180,46,64,':'rgba(37,140,95,')+intensity+')');
+   row.append(el('span',o.name),el('strong',cash(o.value,market),tone(o.value)));ul.append(row);
+  }
+  return ul;
+ }
+ function list(items,formatter){
+  const ul=el('ul',undefined,'radar-list');
+  for(const o of items){const row=el('li');row.append(el('span',o.name),el('strong',formatter(o.value),tone(o.value)));ul.append(row);}
+  return ul;
+ }
+ function render(){
+  const candidate=feed?.radar?.[market],baseline=publicCloseBaseline[market];
+  const x=candidate?.date>=baseline.date?candidate:baseline,fallback=feed?.indices?.[market==='TW'?'TWII':'SP500'];
+  const index=x?.index||(ok(fallback?.value)?{...fallback,change:fallback.change_pct}:null);
+  const sectors=(x?.sectors||[]).filter(q=>typeof q.name==='string'&&ok(q.change)).sort((a,b)=>b.change-a.change);
+  const top=sectors[0],v=x?.vix,b=x?.breadth;
+  by('marketRadarTitle').textContent=(market==='TW'?'台股':'美股')+' · 市場雷達';
+  const breadth=ok(b?.up)&&ok(b?.down);
+  by('radarCards').replaceChildren(
+   tile(market==='TW'?'加權指數':index?.proxy?'標普 500（SPY）':'標普 500',index?pct(index.change):'—',index?((ok(index.change)?(index.change>0?'偏強 · ':index.change<0?'偏弱 · ':'持平 · '):'')+(index.proxy?'US$':'')+fmt(index.value)+(index.proxy?' 淨值':' 點'))+' · '+index.date+(x?.index?' 收盤':' 行情快照'):'無已核對行情',tone(index?.change)),
+   market==='TW'?tile('盤面廣度',breadth?b.up+'↑ / '+b.down+'↓':'—',breadth?'上市股票 · '+x.date:'無已核對資料'):
+    tile('VIX 波動率',ok(v?.value)?fmt(v.value):'—',v?.date?v.date+' 收盤':'無已核對資料'),
+   tile('最強板塊',top?top.name:'—',top?pct(top.change)+' · '+x.date:'無同日資料',tone(top?.change))
+  );
+  const flows=x?.flows||{},days=[1,5,10].filter(k=>Array.isArray(flows[k]?.rows)&&flows[k].rows.length);
+  if(!days.includes(period))period=days[0]||1;
+  by('radarRange').replaceChildren(...days.map(k=>{
+   const btn=el('button',k===1?'1 日':k+' 日');btn.type='button';btn.setAttribute('aria-pressed',String(k===period));
+   btn.addEventListener('click',()=>{period=k;render();by('radarRange').querySelector('[aria-pressed="true"]')?.focus();});return btn;
+  }));
+  const f=flows[period],items=(f?.rows||[]).filter(q=>typeof q.name==='string'&&ok(q.value)).sort((a,b)=>Math.abs(b.value)-Math.abs(a.value));
+  const fBox=by('radarFlows');
+  fBox.replaceChildren(...(items.length?[note(f.label+' · '+f.start+(f.end===f.start?'':' → '+f.end)),heat(items)]:
+   [note('目前沒有可核對的板塊資金流資料。下面的板塊漲跌不是淨流入或淨流出。')]));
+  by('radarMoves').replaceChildren(...(sectors.length?[note((market==='TW'?'上市產業指數':'美股板塊 ETF 代表')+' · '+x.date+' 收盤'),list(sectors.map(s=>({name:s.name,value:s.change})),pct)]:
+    [note('目前沒有可比的同日板塊行情。')]));
+  by('radarSources').textContent=x?.source||'市場快照可能延遲；不以缺值當作零。';
+ }
+ async function refresh(){
+  aborter?.abort();const id=++seq;aborter=new AbortController();
+  const status=by('radarStatus');status.textContent='讀取最新已發布資料…';
+  const timer=setTimeout(()=>{if(id===seq)aborter.abort();},7000);
+  try{
+   const res=await fetch('market.json?radar='+Date.now(),{cache:'no-store',signal:aborter.signal});
+   if(!res.ok)throw Error('HTTP '+res.status);
+   const data=await res.json();if(id!==seq)return;
+   if(!data?.indices&&!data?.radar)throw Error('未取得資料');
+   feed=data;render();status.textContent=feed.radar?.[market]?.date?'以各欄標示的市場資料日期為準。':'顯示已核對的盤後快照，日期見各欄。';
+  }catch{if(id===seq){render();status.textContent=feed?'更新失敗，保留上次資料。':'暫時無法更新，顯示已核對的盤後快照。';}}
+  finally{clearTimeout(timer);}
+ }
+ for(const [id,m] of [['watchRadarTW','TW'],['watchRadarUS','US']]){
+  by(id)?.addEventListener('click',e=>{market=m;period=1;opener=e.currentTarget;dlg.scrollTop=0;render();dlg.showModal();void refresh();});
+ }
+ by('radarBack').addEventListener('click',()=>dlg.close());
+ by('radarRefresh').addEventListener('click',()=>void refresh());
+ dlg.addEventListener('close',()=>{++seq;aborter?.abort();opener?.focus();});
+})();
 </script>
 </body>
 </html>

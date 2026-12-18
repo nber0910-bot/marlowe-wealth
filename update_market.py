@@ -480,6 +480,14 @@ for asset_id, symbol in MARKET_SECURITIES:
     except Exception as exc:
         print("ETF distribution unavailable", symbol, exc)
 
+# The supplemental market radar never prevents the regular quote file from being written.
+radar = old.get("radar", {})
+try:
+    from market_radar import refresh as refresh_radar
+    radar = refresh_radar(radar, indices, utc_now())
+except Exception as exc:
+    print("Market radar unavailable", type(exc).__name__)
+
 # Write market.json only. All unknown old keys are retained within prices.
 payload = {
     "updated_at": iso_utc(utc_now()),
@@ -489,6 +497,7 @@ payload = {
     "market_calendar": market_calendar,
     "etf_income": etf_income,
     "indices": indices,
+    "radar": radar,
     "update_status": {
         "successful_ids": sorted(set(successful)),
         "failed_ids": sorted(errors),
