@@ -354,6 +354,33 @@ def fetch_official_fubon_nav(asset_id):
     return {'value':value,'date':date,'source':'富邦投信官方基金淨值 · '+code}
 
 
+def fetch_official_yuanta_nav(asset_id):
+    from build_fund_history import SOURCES, source_rows
+    url, kind, exact_name = SOURCES[asset_id]
+    if kind != 'yuanta':
+        raise ValueError('Unexpected NAV source')
+    today = utc_now().astimezone(ZoneInfo('Asia/Taipei')).date()
+    observations = {}
+    for raw_date, raw_nav in source_rows(download(url).decode('utf-8'), kind, exact_name):
+        try:
+            date = datetime.date.fromisoformat(raw_date)
+            value = float(raw_nav)
+        except (TypeError, ValueError):
+            continue
+        if date > today or not math.isfinite(value) or value <= 0:
+            continue
+        if date in observations and observations[date] != value:
+            raise ValueError('Conflicting same-class NAVs for one date')
+        observations[date] = value
+    if not observations:
+        raise ValueError('No dated NAV for the exact TWD share class')
+    date = max(observations)
+    if (today-date).days > 7:
+        raise ValueError('Official NAV source is stale')
+    return {'value':observations[date], 'date':date.isoformat(),
+            'source':'元大投信官方基金淨值 · '+exact_name, 'source_url':url}
+
+
 def fetch_fund_navs():
     from bs4 import BeautifulSoup
     found={}
@@ -363,6 +390,11 @@ def fetch_fund_navs():
             found[asset_id]=fetch_official_fubon_nav(asset_id)
             print('OFFICIAL FUBON NAV',asset_id,found[asset_id])
         except Exception as exc:print('OFFICIAL FUBON NAV unavailable',asset_id,exc)
+    for asset_id in ('YUANTA_NEW', 'YUANTA_DIV'):
+        try:
+            found[asset_id]=fetch_official_yuanta_nav(asset_id)
+            print('OFFICIAL YUANTA NAV',asset_id,found[asset_id])
+        except Exception as exc:print('OFFICIAL YUANTA NAV unavailable',asset_id,exc)
     for url in NAV_PAGES:
         try:
             soup=BeautifulSoup(download(url),'html.parser')
@@ -370,6 +402,8 @@ def fetch_fund_navs():
                 cells=[cell.get_text(' ',strip=True) for cell in row.find_all(['td','th'],recursive=False)]
                 if len(cells)<3:continue
                 for asset_id,fund in FUNDS.items():
+                    if asset_id in ('YUANTA_NEW', 'YUANTA_DIV') and asset_id in found and 'source_url' in found[asset_id]:
+                        continue
                     target=normalize(fund['name'])
                     if len([cell for cell in cells if normalize(cell).startswith(target)])!=1:continue
                     for i,cell in enumerate(cells):

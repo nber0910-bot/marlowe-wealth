@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#10151f">
 <link rel="manifest" href="manifest.webmanifest">
-<title>MONO WEALTH V27.1218.112100</title>
+<title>MONO WEALTH V27.1218.202600</title>
 <style>
 :root{
   font-family:-apple-system,BlinkMacSystemFont,'Noto Sans TC',sans-serif;
@@ -751,6 +751,11 @@ body.risk-mode #market-risk{padding-top:12px;}
 .equity-group>summary::-webkit-details-marker {display:none}
 .equity-group>summary:focus-visible {outline:2px solid #a5cafa;outline-offset:-2px;border-radius:8px;}
 .equity-summary-label {display:flex;align-items:center;gap:4px;font-weight:700;line-height:1.22}
+.equity-label-text{min-width:0}
+#assetGrid .equity-label-en{display:block;font-size:9px;color:#9eaec2;line-height:1.12;font-weight:500;white-space:nowrap}
+#assetGrid .portfolio-position[data-mono-role="attack"]{background-color:rgba(0,0,0,.20)}
+#assetGrid .portfolio-position[data-mono-role="defense"]{background-color:rgba(165,202,250,.065)}
+#assetGrid .portfolio-position .position-pnl .mono-fund-nav-note{color:#9eaec2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .equity-group .equity-chevron {display:inline-block;min-width:10px;color:#a3b7d0;}
 .equity-group[open] .equity-chevron {transform:rotate(90deg)}
 .equity-stat {min-width:0;text-align:right;line-height:1.25;font-variant-numeric:tabular-nums;}
@@ -1243,7 +1248,7 @@ BTC/TWD 請輸入一枚 BTC 的台幣價格。
     }
     return result;
   };
-  const build='V27.1218.112100';
+  const build='V27.1218.202600';
   document.addEventListener('DOMContentLoaded',()=>{
     document.title='MONO WEALTH '+build;
     const versionLabel=document.querySelector('h1 small');
@@ -1297,6 +1302,30 @@ function role(id){
  const saved=state.strategyRoles?.[code(id)];
  return keys.includes(saved)?saved:defaults.get(code(id))??'unclassified';
 }
+function shadeOverviewRows(){
+ for(const row of document.querySelectorAll('#assetGrid .portfolio-position[data-asset-detail]')){
+  row.dataset.monoRole=role(row.dataset.assetDetail);
+ }
+}
+function decorateOverviewRows(){
+ shadeOverviewRows();
+ const funds=byId('funddetails');
+ for(const row of funds?.querySelectorAll('.portfolio-position[data-asset-detail]')||[]){
+  const pnl=row.querySelector('.position-pnl'), notes=pnl?.querySelectorAll(':scope > small');
+  if(notes?.length!==2)continue;
+  const note=notes[1], reason=note.textContent.trim();
+  if(!reason.includes('NAV not verified from available published source'))continue;
+  note.title='來源未能核實最新淨值。'+(reason.startsWith('保留最近報價')?'已保留最近淨值。':reason.startsWith('顯示手動')?'目前顯示手動參考。':'暫無淨值。');
+  note.textContent=reason.startsWith('保留最近報價')?'沿用前次淨值':reason.startsWith('顯示手動')?'手動參考淨值':'淨值待確認';
+  note.classList.add('mono-fund-nav-note');
+ }
+}
+const oldCategoryDetails=renderCategoryDetails;
+renderCategoryDetails=function(){
+ const result=oldCategoryDetails.apply(this,arguments);
+ decorateOverviewRows();
+ return result;
+};
 function bankKey(){
  const b=state.bankReserve;
  const h=Array.isArray(b?.history)?b.history.at(-1):null;
@@ -1409,6 +1438,7 @@ list.addEventListener('change',e=>{
  if(!id||!keys.includes(val)||!last.rows.some(r=>r.id===id))return;
  try{saveField('strategyRoles',{...state.strategyRoles,[id]:val});byId('strategyClassStatus').textContent=id+' 已儲存為'+labels[val]+'。';}
  catch{e.target.value=role(id);byId('strategyClassStatus').textContent='儲存失敗，分類未變更。';}
+ shadeOverviewRows();
  render(totalsLast||legacyTotals());
 });
 byId('strategyCashForm').addEventListener('submit',e=>{
@@ -1425,6 +1455,7 @@ byId('strategyCashForm').addEventListener('submit',e=>{
 opener.addEventListener('click',()=>{dialog.dataset.bankKey=bankKey();});
 renderStrategy=render;
 render(legacyTotals());
+decorateOverviewRows();
 })();
 
 </script>
@@ -1977,6 +2008,7 @@ addEventListener('DOMContentLoaded', () => {
     node.append(amount);
     return node;
   };
+  const english = {tw:{stock:'TW STOCKS',etf:'TW ETFs'},us:{stock:'US STOCKS',etf:'US ETFs'}};
   for (const [market,label] of [['tw','台股'],['us','美股']]) {
     const root = document.getElementById(market + 'details');
     if (!root) continue;
@@ -2004,7 +2036,10 @@ addEventListener('DOMContentLoaded', () => {
         const title = el('span',undefined,'equity-summary-label');
         const arrow = el('span','›','equity-chevron');
         arrow.setAttribute('aria-hidden','true');
-        title.append(arrow,el('span', name+' ('+members.length+')'));
+        const titleText = el('span',undefined,'equity-label-text');
+        titleText.append(el('span',name+' ('+members.length+')'));
+        titleText.append(el('small',english[market][key]||'UNCLASSIFIED','equity-label-en'));
+        title.append(arrow,titleText);
         const values = [], pnl = [];
         for (const {z} of members) {
           if (Number.isFinite(z?.value)) values.push(z.value);
