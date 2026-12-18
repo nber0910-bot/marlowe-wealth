@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-18T14:29:13+00:00",
+  "updated_at": "2026-12-18T17:51:23+00:00",
   "fx": {
-    "value": 33.085999,
+    "value": 33.083,
     "date": "2026-12-18",
     "source": "Yahoo Finance daily bar (latest, may be intraday)",
     "session_closes": []
@@ -243,8 +243,8 @@
       ]
     },
     "VOO": {
-      "value": 660.950012,
-      "date": "2026-12-17",
+      "value": 669.710022,
+      "date": "2026-12-18",
       "source": "Yahoo Finance daily bar (latest, may be intraday)",
       "session_closes": [
         {
@@ -290,8 +290,8 @@
       ]
     },
     "NVDA": {
-      "value": 137.770004,
-      "date": "2026-12-17",
+      "value": 139.089996,
+      "date": "2026-12-18",
       "source": "Yahoo Finance daily bar (latest, may be intraday)",
       "session_closes": [
         {
@@ -337,16 +337,16 @@
       ]
     },
     "BTC": {
-      "value": 1462705.216131,
+      "value": 1511406.11824,
       "date": "2026-12-18",
       "source": "Coinbase Exchange USD spot · USD/TWD converted",
-      "retrieved_at": "2026-12-18T14:28:33+00:00",
-      "quote_time": "2026-12-18T14:28:33.080212+00:00",
+      "retrieved_at": "2026-12-18T17:50:41+00:00",
+      "quote_time": "2026-12-18T17:50:40.323432+00:00",
       "quote_type": "usd_spot_converted",
       "currency": "TWD",
       "pair": "btc_twd",
-      "usd_price": 44209.19,
-      "usd_twd": 33.085999,
+      "usd_price": 45685.28,
+      "usd_twd": 33.083,
       "fx_date": "2026-12-18",
       "usd_source": "Coinbase Exchange USD spot"
     },
@@ -373,22 +373,22 @@
       "source": "富邦投信官方基金淨值 · 107A"
     },
     "ETH": {
-      "value": 47605.458801,
+      "value": 49541.7925,
       "date": "2026-12-18",
       "source": "Coinbase Exchange USD spot · USD/TWD converted",
-      "retrieved_at": "2026-12-18T14:28:33+00:00",
-      "quote_time": "2026-12-18T14:28:32.931261+00:00",
+      "retrieved_at": "2026-12-18T17:50:41+00:00",
+      "quote_time": "2026-12-18T17:50:40.610320+00:00",
       "quote_type": "usd_spot_converted",
       "currency": "TWD",
       "pair": "eth_twd",
-      "usd_price": 1438.84,
-      "usd_twd": 33.085999,
+      "usd_price": 1497.5,
+      "usd_twd": 33.083,
       "fx_date": "2026-12-18",
       "usd_source": "Coinbase Exchange USD spot"
     },
     "KO": {
-      "value": 92.790001,
-      "date": "2026-12-17",
+      "value": 93.610001,
+      "date": "2026-12-18",
       "source": "Yahoo Finance daily bar (latest, may be intraday)",
       "session_closes": [
         {
@@ -434,8 +434,8 @@
       ]
     },
     "SGOV": {
-      "value": 100.580002,
-      "date": "2026-12-17",
+      "value": 100.294998,
+      "date": "2026-12-18",
       "source": "Yahoo Finance daily bar (latest, may be intraday)",
       "session_closes": [
         {
@@ -481,8 +481,8 @@
       ]
     },
     "GLDM": {
-      "value": 73.230003,
-      "date": "2026-12-17",
+      "value": 72.309898,
+      "date": "2026-12-18",
       "source": "Yahoo Finance daily bar (latest, may be intraday)",
       "session_closes": [
         {
@@ -528,8 +528,8 @@
       ]
     },
     "IGLD": {
-      "value": 17.889999,
-      "date": "2026-12-17",
+      "value": 17.6651,
+      "date": "2026-12-18",
       "source": "Yahoo Finance daily bar (latest, may be intraday)",
       "session_closes": [
         {
@@ -575,8 +575,8 @@
       ]
     },
     "QQQM": {
-      "value": 274.839996,
-      "date": "2026-12-17",
+      "value": 277.860107,
+      "date": "2026-12-18",
       "source": "Yahoo Finance daily bar (latest, may be intraday)",
       "session_closes": [
         {
@@ -622,8 +622,8 @@
       ]
     },
     "TSLA": {
-      "value": 376.029999,
-      "date": "2026-12-17",
+      "value": 390.362396,
+      "date": "2026-12-18",
       "source": "Yahoo Finance daily bar (latest, may be intraday)",
       "session_closes": [
         {
@@ -669,8 +669,8 @@
       ]
     },
     "AAPL": {
-      "value": 328.730011,
-      "date": "2026-12-17",
+      "value": 337.149994,
+      "date": "2026-12-18",
       "source": "Yahoo Finance daily bar (latest, may be intraday)",
       "session_closes": [
         {
@@ -716,8 +716,8 @@
       ]
     },
     "DIS": {
-      "value": 126.370003,
-      "date": "2026-12-17",
+      "value": 129.074997,
+      "date": "2026-12-18",
       "source": "Yahoo Finance daily bar (latest, may be intraday)",
       "session_closes": [
         {
@@ -763,8 +763,8 @@
       ]
     },
     "COKE": {
-      "value": 213.440002,
-      "date": "2026-12-17",
+      "value": 223.179993,
+      "date": "2026-12-18",
       "source": "Yahoo Finance daily bar (latest, may be intraday)",
       "session_closes": [
         {
@@ -810,8 +810,8 @@
       ]
     },
     "VRIG": {
-      "value": 25.059999,
-      "date": "2026-12-17",
+      "value": 25.065001,
+      "date": "2026-12-18",
       "source": "Yahoo Finance daily bar (latest, may be intraday)",
       "session_closes": [
         {
@@ -857,8 +857,8 @@
       ]
     },
     "FLRN": {
-      "value": 30.74,
-      "date": "2026-12-17",
+      "value": 30.754999,
+      "date": "2026-12-18",
       "source": "Yahoo Finance daily bar (latest, may be intraday)",
       "session_closes": [
         {
@@ -904,8 +904,8 @@
       ]
     },
     "SPSB": {
-      "value": 29.58,
-      "date": "2026-12-17",
+      "value": 29.594999,
+      "date": "2026-12-18",
       "source": "Yahoo Finance daily bar (latest, may be intraday)",
       "session_closes": [
         {
@@ -951,8 +951,8 @@
       ]
     },
     "MCD": {
-      "value": 279.679993,
-      "date": "2026-12-17",
+      "value": 282.934998,
+      "date": "2026-12-18",
       "source": "Yahoo Finance daily bar (latest, may be intraday)",
       "session_closes": [
         {
@@ -998,8 +998,8 @@
       ]
     },
     "NKE": {
-      "value": 34.009998,
-      "date": "2026-12-17",
+      "value": 32.599098,
+      "date": "2026-12-18",
       "source": "Yahoo Finance daily bar (latest, may be intraday)",
       "session_closes": [
         {
@@ -1045,8 +1045,8 @@
       ]
     },
     "LOGI": {
-      "value": 94.120003,
-      "date": "2026-12-17",
+      "value": 96.945,
+      "date": "2026-12-18",
       "source": "Yahoo Finance daily bar (latest, may be intraday)",
       "session_closes": [
         {
@@ -1092,8 +1092,8 @@
       ]
     },
     "PAAA": {
-      "value": 51.43,
-      "date": "2026-12-17",
+      "value": 51.224998,
+      "date": "2026-12-18",
       "source": "Yahoo Finance daily bar (latest, may be intraday)",
       "session_closes": [
         {
@@ -1139,8 +1139,8 @@
       ]
     },
     "IAUM": {
-      "value": 36.889999,
-      "date": "2026-12-17",
+      "value": 36.41,
+      "date": "2026-12-18",
       "source": "Yahoo Finance daily bar (latest, may be intraday)",
       "session_closes": [
         {
@@ -1186,8 +1186,8 @@
       ]
     },
     "SPHY": {
-      "value": 22.18,
-      "date": "2026-12-17",
+      "value": 22.235001,
+      "date": "2026-12-18",
       "source": "Yahoo Finance daily bar (latest, may be intraday)",
       "session_closes": [
         {
@@ -1233,8 +1233,8 @@
       ]
     },
     "O": {
-      "value": 58.619999,
-      "date": "2026-12-17",
+      "value": 58.599998,
+      "date": "2026-12-18",
       "source": "Yahoo Finance daily bar (latest, may be intraday)",
       "session_closes": [
         {
@@ -1374,8 +1374,8 @@
       ]
     },
     "SCHD": {
-      "value": 33.689999,
-      "date": "2026-12-17",
+      "value": 34.235001,
+      "date": "2026-12-18",
       "source": "Yahoo Finance daily bar (latest, may be intraday)",
       "session_closes": [
         {
@@ -1421,8 +1421,8 @@
       ]
     },
     "USMV": {
-      "value": 100.129997,
-      "date": "2026-12-17",
+      "value": 101.459999,
+      "date": "2026-12-18",
       "source": "Yahoo Finance daily bar (latest, may be intraday)",
       "session_closes": [
         {
@@ -1468,8 +1468,8 @@
       ]
     },
     "CRON": {
-      "value": 2.96,
-      "date": "2026-12-17",
+      "value": 2.995,
+      "date": "2026-12-18",
       "source": "Yahoo Finance daily bar (latest, may be intraday)",
       "session_closes": [
         {
@@ -1517,111 +1517,147 @@
   },
   "extended_prices": {
     "SCHD": {
-      "value": 33.8294,
+      "value": 34.235001,
       "date": "2026-12-18",
-      "retrieved_at": "2026-12-18T14:27:36+00:00",
+      "retrieved_at": "2026-12-18T17:50:00+00:00",
+      "source": "Yahoo Finance 5m delayed intraday (extended where available)"
+    },
+    "USMV": {
+      "value": 101.459999,
+      "date": "2026-12-18",
+      "retrieved_at": "2026-12-18T17:49:24+00:00",
+      "source": "Yahoo Finance 5m delayed intraday (extended where available)"
+    },
+    "CRON": {
+      "value": 2.995,
+      "date": "2026-12-18",
+      "retrieved_at": "2026-12-18T17:48:53+00:00",
       "source": "Yahoo Finance 5m delayed intraday (extended where available)"
     },
     "VOO": {
-      "value": 661.18,
+      "value": 669.710022,
       "date": "2026-12-18",
-      "retrieved_at": "2026-12-18T14:27:50+00:00",
+      "retrieved_at": "2026-12-18T17:50:01+00:00",
       "source": "Yahoo Finance 5m delayed intraday (extended where available)"
     },
     "NVDA": {
-      "value": 137.59,
+      "value": 139.110001,
       "date": "2026-12-18",
-      "retrieved_at": "2026-12-18T14:28:01+00:00",
+      "retrieved_at": "2026-12-18T17:50:06+00:00",
       "source": "Yahoo Finance 5m delayed intraday (extended where available)"
     },
     "KO": {
-      "value": 93.2073,
+      "value": 93.599998,
       "date": "2026-12-18",
-      "retrieved_at": "2026-12-18T14:27:41+00:00",
+      "retrieved_at": "2026-12-18T17:50:08+00:00",
       "source": "Yahoo Finance 5m delayed intraday (extended where available)"
     },
     "SGOV": {
-      "value": 100.29,
+      "value": 100.294998,
       "date": "2026-12-18",
-      "retrieved_at": "2026-12-18T14:27:05+00:00",
+      "retrieved_at": "2026-12-18T17:50:07+00:00",
       "source": "Yahoo Finance 5m delayed intraday (extended where available)"
     },
     "PAAA": {
-      "value": 51.229,
+      "value": 51.224998,
       "date": "2026-12-18",
-      "retrieved_at": "2026-12-18T14:23:49+00:00",
+      "retrieved_at": "2026-12-18T17:50:04+00:00",
       "source": "Yahoo Finance 5m delayed intraday (extended where available)"
     },
     "SPHY": {
-      "value": 22.16,
+      "value": 22.235001,
       "date": "2026-12-18",
-      "retrieved_at": "2026-12-18T13:15:00+00:00",
+      "retrieved_at": "2026-12-18T17:50:12+00:00",
       "source": "Yahoo Finance 5m delayed intraday (extended where available)"
     },
     "IAUM": {
-      "value": 36.23,
+      "value": 36.41,
       "date": "2026-12-18",
-      "retrieved_at": "2026-12-18T14:14:10+00:00",
+      "retrieved_at": "2026-12-18T17:50:10+00:00",
+      "source": "Yahoo Finance 5m delayed intraday (extended where available)"
+    },
+    "VRIG": {
+      "value": 25.065001,
+      "date": "2026-12-18",
+      "retrieved_at": "2026-12-18T17:49:48+00:00",
+      "source": "Yahoo Finance 5m delayed intraday (extended where available)"
+    },
+    "FLRN": {
+      "value": 30.754999,
+      "date": "2026-12-18",
+      "retrieved_at": "2026-12-18T17:49:21+00:00",
+      "source": "Yahoo Finance 5m delayed intraday (extended where available)"
+    },
+    "SPSB": {
+      "value": 29.594999,
+      "date": "2026-12-18",
+      "retrieved_at": "2026-12-18T17:50:02+00:00",
       "source": "Yahoo Finance 5m delayed intraday (extended where available)"
     },
     "GLDM": {
-      "value": 71.9292,
+      "value": 72.309898,
       "date": "2026-12-18",
-      "retrieved_at": "2026-12-18T14:27:19+00:00",
+      "retrieved_at": "2026-12-18T17:50:15+00:00",
+      "source": "Yahoo Finance 5m delayed intraday (extended where available)"
+    },
+    "IGLD": {
+      "value": 17.6651,
+      "date": "2026-12-18",
+      "retrieved_at": "2026-12-18T17:49:50+00:00",
       "source": "Yahoo Finance 5m delayed intraday (extended where available)"
     },
     "O": {
-      "value": 58.84,
+      "value": 58.599998,
       "date": "2026-12-18",
-      "retrieved_at": "2026-12-18T14:19:12+00:00",
+      "retrieved_at": "2026-12-18T17:50:15+00:00",
       "source": "Yahoo Finance 5m delayed intraday (extended where available)"
     },
     "QQQM": {
-      "value": 274.19,
+      "value": 277.860107,
       "date": "2026-12-18",
-      "retrieved_at": "2026-12-18T14:28:03+00:00",
+      "retrieved_at": "2026-12-18T17:50:20+00:00",
       "source": "Yahoo Finance 5m delayed intraday (extended where available)"
     },
     "TSLA": {
-      "value": 375.82,
+      "value": 390.320007,
       "date": "2026-12-18",
-      "retrieved_at": "2026-12-18T14:28:16+00:00",
+      "retrieved_at": "2026-12-18T17:50:24+00:00",
       "source": "Yahoo Finance 5m delayed intraday (extended where available)"
     },
     "AAPL": {
-      "value": 332.1,
+      "value": 337.149994,
       "date": "2026-12-18",
-      "retrieved_at": "2026-12-18T14:28:17+00:00",
+      "retrieved_at": "2026-12-18T17:50:24+00:00",
       "source": "Yahoo Finance 5m delayed intraday (extended where available)"
     },
     "DIS": {
-      "value": 126.5,
+      "value": 129.074997,
       "date": "2026-12-18",
-      "retrieved_at": "2026-12-18T14:28:05+00:00",
+      "retrieved_at": "2026-12-18T17:50:27+00:00",
       "source": "Yahoo Finance 5m delayed intraday (extended where available)"
     },
     "COKE": {
-      "value": 213.0462,
+      "value": 223.179993,
       "date": "2026-12-18",
-      "retrieved_at": "2026-12-18T14:21:40+00:00",
+      "retrieved_at": "2026-12-18T17:50:17+00:00",
       "source": "Yahoo Finance 5m delayed intraday (extended where available)"
     },
     "MCD": {
-      "value": 279.68,
+      "value": 282.934998,
       "date": "2026-12-18",
-      "retrieved_at": "2026-12-18T13:42:25+00:00",
+      "retrieved_at": "2026-12-18T17:49:52+00:00",
       "source": "Yahoo Finance 5m delayed intraday (extended where available)"
     },
     "NKE": {
-      "value": 33.31,
+      "value": 32.599098,
       "date": "2026-12-18",
-      "retrieved_at": "2026-12-18T14:28:15+00:00",
+      "retrieved_at": "2026-12-18T17:50:30+00:00",
       "source": "Yahoo Finance 5m delayed intraday (extended where available)"
     },
     "LOGI": {
-      "value": 94.8,
+      "value": 96.945,
       "date": "2026-12-18",
-      "retrieved_at": "2026-12-18T12:44:58+00:00",
+      "retrieved_at": "2026-12-18T17:50:21+00:00",
       "source": "Yahoo Finance 5m delayed intraday (extended where available)"
     }
   },
@@ -1659,7 +1695,7 @@
       "date": "2026-12-10",
       "trailing_yield_pct": 1.223532894117647,
       "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-18T14:29:13+00:00"
+      "retrieved_at": "2026-12-18T17:51:19+00:00"
     },
     "00713": {
       "history": [
@@ -1684,7 +1720,7 @@
       "date": "2026-09-21",
       "trailing_yield_pct": 6.446700725776674,
       "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-18T14:29:11+00:00"
+      "retrieved_at": "2026-12-18T17:51:15+00:00"
     },
     "VOO": {
       "history": [
@@ -1707,9 +1743,9 @@
       ],
       "last_distribution": 1.823,
       "date": "2026-09-28",
-      "trailing_yield_pct": 1.1238368810257315,
+      "trailing_yield_pct": 1.1091367541159478,
       "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-18T14:29:11+00:00"
+      "retrieved_at": "2026-12-18T17:51:16+00:00"
     },
     "NVDA": {
       "history": [
@@ -1732,9 +1768,9 @@
       ],
       "last_distribution": 0.25,
       "date": "2026-12-02",
-      "trailing_yield_pct": 0.5516440284054865,
+      "trailing_yield_pct": 0.546408815771337,
       "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-18T14:29:11+00:00"
+      "retrieved_at": "2026-12-18T17:51:16+00:00"
     },
     "KO": {
       "history": [
@@ -1757,9 +1793,9 @@
       ],
       "last_distribution": 0.53,
       "date": "2026-12-01",
-      "trailing_yield_pct": 2.2847289332392613,
+      "trailing_yield_pct": 2.2647152840004776,
       "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-18T14:29:11+00:00"
+      "retrieved_at": "2026-12-18T17:51:16+00:00"
     },
     "SGOV": {
       "history": [
@@ -1814,9 +1850,9 @@
       ],
       "last_distribution": 0.323,
       "date": "2026-12-01",
-      "trailing_yield_pct": 3.636905873197338,
+      "trailing_yield_pct": 3.64724071284193,
       "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-18T14:29:12+00:00"
+      "retrieved_at": "2026-12-18T17:51:16+00:00"
     },
     "VRIG": {
       "history": [
@@ -1871,9 +1907,9 @@
       ],
       "last_distribution": 0.094,
       "date": "2026-11-23",
-      "trailing_yield_pct": 4.4732643445037645,
+      "trailing_yield_pct": 4.472371654802647,
       "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-18T14:29:12+00:00"
+      "retrieved_at": "2026-12-18T17:51:17+00:00"
     },
     "FLRN": {
       "history": [
@@ -1928,9 +1964,9 @@
       ],
       "last_distribution": 0.112,
       "date": "2026-12-01",
-      "trailing_yield_pct": 4.229017566688354,
+      "trailing_yield_pct": 4.226955104111693,
       "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-18T14:29:12+00:00"
+      "retrieved_at": "2026-12-18T17:51:17+00:00"
     },
     "SPSB": {
       "history": [
@@ -1985,9 +2021,9 @@
       ],
       "last_distribution": 0.114,
       "date": "2026-12-01",
-      "trailing_yield_pct": 4.40162271805274,
+      "trailing_yield_pct": 4.39939193780679,
       "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-18T14:29:12+00:00"
+      "retrieved_at": "2026-12-18T17:51:17+00:00"
     },
     "IGLD": {
       "history": [
@@ -2042,9 +2078,9 @@
       ],
       "last_distribution": 0.106,
       "date": "2026-12-01",
-      "trailing_yield_pct": 25.701510659670802,
+      "trailing_yield_pct": 26.028723301877715,
       "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-18T14:29:12+00:00"
+      "retrieved_at": "2026-12-18T17:51:17+00:00"
     },
     "QQQM": {
       "history": [
@@ -2067,9 +2103,9 @@
       ],
       "last_distribution": 0.313,
       "date": "2026-09-21",
-      "trailing_yield_pct": 0.478824050048378,
+      "trailing_yield_pct": 0.47361962615237885,
       "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-18T14:29:12+00:00"
+      "retrieved_at": "2026-12-18T17:51:18+00:00"
     },
     "AAPL": {
       "history": [
@@ -2092,9 +2128,9 @@
       ],
       "last_distribution": 0.27,
       "date": "2026-11-12",
-      "trailing_yield_pct": 0.3254950762618385,
+      "trailing_yield_pct": 0.3173661631445855,
       "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-18T14:29:13+00:00"
+      "retrieved_at": "2026-12-18T17:51:18+00:00"
     },
     "DIS": {
       "history": [
@@ -2109,9 +2145,9 @@
       ],
       "last_distribution": 1.0,
       "date": "2026-12-16",
-      "trailing_yield_pct": 1.3848223142006255,
+      "trailing_yield_pct": 1.3558009224668044,
       "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-18T14:29:13+00:00"
+      "retrieved_at": "2026-12-18T17:51:18+00:00"
     },
     "COKE": {
       "history": [
@@ -2134,9 +2170,9 @@
       ],
       "last_distribution": 0.25,
       "date": "2026-10-23",
-      "trailing_yield_pct": 0.46851573773879557,
+      "trailing_yield_pct": 0.4480688374248672,
       "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-18T14:29:13+00:00"
+      "retrieved_at": "2026-12-18T17:51:18+00:00"
     },
     "MCD": {
       "history": [
@@ -2159,9 +2195,9 @@
       ],
       "last_distribution": 1.93,
       "date": "2026-12-01",
-      "trailing_yield_pct": 2.6852117376876503,
+      "trailing_yield_pct": 2.6543199155588377,
       "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-18T14:29:13+00:00"
+      "retrieved_at": "2026-12-18T17:51:19+00:00"
     },
     "NKE": {
       "history": [
@@ -2184,9 +2220,9 @@
       ],
       "last_distribution": 0.41,
       "date": "2026-12-01",
-      "trailing_yield_pct": 4.822111427351451,
+      "trailing_yield_pct": 5.030814042768913,
       "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-18T14:29:13+00:00"
+      "retrieved_at": "2026-12-18T17:51:19+00:00"
     },
     "LOGI": {
       "history": [
@@ -2197,9 +2233,9 @@
       ],
       "last_distribution": 1.654,
       "date": "2026-09-21",
-      "trailing_yield_pct": 1.7573310107098061,
+      "trailing_yield_pct": 1.7061220279539946,
       "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-18T14:29:13+00:00"
+      "retrieved_at": "2026-12-18T17:51:19+00:00"
     },
     "PAAA": {
       "history": [
@@ -2254,9 +2290,9 @@
       ],
       "last_distribution": 0.208,
       "date": "2026-11-30",
-      "trailing_yield_pct": 4.62570484153218,
+      "trailing_yield_pct": 4.644216872394997,
       "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-18T14:29:12+00:00"
+      "retrieved_at": "2026-12-18T17:51:16+00:00"
     },
     "SPHY": {
       "history": [
@@ -2311,9 +2347,9 @@
       ],
       "last_distribution": 0.142,
       "date": "2026-12-01",
-      "trailing_yield_pct": 7.5247971145175825,
+      "trailing_yield_pct": 7.506183606647915,
       "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-18T14:29:12+00:00"
+      "retrieved_at": "2026-12-18T17:51:16+00:00"
     },
     "O": {
       "history": [
@@ -2368,9 +2404,9 @@
       ],
       "last_distribution": 0.274,
       "date": "2026-11-30",
-      "trailing_yield_pct": 5.551006577123959,
+      "trailing_yield_pct": 5.552901213409597,
       "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-18T14:29:12+00:00"
+      "retrieved_at": "2026-12-18T17:51:17+00:00"
     },
     "9917": {
       "history": [
@@ -2383,7 +2419,7 @@
       "date": "2026-06-24",
       "trailing_yield_pct": 5.145564928909952,
       "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-18T14:29:12+00:00"
+      "retrieved_at": "2026-12-18T17:51:17+00:00"
     },
     "2891": {
       "history": [
@@ -2396,7 +2432,7 @@
       "date": "2026-07-13",
       "trailing_yield_pct": 4.735301226047372,
       "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-18T14:29:11+00:00"
+      "retrieved_at": "2026-12-18T17:51:14+00:00"
     },
     "2412": {
       "history": [
@@ -2409,7 +2445,7 @@
       "date": "2026-07-09",
       "trailing_yield_pct": 3.0144927536231885,
       "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-18T14:29:11+00:00"
+      "retrieved_at": "2026-12-18T17:51:15+00:00"
     },
     "SCHD": {
       "history": [
@@ -2432,9 +2468,9 @@
       ],
       "last_distribution": 0.28,
       "date": "2026-12-09",
-      "trailing_yield_pct": 3.137429597430383,
+      "trailing_yield_pct": 3.087483479261473,
       "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-18T14:29:11+00:00"
+      "retrieved_at": "2026-12-18T17:51:15+00:00"
     },
     "USMV": {
       "history": [
@@ -2457,9 +2493,9 @@
       ],
       "last_distribution": 0.402,
       "date": "2026-12-15",
-      "trailing_yield_pct": 1.4201538426092235,
+      "trailing_yield_pct": 1.4015375655582256,
       "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-18T14:29:11+00:00"
+      "retrieved_at": "2026-12-18T17:51:15+00:00"
     }
   },
   "indices": {
@@ -2512,8 +2548,8 @@
       "change_pct": 0.4446
     },
     "SP500": {
-      "value": 7196.600098,
-      "date": "2026-12-17",
+      "value": 7291.890137,
+      "date": "2026-12-18",
       "source": "Yahoo Finance daily bar (latest, may be intraday)",
       "session_closes": [
         {
@@ -2557,11 +2593,11 @@
           "source": "Yahoo Finance completed daily bar"
         }
       ],
-      "change_pct": 3.1907
+      "change_pct": 1.3241
     },
     "NASDAQ": {
-      "value": 24420.179688,
-      "date": "2026-12-17",
+      "value": 24753.964844,
+      "date": "2026-12-18",
       "source": "Yahoo Finance daily bar (latest, may be intraday)",
       "session_closes": [
         {
@@ -2605,11 +2641,11 @@
           "source": "Yahoo Finance completed daily bar"
         }
       ],
-      "change_pct": 4.1439
+      "change_pct": 1.3668
     },
     "SOX": {
-      "value": 10180.030273,
-      "date": "2026-12-17",
+      "value": 10141.061523,
+      "date": "2026-12-18",
       "source": "Yahoo Finance daily bar (latest, may be intraday)",
       "session_closes": [
         {
@@ -2653,11 +2689,11 @@
           "source": "Yahoo Finance completed daily bar"
         }
       ],
-      "change_pct": 8.6457
+      "change_pct": -0.3828
     },
     "DJI": {
-      "value": 48973.789062,
-      "date": "2026-12-17",
+      "value": 49652.460938,
+      "date": "2026-12-18",
       "source": "Yahoo Finance daily bar (latest, may be intraday)",
       "session_closes": [
         {
@@ -2701,8 +2737,2486 @@
           "source": "Yahoo Finance completed daily bar"
         }
       ],
-      "change_pct": 2.2067
+      "change_pct": 1.3859
     }
+  },
+  "radar": {
+    "TW": {
+      "date": "2026-12-18",
+      "index": {
+        "value": 38437.38,
+        "change": 0.44,
+        "date": "2026-12-18"
+      },
+      "sectors": [
+        {
+          "name": "水泥窯製",
+          "change": -1.4
+        },
+        {
+          "name": "塑膠化工",
+          "change": -3.38
+        },
+        {
+          "name": "機電",
+          "change": 0.73
+        },
+        {
+          "name": "水泥",
+          "change": 1.77
+        },
+        {
+          "name": "食品",
+          "change": 0.95
+        },
+        {
+          "name": "塑膠",
+          "change": -5.71
+        },
+        {
+          "name": "紡織纖維",
+          "change": 0.8
+        },
+        {
+          "name": "電機機械",
+          "change": 4.02
+        },
+        {
+          "name": "電器電纜",
+          "change": -0.11
+        },
+        {
+          "name": "化學生技醫療",
+          "change": -0.08
+        },
+        {
+          "name": "化學",
+          "change": -0.04
+        },
+        {
+          "name": "生技醫療",
+          "change": -0.1
+        },
+        {
+          "name": "玻璃陶瓷",
+          "change": -7.01
+        },
+        {
+          "name": "造紙",
+          "change": 0.57
+        },
+        {
+          "name": "鋼鐵",
+          "change": 0.95
+        },
+        {
+          "name": "橡膠",
+          "change": -0.2
+        },
+        {
+          "name": "汽車",
+          "change": 0.79
+        },
+        {
+          "name": "電子工業",
+          "change": 0.68
+        },
+        {
+          "name": "半導體",
+          "change": 0.98
+        },
+        {
+          "name": "電腦及週邊設備",
+          "change": 2.08
+        },
+        {
+          "name": "光電",
+          "change": -2.59
+        },
+        {
+          "name": "通信網路",
+          "change": 0.47
+        },
+        {
+          "name": "電子零組件",
+          "change": -2.03
+        },
+        {
+          "name": "電子通路",
+          "change": 1.12
+        },
+        {
+          "name": "資訊服務",
+          "change": -0.32
+        },
+        {
+          "name": "其他電子",
+          "change": 1.77
+        },
+        {
+          "name": "建材營造",
+          "change": 2.5
+        },
+        {
+          "name": "航運",
+          "change": -0.4
+        },
+        {
+          "name": "觀光餐旅",
+          "change": 0.64
+        },
+        {
+          "name": "金融保險",
+          "change": -0.59
+        },
+        {
+          "name": "貿易百貨",
+          "change": 0.47
+        },
+        {
+          "name": "油電燃氣",
+          "change": -2.3
+        },
+        {
+          "name": "綠能環保",
+          "change": 0.27
+        },
+        {
+          "name": "數位雲端",
+          "change": 1.68
+        },
+        {
+          "name": "運動休閒",
+          "change": 2.52
+        },
+        {
+          "name": "居家生活",
+          "change": 1.32
+        },
+        {
+          "name": "其他",
+          "change": 1.06
+        }
+      ],
+      "source": "來源：臺灣證券交易所盤後行情、三大法人買賣超與上市公司產業分類。不含上櫃市場。",
+      "breadth": {
+        "up": 600,
+        "down": 411
+      },
+      "flows": {
+        "1": {
+          "label": "三大法人淨買賣估算：淨股數 × 當日成交均價（涵蓋 1078 檔上市股票）",
+          "start": "2026-12-18",
+          "end": "2026-12-18",
+          "rows": [
+            {
+              "name": "其他電子",
+              "value": 5587974929.13
+            },
+            {
+              "name": "通信網路",
+              "value": 6387173194.97
+            },
+            {
+              "name": "鋼鐵",
+              "value": 203600312.68
+            },
+            {
+              "name": "電腦及週邊設備",
+              "value": 6883361317.23
+            },
+            {
+              "name": "金融保險",
+              "value": -4183097737.01
+            },
+            {
+              "name": "水泥",
+              "value": 196957450.32
+            },
+            {
+              "name": "電子通路",
+              "value": 1188985353.9
+            },
+            {
+              "name": "紡織纖維",
+              "value": 328957697.41
+            },
+            {
+              "name": "半導體",
+              "value": 11319482373.49
+            },
+            {
+              "name": "生技醫療",
+              "value": 400476328.5
+            },
+            {
+              "name": "光電",
+              "value": -1818469154.45
+            },
+            {
+              "name": "塑膠",
+              "value": -2643501324.24
+            },
+            {
+              "name": "電機機械",
+              "value": 1307869508.64
+            },
+            {
+              "name": "航運",
+              "value": 339711183.31
+            },
+            {
+              "name": "建材營造",
+              "value": -195420743.71
+            },
+            {
+              "name": "資訊服務",
+              "value": 370935293.18
+            },
+            {
+              "name": "其他",
+              "value": 288070052.61
+            },
+            {
+              "name": "油電燃氣",
+              "value": 117167975.45
+            },
+            {
+              "name": "電子零組件",
+              "value": -2434331601.36
+            },
+            {
+              "name": "數位雲端",
+              "value": 66826352.42
+            },
+            {
+              "name": "化學",
+              "value": 56403907.71
+            },
+            {
+              "name": "食品",
+              "value": 89140743.17
+            },
+            {
+              "name": "運動休閒",
+              "value": 189895094.74
+            },
+            {
+              "name": "貿易百貨",
+              "value": -64006306.6
+            },
+            {
+              "name": "汽車",
+              "value": 59067221.64
+            },
+            {
+              "name": "電器電纜",
+              "value": -13476037.17
+            },
+            {
+              "name": "綠能環保",
+              "value": -88322097.01
+            },
+            {
+              "name": "造紙",
+              "value": -9963685.75
+            },
+            {
+              "name": "玻璃陶瓷",
+              "value": -1406822323.01
+            },
+            {
+              "name": "居家生活",
+              "value": 21923630.64
+            },
+            {
+              "name": "橡膠",
+              "value": -31775752.13
+            },
+            {
+              "name": "觀光餐旅",
+              "value": 9912365.23
+            }
+          ]
+        },
+        "5": {
+          "label": "三大法人淨買賣估算：逐日淨股數 × 當日成交均價（上市股票）",
+          "start": "2026-12-14",
+          "end": "2026-12-18",
+          "rows": [
+            {
+              "name": "光電",
+              "value": 1954062945.89
+            },
+            {
+              "name": "其他",
+              "value": 35453759.79
+            },
+            {
+              "name": "其他電子",
+              "value": 12732815748.27
+            },
+            {
+              "name": "化學",
+              "value": 396410729.62
+            },
+            {
+              "name": "半導體",
+              "value": 27060232765.38
+            },
+            {
+              "name": "塑膠",
+              "value": -4012856233.51
+            },
+            {
+              "name": "居家生活",
+              "value": -86374337.01
+            },
+            {
+              "name": "建材營造",
+              "value": 325474969.68
+            },
+            {
+              "name": "數位雲端",
+              "value": 343706561.18
+            },
+            {
+              "name": "橡膠",
+              "value": -93038444.82
+            },
+            {
+              "name": "水泥",
+              "value": -294848463.1
+            },
+            {
+              "name": "汽車",
+              "value": 466247666.7
+            },
+            {
+              "name": "油電燃氣",
+              "value": 532694163.38
+            },
+            {
+              "name": "玻璃陶瓷",
+              "value": -3648682460.81
+            },
+            {
+              "name": "生技醫療",
+              "value": 2342604415.45
+            },
+            {
+              "name": "紡織纖維",
+              "value": 656487045.74
+            },
+            {
+              "name": "綠能環保",
+              "value": 130890877.6
+            },
+            {
+              "name": "航運",
+              "value": -156725689.71
+            },
+            {
+              "name": "觀光餐旅",
+              "value": -102834438.5
+            },
+            {
+              "name": "貿易百貨",
+              "value": -469278819.69
+            },
+            {
+              "name": "資訊服務",
+              "value": 521104928.84
+            },
+            {
+              "name": "通信網路",
+              "value": 14496108250.7
+            },
+            {
+              "name": "造紙",
+              "value": -63109994.42
+            },
+            {
+              "name": "運動休閒",
+              "value": 91186830.92
+            },
+            {
+              "name": "金融保險",
+              "value": -7564621510.04
+            },
+            {
+              "name": "鋼鐵",
+              "value": 70216045.09
+            },
+            {
+              "name": "電器電纜",
+              "value": -182869794.31
+            },
+            {
+              "name": "電子通路",
+              "value": 1515578722.08
+            },
+            {
+              "name": "電子零組件",
+              "value": -380938541.59
+            },
+            {
+              "name": "電機機械",
+              "value": 2838431115.63
+            },
+            {
+              "name": "電腦及週邊設備",
+              "value": 16550277533.52
+            },
+            {
+              "name": "食品",
+              "value": -39460684.46
+            }
+          ]
+        },
+        "10": {
+          "label": "三大法人淨買賣估算：逐日淨股數 × 當日成交均價（上市股票）",
+          "start": "2026-12-07",
+          "end": "2026-12-18",
+          "rows": [
+            {
+              "name": "光電",
+              "value": 1783396181.79
+            },
+            {
+              "name": "其他",
+              "value": -46222777.29
+            },
+            {
+              "name": "其他電子",
+              "value": 10254616246.38
+            },
+            {
+              "name": "化學",
+              "value": 333650508.54
+            },
+            {
+              "name": "半導體",
+              "value": -57547232285.13
+            },
+            {
+              "name": "塑膠",
+              "value": -10300724526.74
+            },
+            {
+              "name": "居家生活",
+              "value": -9199452.05
+            },
+            {
+              "name": "建材營造",
+              "value": 1541258003.06
+            },
+            {
+              "name": "數位雲端",
+              "value": -152682319.4
+            },
+            {
+              "name": "橡膠",
+              "value": -103103435.6
+            },
+            {
+              "name": "水泥",
+              "value": -929903014.43
+            },
+            {
+              "name": "汽車",
+              "value": 1025602666.45
+            },
+            {
+              "name": "油電燃氣",
+              "value": 315070742.51
+            },
+            {
+              "name": "玻璃陶瓷",
+              "value": -5613938520.59
+            },
+            {
+              "name": "生技醫療",
+              "value": 4204026710.36
+            },
+            {
+              "name": "紡織纖維",
+              "value": 753388128.09
+            },
+            {
+              "name": "綠能環保",
+              "value": 131341499.32
+            },
+            {
+              "name": "航運",
+              "value": -1581754943.43
+            },
+            {
+              "name": "觀光餐旅",
+              "value": -88669008.75
+            },
+            {
+              "name": "貿易百貨",
+              "value": -346994362.2
+            },
+            {
+              "name": "資訊服務",
+              "value": 132206424.36
+            },
+            {
+              "name": "通信網路",
+              "value": 20350184221.61
+            },
+            {
+              "name": "造紙",
+              "value": -151140190.19
+            },
+            {
+              "name": "運動休閒",
+              "value": 259924448.8
+            },
+            {
+              "name": "金融保險",
+              "value": -11425325563.93
+            },
+            {
+              "name": "鋼鐵",
+              "value": 113799535.98
+            },
+            {
+              "name": "電器電纜",
+              "value": -608365948.09
+            },
+            {
+              "name": "電子通路",
+              "value": 1660101332.23
+            },
+            {
+              "name": "電子零組件",
+              "value": -15461694935.17
+            },
+            {
+              "name": "電機機械",
+              "value": 2234032507.27
+            },
+            {
+              "name": "電腦及週邊設備",
+              "value": 21145309529.55
+            },
+            {
+              "name": "食品",
+              "value": 938111428.74
+            }
+          ]
+        }
+      },
+      "retrieved_at": "2026-12-18T17:51:19+00:00",
+      "flow_sessions": {
+        "2026-12-07": {
+          "半導體": -9561514937.5,
+          "電子零組件": 2910073863.85,
+          "通信網路": 3064823221.4,
+          "金融保險": -1258192716.17,
+          "光電": 1688798193.98,
+          "航運": -109419572.38,
+          "電腦及週邊設備": 4249387681.51,
+          "油電燃氣": 193197953.53,
+          "食品": 98726655.9,
+          "電子通路": 222197560.05,
+          "化學": 31424420.36,
+          "其他": -382960457.12,
+          "塑膠": -1654306616.29,
+          "鋼鐵": 49120185.98,
+          "建材營造": 148353710.37,
+          "橡膠": -19115131.29,
+          "電機機械": 204492799.09,
+          "其他電子": -455882548.07,
+          "資訊服務": -384511907.4,
+          "貿易百貨": 30538273.86,
+          "汽車": -30175505.99,
+          "綠能環保": -26730259.69,
+          "運動休閒": -2369069.23,
+          "生技醫療": -454157199.88,
+          "紡織纖維": -42957293.34,
+          "數位雲端": -424570637.66,
+          "玻璃陶瓷": -1172453676.86,
+          "觀光餐旅": 22517220.16,
+          "電器電纜": -134496395.85,
+          "居家生活": 25933918.17,
+          "水泥": -43621846.32,
+          "造紙": -27310120.94
+        },
+        "2026-12-08": {
+          "光電": 876699180.08,
+          "通信網路": 1855515477.51,
+          "金融保險": 170344705.47,
+          "半導體": -24956658488.82,
+          "電腦及週邊設備": 1935722932.87,
+          "其他電子": 1193049435.25,
+          "其他": 168255744.94,
+          "鋼鐵": 56659297.72,
+          "航運": -506052833.57,
+          "食品": 262063308.18,
+          "塑膠": -666341471.0,
+          "汽車": 305957742.27,
+          "電器電纜": 64708390.78,
+          "電機機械": 161510472.76,
+          "建材營造": 340050383.89,
+          "電子通路": 58620546.86,
+          "紡織纖維": 684321329.04,
+          "化學": 137496756.49,
+          "橡膠": 37715932.29,
+          "資訊服務": 156880441.82,
+          "電子零組件": -5711565839.63,
+          "生技醫療": 1155970608.75,
+          "運動休閒": 37344529.04,
+          "居家生活": 61790232.49,
+          "綠能環保": 19944713.16,
+          "造紙": 4678246.49,
+          "油電燃氣": 25475243.44,
+          "貿易百貨": 18802919.93,
+          "玻璃陶瓷": -722316850.99,
+          "水泥": -87921268.39,
+          "數位雲端": 45498159.96,
+          "觀光餐旅": 11015087.36
+        },
+        "2026-12-09": {
+          "塑膠": 968225163.26,
+          "鋼鐵": -51879301.85,
+          "金融保險": -767625762.0,
+          "通信網路": -102902647.04,
+          "電子零組件": -2957338917.55,
+          "運動休閒": 99759623.05,
+          "食品": 25001851.6,
+          "其他電子": -580684775.19,
+          "航運": -215065305.28,
+          "其他": 76792660.0,
+          "電腦及週邊設備": -2024452009.39,
+          "建材營造": 225647866.6,
+          "光電": -1093143291.51,
+          "電機機械": -87981697.77,
+          "半導體": -19453786535.3,
+          "汽車": -85136854.77,
+          "資訊服務": -441038335.09,
+          "生技醫療": -517218392.86,
+          "化學": -87674201.15,
+          "橡膠": -25541366.65,
+          "居家生活": 8932748.09,
+          "電器電纜": -81207048.45,
+          "貿易百貨": 4348917.79,
+          "綠能環保": -34963623.04,
+          "紡織纖維": -399756572.91,
+          "造紙": -10405894.39,
+          "水泥": -140590259.32,
+          "電子通路": -269559235.81,
+          "玻璃陶瓷": -522310856.52,
+          "觀光餐旅": -2704071.54,
+          "數位雲端": -208911493.3,
+          "油電燃氣": -230622986.91
+        },
+        "2026-12-10": {
+          "航運": 28297182.15,
+          "光電": 48907004.16,
+          "半導體": -3479478967.78,
+          "玻璃陶瓷": 712908195.32,
+          "金融保險": -24810205.25,
+          "鋼鐵": 139199865.58,
+          "電腦及週邊設備": -735358329.85,
+          "紡織纖維": 162993692.89,
+          "通信網路": 852611743.26,
+          "電子零組件": -2920586413.08,
+          "運動休閒": 153341334.42,
+          "電子通路": 371729955.25,
+          "食品": 339992987.64,
+          "其他": 216802006.48,
+          "油電燃氣": 192650501.9,
+          "水泥": 51934830.17,
+          "建材營造": 445401852.83,
+          "其他電子": -1061192572.59,
+          "電機機械": 304731768.1,
+          "化學": 170702556.15,
+          "塑膠": -732292746.01,
+          "生技醫療": 1687784825.91,
+          "資訊服務": 307217561.81,
+          "綠能環保": 64288429.74,
+          "橡膠": 27678490.29,
+          "貿易百貨": 167821828.58,
+          "汽車": 251572054.39,
+          "電器電纜": 22095221.95,
+          "造紙": -15940597.03,
+          "觀光餐旅": 21695911.78,
+          "數位雲端": -46495640.98,
+          "居家生活": -23078269.8
+        },
+        "2026-12-11": {
+          "電子零組件": -6401339087.17,
+          "半導體": -27156026121.11,
+          "航運": -622788724.64,
+          "金融保險": -1980420075.94,
+          "其他": -160566491.38,
+          "食品": 251787309.88,
+          "其他電子": -1573489041.29,
+          "電腦及週邊設備": 1169731720.89,
+          "通信網路": 184028175.78,
+          "橡膠": -30802915.42,
+          "建材營造": 56329219.69,
+          "綠能環保": -22088638.45,
+          "油電燃氣": -398324132.83,
+          "電子通路": -238466216.2,
+          "資訊服務": -27446265.62,
+          "生技醫療": -10957547.01,
+          "數位雲端": 138090731.4,
+          "鋼鐵": -149516556.54,
+          "紡織纖維": -307700073.33,
+          "光電": -1691927850.81,
+          "汽車": 117137563.85,
+          "居家生活": 3596256.01,
+          "電器電纜": -296596322.21,
+          "貿易百貨": -99227482.67,
+          "運動休閒": -119338799.4,
+          "電機機械": -1187151950.54,
+          "塑膠": -4203152623.19,
+          "觀光餐旅": -38358718.01,
+          "化學": -314709752.93,
+          "水泥": -414856007.47,
+          "玻璃陶瓷": -261082870.73,
+          "造紙": -39051829.9
+        },
+        "2026-12-14": {
+          "航運": 105301613.6,
+          "半導體": 14337244280.04,
+          "光電": 1620050384.66,
+          "其他電子": 2928564934.63,
+          "電腦及週邊設備": 3275163935.17,
+          "金融保險": -412851608.11,
+          "電子零組件": 6492280019.1,
+          "油電燃氣": 262646185.19,
+          "水泥": 44115008.33,
+          "通信網路": 2163386859.07,
+          "橡膠": 61515515.51,
+          "建材營造": 82082400.5,
+          "其他": 189557768.35,
+          "運動休閒": 52562148.16,
+          "資訊服務": 62964209.55,
+          "化學": 4144637.82,
+          "汽車": 120813260.09,
+          "塑膠": -1588688795.14,
+          "電機機械": 612480910.43,
+          "食品": 38010441.31,
+          "紡織纖維": -17101763.68,
+          "電子通路": -83266407.14,
+          "貿易百貨": 25938690.75,
+          "鋼鐵": -186085192.3,
+          "數位雲端": -183955233.89,
+          "生技醫療": -554183432.98,
+          "造紙": -6916973.24,
+          "綠能環保": 23198824.5,
+          "電器電纜": -81432914.83,
+          "居家生活": -46994303.13,
+          "觀光餐旅": -15061818.72,
+          "玻璃陶瓷": -1430579613.52
+        },
+        "2026-12-15": {
+          "通信網路": 1799271561.93,
+          "金融保險": -977217749.08,
+          "半導體": -16328422442.56,
+          "塑膠": 478586435.2,
+          "光電": 818013959.63,
+          "電子零組件": 2573654564.0,
+          "資訊服務": -237749098.17,
+          "電腦及週邊設備": 251444608.11,
+          "建材營造": 73659092.27,
+          "化學": 99725535.04,
+          "其他電子": 824391394.31,
+          "航運": -1276777172.6,
+          "電機機械": -73666491.03,
+          "其他": 49226347.14,
+          "食品": 56473270.31,
+          "汽車": -89833782.83,
+          "電子通路": -72611415.87,
+          "數位雲端": 127561234.55,
+          "造紙": -7738988.69,
+          "油電燃氣": -80135213.29,
+          "生技醫療": 353979568.28,
+          "鋼鐵": -224898756.75,
+          "橡膠": -46748763.06,
+          "貿易百貨": -11464935.39,
+          "運動休閒": -137184567.05,
+          "綠能環保": 34728880.53,
+          "電器電纜": -121643417.93,
+          "居家生活": -69130224.4,
+          "紡織纖維": -190351941.93,
+          "觀光餐旅": -31279440.29,
+          "玻璃陶瓷": -1078066873.42,
+          "水泥": -148950841.66
+        },
+        "2026-12-16": {
+          "光電": 1730362697.3,
+          "半導體": 7912218364.69,
+          "金融保險": 596946380.89,
+          "玻璃陶瓷": 397806127.0,
+          "其他電子": 2484605216.24,
+          "電腦及週邊設備": 4254939772.48,
+          "航運": -899243924.52,
+          "生技醫療": 674504865.65,
+          "通信網路": 1436007753.14,
+          "電子零組件": -644316304.86,
+          "綠能環保": 115782139.54,
+          "建材營造": 210065908.28,
+          "電機機械": -54817780.33,
+          "電子通路": 254442831.93,
+          "化學": 199519475.43,
+          "資訊服務": 190805241.27,
+          "食品": 32329418.12,
+          "紡織纖維": 260401988.0,
+          "油電燃氣": -77053180.07,
+          "塑膠": -63697047.22,
+          "汽車": 154110418.94,
+          "其他": -507192753.14,
+          "水泥": -130003526.9,
+          "鋼鐵": -45650734.88,
+          "造紙": -12837741.88,
+          "運動休閒": -123557141.85,
+          "電器電纜": -4082728.77,
+          "數位雲端": -56225526.36,
+          "橡膠": -5880498.18,
+          "居家生活": 4775270.77,
+          "觀光餐旅": -45133234.21,
+          "貿易百貨": -157651076.74
+        },
+        "2026-12-17": {
+          "半導體": 9819710189.72,
+          "航運": 1574282610.5,
+          "鋼鐵": 323250416.34,
+          "其他電子": 907279273.96,
+          "金融保險": -2588400796.73,
+          "電腦及週邊設備": 1885367900.53,
+          "通信網路": 2710268881.59,
+          "油電燃氣": 310068396.1,
+          "生技醫療": 1467827086.0,
+          "光電": -395894941.25,
+          "電機機械": 1046564967.92,
+          "建材營造": 155088312.34,
+          "電子通路": 228028359.26,
+          "綠能環保": 45503130.04,
+          "紡織纖維": 274581065.94,
+          "電器電纜": 37765304.39,
+          "運動休閒": 109471296.92,
+          "塑膠": -195555502.11,
+          "其他": 15792344.83,
+          "電子零組件": -6368225218.47,
+          "化學": 36617173.62,
+          "汽車": 222090548.86,
+          "資訊服務": 134149283.01,
+          "數位雲端": 389499734.46,
+          "食品": -255414557.37,
+          "玻璃陶瓷": -131019777.86,
+          "居家生活": 3051289.11,
+          "貿易百貨": -262095191.71,
+          "觀光餐旅": -21272310.51,
+          "造紙": -25652604.86,
+          "橡膠": -70148946.96,
+          "水泥": -256966553.19
+        },
+        "2026-12-18": {
+          "其他電子": 5587974929.13,
+          "通信網路": 6387173194.97,
+          "鋼鐵": 203600312.68,
+          "電腦及週邊設備": 6883361317.23,
+          "金融保險": -4183097737.01,
+          "水泥": 196957450.32,
+          "電子通路": 1188985353.9,
+          "紡織纖維": 328957697.41,
+          "半導體": 11319482373.49,
+          "生技醫療": 400476328.5,
+          "光電": -1818469154.45,
+          "塑膠": -2643501324.24,
+          "電機機械": 1307869508.64,
+          "航運": 339711183.31,
+          "建材營造": -195420743.71,
+          "資訊服務": 370935293.18,
+          "其他": 288070052.61,
+          "油電燃氣": 117167975.45,
+          "電子零組件": -2434331601.36,
+          "數位雲端": 66826352.42,
+          "化學": 56403907.71,
+          "食品": 89140743.17,
+          "運動休閒": 189895094.74,
+          "貿易百貨": -64006306.6,
+          "汽車": 59067221.64,
+          "電器電纜": -13476037.17,
+          "綠能環保": -88322097.01,
+          "造紙": -9963685.75,
+          "玻璃陶瓷": -1406822323.01,
+          "居家生活": 21923630.64,
+          "橡膠": -31775752.13,
+          "觀光餐旅": 9912365.23
+        }
+      },
+      "official_sessions": [
+        "2026-12-07",
+        "2026-12-08",
+        "2026-12-09",
+        "2026-12-10",
+        "2026-12-11",
+        "2026-12-14",
+        "2026-12-15",
+        "2026-12-16",
+        "2026-12-17",
+        "2026-12-18"
+      ]
+    },
+    "US": {
+      "date": "2026-12-17",
+      "sectors": [
+        {
+          "name": "原物料 · XLB",
+          "change": 1.0799250901409874
+        },
+        {
+          "name": "通訊服務 · XLC",
+          "change": 2.122080805269344
+        },
+        {
+          "name": "能源 · XLE",
+          "change": 2.5880820137369476
+        },
+        {
+          "name": "金融 · XLF",
+          "change": 1.9833574969502221
+        },
+        {
+          "name": "工業 · XLI",
+          "change": 2.1462759644411467
+        },
+        {
+          "name": "科技 · XLK",
+          "change": 5.611340379926166
+        },
+        {
+          "name": "必需消費 · XLP",
+          "change": 0.3412263198150134
+        },
+        {
+          "name": "不動產 · XLRE",
+          "change": 1.04627604368841
+        },
+        {
+          "name": "公用事業 · XLU",
+          "change": 1.7578848481703213
+        },
+        {
+          "name": "醫療保健 · XLV",
+          "change": 0.7069708731499258
+        },
+        {
+          "name": "非必需消費 · XLY",
+          "change": 1.7379315559248543
+        }
+      ],
+      "flows": {
+        "1": {
+          "label": "代表 ETF 推估淨申贖：每日發行股數增減 × 當日淨值",
+          "start": "2026-12-17",
+          "end": "2026-12-17",
+          "rows": [
+            {
+              "name": "原物料 · XLB",
+              "value": 65421949.05
+            },
+            {
+              "name": "通訊服務 · XLC",
+              "value": -16667962.8
+            },
+            {
+              "name": "能源 · XLE",
+              "value": -5870642.9
+            },
+            {
+              "name": "金融 · XLF",
+              "value": -165387518.8
+            },
+            {
+              "name": "工業 · XLI",
+              "value": -139060783.7
+            },
+            {
+              "name": "科技 · XLK",
+              "value": -74436871.5
+            },
+            {
+              "name": "必需消費 · XLP",
+              "value": -88015581.0
+            },
+            {
+              "name": "不動產 · XLRE",
+              "value": 4421394.9
+            },
+            {
+              "name": "公用事業 · XLU",
+              "value": -55517841.6
+            },
+            {
+              "name": "醫療保健 · XLV",
+              "value": -97768688.6
+            },
+            {
+              "name": "非必需消費 · XLY",
+              "value": -69205756.2
+            }
+          ]
+        },
+        "5": {
+          "label": "代表 ETF 推估淨申贖：每日發行股數增減 × 當日淨值",
+          "start": "2026-12-11",
+          "end": "2026-12-17",
+          "rows": [
+            {
+              "name": "原物料 · XLB",
+              "value": -8633690.85
+            },
+            {
+              "name": "通訊服務 · XLC",
+              "value": -347623819.05
+            },
+            {
+              "name": "能源 · XLE",
+              "value": -958119176.7
+            },
+            {
+              "name": "金融 · XLF",
+              "value": -504451537.55
+            },
+            {
+              "name": "工業 · XLI",
+              "value": -318427169.4
+            },
+            {
+              "name": "科技 · XLK",
+              "value": -549930923.9
+            },
+            {
+              "name": "必需消費 · XLP",
+              "value": -490813206.55
+            },
+            {
+              "name": "不動產 · XLRE",
+              "value": -19168975.45
+            },
+            {
+              "name": "公用事業 · XLU",
+              "value": -219281265.0
+            },
+            {
+              "name": "醫療保健 · XLV",
+              "value": -108528678.3
+            },
+            {
+              "name": "非必需消費 · XLY",
+              "value": -400205825.45
+            }
+          ]
+        },
+        "10": {
+          "label": "代表 ETF 推估淨申贖：每日發行股數增減 × 當日淨值",
+          "start": "2026-12-04",
+          "end": "2026-12-17",
+          "rows": [
+            {
+              "name": "原物料 · XLB",
+              "value": -8562859.35
+            },
+            {
+              "name": "通訊服務 · XLC",
+              "value": -250417232.65
+            },
+            {
+              "name": "能源 · XLE",
+              "value": -582942256.45
+            },
+            {
+              "name": "金融 · XLF",
+              "value": -1318169251.2
+            },
+            {
+              "name": "工業 · XLI",
+              "value": -608412407.65
+            },
+            {
+              "name": "科技 · XLK",
+              "value": 78408532.4
+            },
+            {
+              "name": "必需消費 · XLP",
+              "value": -444279416.85
+            },
+            {
+              "name": "不動產 · XLRE",
+              "value": 40357024.85
+            },
+            {
+              "name": "公用事業 · XLU",
+              "value": -218264284.0
+            },
+            {
+              "name": "醫療保健 · XLV",
+              "value": -505985721.2
+            },
+            {
+              "name": "非必需消費 · XLY",
+              "value": -1224230900.9
+            }
+          ]
+        }
+      },
+      "source": "來源：State Street 每日 ETF 淨值與發行股數、Cboe VIX。板塊資金流為代表 ETF 申贖估計，非全市場資金流。",
+      "index": {
+        "date": "2026-12-17",
+        "value": 7196.600098,
+        "change": 3.1906719956076746
+      },
+      "vix": {
+        "date": "2026-12-17",
+        "value": 20.38
+      },
+      "retrieved_at": "2026-12-18T17:51:19+00:00"
+    }
+  },
+  "dividend_notices": {
+    "events": [
+      {
+        "id": "00400A:2026-10-08",
+        "ticker": "00400A",
+        "name": "主動國泰動能高息",
+        "ex": "2026-10-08",
+        "pay": "2026-11-05",
+        "per_unit": 0.12,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00401A:2026-10-15",
+        "ticker": "00401A",
+        "name": "主動摩根台灣鑫收",
+        "ex": "2026-10-15",
+        "pay": "2026-11-05",
+        "per_unit": 0.131,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00851:2026-10-16",
+        "ticker": "00851",
+        "name": "台新全球AI",
+        "ex": "2026-10-16",
+        "pay": "2026-11-06",
+        "per_unit": 2.5,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00904:2026-10-16",
+        "ticker": "00904",
+        "name": "台新臺灣半導體30",
+        "ex": "2026-10-16",
+        "pay": "2026-11-06",
+        "per_unit": 2.2,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00936:2026-10-16",
+        "ticker": "00936",
+        "name": "台新永續高息中小",
+        "ex": "2026-10-16",
+        "pay": "2026-11-06",
+        "per_unit": 0.16,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00943:2026-10-19",
+        "ticker": "00943",
+        "name": "兆豐電子高息等權",
+        "ex": "2026-10-19",
+        "pay": "2026-11-06",
+        "per_unit": 0.36,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00947:2026-10-16",
+        "ticker": "00947",
+        "name": "台新臺灣IC設計",
+        "ex": "2026-10-16",
+        "pay": "2026-11-06",
+        "per_unit": 2.0,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00962:2026-10-16",
+        "ticker": "00962",
+        "name": "台新 AI 優息動能",
+        "ex": "2026-10-16",
+        "pay": "2026-11-06",
+        "per_unit": 0.25,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "009805:2026-10-16",
+        "ticker": "009805",
+        "name": "台新美國電力基建",
+        "ex": "2026-10-16",
+        "pay": "2026-11-06",
+        "per_unit": 0.3,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00996A:2026-10-19",
+        "ticker": "00996A",
+        "name": "主動兆豐台灣豐收",
+        "ex": "2026-10-19",
+        "pay": "2026-11-06",
+        "per_unit": 0.73,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00717:2026-10-19",
+        "ticker": "00717",
+        "name": "富邦美國特別股",
+        "ex": "2026-10-19",
+        "pay": "2026-11-12",
+        "per_unit": 0.141,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00730:2026-10-19",
+        "ticker": "00730",
+        "name": "富邦臺灣優質高息",
+        "ex": "2026-10-19",
+        "pay": "2026-11-12",
+        "per_unit": 0.11,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00733:2026-10-19",
+        "ticker": "00733",
+        "name": "富邦臺灣中小",
+        "ex": "2026-10-19",
+        "pay": "2026-11-12",
+        "per_unit": 1.487,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00900:2026-10-19",
+        "ticker": "00900",
+        "name": "富邦特選高股息30",
+        "ex": "2026-10-19",
+        "pay": "2026-11-12",
+        "per_unit": 0.075,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00905:2026-10-19",
+        "ticker": "00905",
+        "name": "FT臺灣Smart",
+        "ex": "2026-10-19",
+        "pay": "2026-11-12",
+        "per_unit": 0.6,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00908:2026-10-19",
+        "ticker": "00908",
+        "name": "富邦入息REITs+",
+        "ex": "2026-10-19",
+        "pay": "2026-11-12",
+        "per_unit": 0.145,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00922:2026-10-19",
+        "ticker": "00922",
+        "name": "國泰台灣領袖50",
+        "ex": "2026-10-19",
+        "pay": "2026-11-12",
+        "per_unit": 2.1,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00961:2026-10-19",
+        "ticker": "00961",
+        "name": "FT臺灣永續高息",
+        "ex": "2026-10-19",
+        "pay": "2026-11-12",
+        "per_unit": 0.09,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00982D:2026-10-19",
+        "ticker": "00982D",
+        "name": "主動富邦動態入息",
+        "ex": "2026-10-19",
+        "pay": "2026-11-12",
+        "per_unit": 0.052,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00983D:2026-10-19",
+        "ticker": "00983D",
+        "name": "主動富邦複合收益",
+        "ex": "2026-10-19",
+        "pay": "2026-11-12",
+        "per_unit": 0.061,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00408A:2026-10-21",
+        "ticker": "00408A",
+        "name": "主動第一金優股息",
+        "ex": "2026-10-21",
+        "pay": "2026-11-13",
+        "per_unit": 0.21,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00714:2026-10-19",
+        "ticker": "00714",
+        "name": "群益道瓊美國地產",
+        "ex": "2026-10-19",
+        "pay": "2026-11-13",
+        "per_unit": 0.123,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00912:2026-10-19",
+        "ticker": "00912",
+        "name": "中信臺灣智慧50",
+        "ex": "2026-10-19",
+        "pay": "2026-11-13",
+        "per_unit": 1.8,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00927:2026-10-19",
+        "ticker": "00927",
+        "name": "群益半導體收益",
+        "ex": "2026-10-19",
+        "pay": "2026-11-13",
+        "per_unit": 2.0,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00934:2026-10-19",
+        "ticker": "00934",
+        "name": "中信成長高股息",
+        "ex": "2026-10-19",
+        "pay": "2026-11-13",
+        "per_unit": 0.5,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00944:2026-10-19",
+        "ticker": "00944",
+        "name": "野村趨勢動能高息",
+        "ex": "2026-10-19",
+        "pay": "2026-11-13",
+        "per_unit": 0.109,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00945B:2026-10-19",
+        "ticker": "00945B",
+        "name": "凱基美國非投等債",
+        "ex": "2026-10-19",
+        "pay": "2026-11-13",
+        "per_unit": 0.097,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00952:2026-10-19",
+        "ticker": "00952",
+        "name": "凱基台灣AI50",
+        "ex": "2026-10-19",
+        "pay": "2026-11-13",
+        "per_unit": 0.12,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00956:2026-10-19",
+        "ticker": "00956",
+        "name": "中信日經高股息",
+        "ex": "2026-10-19",
+        "pay": "2026-11-13",
+        "per_unit": 0.3,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00960:2026-10-19",
+        "ticker": "00960",
+        "name": "野村全球航運龍頭",
+        "ex": "2026-10-19",
+        "pay": "2026-11-13",
+        "per_unit": 0.28,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00963:2026-10-19",
+        "ticker": "00963",
+        "name": "中信全球高股息",
+        "ex": "2026-10-19",
+        "pay": "2026-11-13",
+        "per_unit": 0.1,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00964:2026-10-19",
+        "ticker": "00964",
+        "name": "中信亞太高股息",
+        "ex": "2026-10-19",
+        "pay": "2026-11-13",
+        "per_unit": 0.2,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00981T:2026-10-19",
+        "ticker": "00981T",
+        "name": "平衡凱基雙核收息",
+        "ex": "2026-10-19",
+        "pay": "2026-11-13",
+        "per_unit": 0.082,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00984A:2026-10-19",
+        "ticker": "00984A",
+        "name": "主動安聯台灣高息",
+        "ex": "2026-10-19",
+        "pay": "2026-11-13",
+        "per_unit": 0.473,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00985A:2026-10-19",
+        "ticker": "00985A",
+        "name": "主動野村台灣50",
+        "ex": "2026-10-19",
+        "pay": "2026-11-13",
+        "per_unit": 2.15,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00992A:2026-10-19",
+        "ticker": "00992A",
+        "name": "主動群益科技創新",
+        "ex": "2026-10-19",
+        "pay": "2026-11-13",
+        "per_unit": 0.85,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00995A:2026-10-19",
+        "ticker": "00995A",
+        "name": "主動中信台灣卓越",
+        "ex": "2026-10-19",
+        "pay": "2026-11-13",
+        "per_unit": 0.5,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00929:2026-10-21",
+        "ticker": "00929",
+        "name": "復華台灣科技優息",
+        "ex": "2026-10-21",
+        "pay": "2026-11-16",
+        "per_unit": 0.38,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00991B:2026-10-20",
+        "ticker": "00991B",
+        "name": "貝萊德A級公司債",
+        "ex": "2026-10-20",
+        "pay": "2026-11-16",
+        "per_unit": 0.067,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00907:2026-10-27",
+        "ticker": "00907",
+        "name": "永豐優息存股",
+        "ex": "2026-10-27",
+        "pay": "2026-11-20",
+        "per_unit": 0.268,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00939:2026-11-03",
+        "ticker": "00939",
+        "name": "統一台灣高息動能",
+        "ex": "2026-11-03",
+        "pay": "2026-11-25",
+        "per_unit": 0.15,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00984D:2026-11-03",
+        "ticker": "00984D",
+        "name": "主動聯博全球非投",
+        "ex": "2026-11-03",
+        "pay": "2026-11-25",
+        "per_unit": 0.085,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00406A:2026-11-03",
+        "ticker": "00406A",
+        "name": "主動中信台灣收益",
+        "ex": "2026-11-03",
+        "pay": "2026-11-27",
+        "per_unit": 0.138,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00946:2026-11-04",
+        "ticker": "00946",
+        "name": "群益科技高息成長",
+        "ex": "2026-11-04",
+        "pay": "2026-11-30",
+        "per_unit": 0.058,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00953B:2026-11-04",
+        "ticker": "00953B",
+        "name": "群益優選非投等債",
+        "ex": "2026-11-04",
+        "pay": "2026-11-30",
+        "per_unit": 0.067,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00985B:2026-11-04",
+        "ticker": "00985B",
+        "name": "群益ESG投等債0-5",
+        "ex": "2026-11-04",
+        "pay": "2026-11-30",
+        "per_unit": 0.053,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00940:2026-11-10",
+        "ticker": "00940",
+        "name": "元大台灣價值高息",
+        "ex": "2026-11-10",
+        "pay": "2026-12-01",
+        "per_unit": 0.06,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00400A:2026-11-06",
+        "ticker": "00400A",
+        "name": "主動國泰動能高息",
+        "ex": "2026-11-06",
+        "pay": "2026-12-02",
+        "per_unit": 0.12,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00401A:2026-11-13",
+        "ticker": "00401A",
+        "name": "主動摩根台灣鑫收",
+        "ex": "2026-11-13",
+        "pay": "2026-12-04",
+        "per_unit": 0.138,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00690:2026-11-17",
+        "ticker": "00690",
+        "name": "兆豐藍籌30",
+        "ex": "2026-11-17",
+        "pay": "2026-12-04",
+        "per_unit": 2.0,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00775B:2026-11-16",
+        "ticker": "00775B",
+        "name": "台新投等債15+",
+        "ex": "2026-11-16",
+        "pay": "2026-12-04",
+        "per_unit": 0.35,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00932:2026-11-17",
+        "ticker": "00932",
+        "name": "兆豐永續高息等權",
+        "ex": "2026-11-17",
+        "pay": "2026-12-04",
+        "per_unit": 0.23,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00936:2026-11-16",
+        "ticker": "00936",
+        "name": "台新永續高息中小",
+        "ex": "2026-11-16",
+        "pay": "2026-12-04",
+        "per_unit": 0.16,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00943:2026-11-17",
+        "ticker": "00943",
+        "name": "兆豐電子高息等權",
+        "ex": "2026-11-17",
+        "pay": "2026-12-04",
+        "per_unit": 0.35,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00951:2026-11-16",
+        "ticker": "00951",
+        "name": "台新日本半導體",
+        "ex": "2026-11-16",
+        "pay": "2026-12-04",
+        "per_unit": 2.0,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00962:2026-11-16",
+        "ticker": "00962",
+        "name": "台新AI優息動能",
+        "ex": "2026-11-16",
+        "pay": "2026-12-04",
+        "per_unit": 0.08,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "009808:2026-11-17",
+        "ticker": "009808",
+        "name": "華南永昌優選50",
+        "ex": "2026-11-17",
+        "pay": "2026-12-04",
+        "per_unit": 0.76,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "006208:2026-11-17",
+        "ticker": "006208",
+        "name": "富邦台50",
+        "ex": "2026-11-17",
+        "pay": "2026-12-10",
+        "per_unit": 3.88,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00692:2026-11-17",
+        "ticker": "00692",
+        "name": "富邦公司治理",
+        "ex": "2026-11-17",
+        "pay": "2026-12-10",
+        "per_unit": 1.721,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00730:2026-11-17",
+        "ticker": "00730",
+        "name": "富邦臺灣優質高息",
+        "ex": "2026-11-17",
+        "pay": "2026-12-10",
+        "per_unit": 0.11,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00892:2026-11-17",
+        "ticker": "00892",
+        "name": "富邦台灣半導體",
+        "ex": "2026-11-17",
+        "pay": "2026-12-10",
+        "per_unit": 4.0,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00900:2026-11-17",
+        "ticker": "00900",
+        "name": "富邦特選高股息30",
+        "ex": "2026-11-17",
+        "pay": "2026-12-10",
+        "per_unit": 0.075,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00961:2026-11-17",
+        "ticker": "00961",
+        "name": "FT臺灣永續高息",
+        "ex": "2026-11-17",
+        "pay": "2026-12-10",
+        "per_unit": 0.09,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00982D:2026-11-17",
+        "ticker": "00982D",
+        "name": "主動富邦動態入息",
+        "ex": "2026-11-17",
+        "pay": "2026-12-10",
+        "per_unit": 0.052,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00983D:2026-11-17",
+        "ticker": "00983D",
+        "name": "主動富邦複合收益",
+        "ex": "2026-11-17",
+        "pay": "2026-12-10",
+        "per_unit": 0.061,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00771:2026-11-20",
+        "ticker": "00771",
+        "name": "元大US高息特別股",
+        "ex": "2026-11-20",
+        "pay": "2026-12-11",
+        "per_unit": 0.21,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00850:2026-11-20",
+        "ticker": "00850",
+        "name": "元大臺灣ESG永續",
+        "ex": "2026-11-20",
+        "pay": "2026-12-11",
+        "per_unit": 1.0,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00878:2026-11-17",
+        "ticker": "00878",
+        "name": "國泰永續高股息",
+        "ex": "2026-11-17",
+        "pay": "2026-12-11",
+        "per_unit": 1.25,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00891:2026-11-17",
+        "ticker": "00891",
+        "name": "中信關鍵半導體",
+        "ex": "2026-11-17",
+        "pay": "2026-12-11",
+        "per_unit": 1.55,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00894:2026-11-17",
+        "ticker": "00894",
+        "name": "中信小資高價30",
+        "ex": "2026-11-17",
+        "pay": "2026-12-11",
+        "per_unit": 1.0,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00934:2026-11-17",
+        "ticker": "00934",
+        "name": "中信成長高股息",
+        "ex": "2026-11-17",
+        "pay": "2026-12-11",
+        "per_unit": 0.5,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00938:2026-11-17",
+        "ticker": "00938",
+        "name": "凱基優選30",
+        "ex": "2026-11-17",
+        "pay": "2026-12-11",
+        "per_unit": 0.35,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00944:2026-11-17",
+        "ticker": "00944",
+        "name": "野村趨勢動能高息",
+        "ex": "2026-11-17",
+        "pay": "2026-12-11",
+        "per_unit": 0.109,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00945B:2026-11-17",
+        "ticker": "00945B",
+        "name": "凱基美國非投等債",
+        "ex": "2026-11-17",
+        "pay": "2026-12-11",
+        "per_unit": 0.097,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00952:2026-11-17",
+        "ticker": "00952",
+        "name": "凱基台灣AI50",
+        "ex": "2026-11-17",
+        "pay": "2026-12-11",
+        "per_unit": 0.12,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00963:2026-11-17",
+        "ticker": "00963",
+        "name": "中信全球高股息",
+        "ex": "2026-11-17",
+        "pay": "2026-12-11",
+        "per_unit": 0.1,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00964:2026-11-17",
+        "ticker": "00964",
+        "name": "中信亞太高股息",
+        "ex": "2026-11-17",
+        "pay": "2026-12-11",
+        "per_unit": 0.2,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00980A:2026-11-17",
+        "ticker": "00980A",
+        "name": "主動野村臺灣優選",
+        "ex": "2026-11-17",
+        "pay": "2026-12-11",
+        "per_unit": 0.688,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00981T:2026-11-17",
+        "ticker": "00981T",
+        "name": "平衡凱基雙核收息",
+        "ex": "2026-11-17",
+        "pay": "2026-12-11",
+        "per_unit": 0.082,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00982A:2026-11-17",
+        "ticker": "00982A",
+        "name": "主動群益台灣強棒",
+        "ex": "2026-11-17",
+        "pay": "2026-12-11",
+        "per_unit": 0.78,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00731:2026-11-18",
+        "ticker": "00731",
+        "name": "復華富時高息低波",
+        "ex": "2026-11-18",
+        "pay": "2026-12-14",
+        "per_unit": 1.828,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00929:2026-11-18",
+        "ticker": "00929",
+        "name": "復華台灣科技優息",
+        "ex": "2026-11-18",
+        "pay": "2026-12-14",
+        "per_unit": 0.38,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00949:2026-11-18",
+        "ticker": "00949",
+        "name": "復華日本龍頭",
+        "ex": "2026-11-18",
+        "pay": "2026-12-14",
+        "per_unit": 3.02,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00991B:2026-11-18",
+        "ticker": "00991B",
+        "name": "貝萊德A級公司債",
+        "ex": "2026-11-18",
+        "pay": "2026-12-15",
+        "per_unit": 0.073,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00901:2026-11-24",
+        "ticker": "00901",
+        "name": "永豐智能車供應鏈",
+        "ex": "2026-11-24",
+        "pay": "2026-12-18",
+        "per_unit": 7.0,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00930:2026-11-24",
+        "ticker": "00930",
+        "name": "永豐ESG低碳高息",
+        "ex": "2026-11-24",
+        "pay": "2026-12-18",
+        "per_unit": 0.75,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "009817:2026-11-26",
+        "ticker": "009817",
+        "name": "國泰日本不動產",
+        "ex": "2026-11-26",
+        "pay": "2026-12-22",
+        "per_unit": 0.33,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00939:2026-12-01",
+        "ticker": "00939",
+        "name": "統一台灣高息動能",
+        "ex": "2026-12-01",
+        "pay": "2026-12-23",
+        "per_unit": 0.15,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00984D:2026-12-01",
+        "ticker": "00984D",
+        "name": "主動聯博全球非投",
+        "ex": "2026-12-01",
+        "pay": "2026-12-23",
+        "per_unit": 0.085,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00406A:2026-12-02",
+        "ticker": "00406A",
+        "name": "主動中信台灣收益",
+        "ex": "2026-12-02",
+        "pay": "2026-12-29",
+        "per_unit": 0.138,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00946:2026-12-03",
+        "ticker": "00946",
+        "name": "群益科技高息成長",
+        "ex": "2026-12-03",
+        "pay": "2026-12-30",
+        "per_unit": 0.058,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00953B:2026-12-03",
+        "ticker": "00953B",
+        "name": "群益優選非投等債",
+        "ex": "2026-12-03",
+        "pay": "2026-12-30",
+        "per_unit": 0.067,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00985B:2026-12-03",
+        "ticker": "00985B",
+        "name": "群益ESG投等債0-5",
+        "ex": "2026-12-03",
+        "pay": "2026-12-30",
+        "per_unit": 0.053,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00940:2026-12-10",
+        "ticker": "00940",
+        "name": "元大台灣價值高息",
+        "ex": "2026-12-10",
+        "pay": "2027-01-04",
+        "per_unit": 0.06,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00400A:2026-12-08",
+        "ticker": "00400A",
+        "name": "主動國泰動能高息",
+        "ex": "2026-12-08",
+        "pay": "2027-01-05",
+        "per_unit": 0.06,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00401A:2026-12-14",
+        "ticker": "00401A",
+        "name": "主動摩根台灣鑫收",
+        "ex": "2026-12-14",
+        "pay": "2027-01-05",
+        "per_unit": 0.133,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00921:2026-12-16",
+        "ticker": "00921",
+        "name": "兆豐龍頭等權重",
+        "ex": "2026-12-16",
+        "pay": "2027-01-06",
+        "per_unit": 0.8,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00936:2026-12-15",
+        "ticker": "00936",
+        "name": "台新永續高息中小",
+        "ex": "2026-12-15",
+        "pay": "2027-01-06",
+        "per_unit": 0.12,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00943:2026-12-16",
+        "ticker": "00943",
+        "name": "兆豐電子高息等權",
+        "ex": "2026-12-16",
+        "pay": "2027-01-06",
+        "per_unit": 0.22,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00962:2026-12-15",
+        "ticker": "00962",
+        "name": "台新AI優息動能",
+        "ex": "2026-12-15",
+        "pay": "2027-01-06",
+        "per_unit": 0.02,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "009803:2026-12-16",
+        "ticker": "009803",
+        "name": "玉山市值動能50",
+        "ex": "2026-12-16",
+        "pay": "2027-01-08",
+        "per_unit": 0.19,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00404A:2026-12-16",
+        "ticker": "00404A",
+        "name": "主動聯博動能50",
+        "ex": "2026-12-16",
+        "pay": "2027-01-11",
+        "per_unit": 0.3,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00713:2026-12-21",
+        "ticker": "00713",
+        "name": "元大台灣高息低波",
+        "ex": "2026-12-21",
+        "pay": "2027-01-11",
+        "per_unit": 1.25,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00981A:2026-12-16",
+        "ticker": "00981A",
+        "name": "主動統一台股增長",
+        "ex": "2026-12-16",
+        "pay": "2027-01-11",
+        "per_unit": 0.16,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00730:2026-12-16",
+        "ticker": "00730",
+        "name": "富邦臺灣優質高息",
+        "ex": "2026-12-16",
+        "pay": "2027-01-12",
+        "per_unit": 0.12,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00881:2026-12-16",
+        "ticker": "00881",
+        "name": "國泰台灣科技龍頭",
+        "ex": "2026-12-16",
+        "pay": "2027-01-12",
+        "per_unit": 1.35,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00900:2026-12-16",
+        "ticker": "00900",
+        "name": "富邦特選高股息30",
+        "ex": "2026-12-16",
+        "pay": "2027-01-12",
+        "per_unit": 0.125,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00961:2026-12-16",
+        "ticker": "00961",
+        "name": "FT臺灣永續高息",
+        "ex": "2026-12-16",
+        "pay": "2027-01-12",
+        "per_unit": 0.06,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "009802:2026-12-16",
+        "ticker": "009802",
+        "name": "富邦旗艦50",
+        "ex": "2026-12-16",
+        "pay": "2027-01-12",
+        "per_unit": 0.189,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "009809:2026-12-16",
+        "ticker": "009809",
+        "name": "富邦淨零ESG50",
+        "ex": "2026-12-16",
+        "pay": "2027-01-12",
+        "per_unit": 0.215,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00982D:2026-12-16",
+        "ticker": "00982D",
+        "name": "主動富邦動態入息",
+        "ex": "2026-12-16",
+        "pay": "2027-01-12",
+        "per_unit": 0.052,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00983D:2026-12-16",
+        "ticker": "00983D",
+        "name": "主動富邦複合收益",
+        "ex": "2026-12-16",
+        "pay": "2027-01-12",
+        "per_unit": 0.061,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00728:2026-12-18",
+        "ticker": "00728",
+        "name": "第一金工業30",
+        "ex": "2026-12-18",
+        "pay": "2027-01-13",
+        "per_unit": 2.706,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00896:2026-12-16",
+        "ticker": "00896",
+        "name": "中信綠能及電動車",
+        "ex": "2026-12-16",
+        "pay": "2027-01-13",
+        "per_unit": 0.3,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00915:2026-12-16",
+        "ticker": "00915",
+        "name": "凱基優選高股息30",
+        "ex": "2026-12-16",
+        "pay": "2027-01-13",
+        "per_unit": 0.6,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00918:2026-12-18",
+        "ticker": "00918",
+        "name": "大華優利高填息30",
+        "ex": "2026-12-18",
+        "pay": "2027-01-13",
+        "per_unit": 1.55,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00919:2026-12-16",
+        "ticker": "00919",
+        "name": "群益台灣精選高息",
+        "ex": "2026-12-16",
+        "pay": "2027-01-13",
+        "per_unit": 1.25,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00926:2026-12-16",
+        "ticker": "00926",
+        "name": "凱基全球菁英55",
+        "ex": "2026-12-16",
+        "pay": "2027-01-13",
+        "per_unit": 1.9,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00934:2026-12-16",
+        "ticker": "00934",
+        "name": "中信成長高股息",
+        "ex": "2026-12-16",
+        "pay": "2027-01-13",
+        "per_unit": 0.4,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00944:2026-12-16",
+        "ticker": "00944",
+        "name": "野村趨勢動能高息",
+        "ex": "2026-12-16",
+        "pay": "2027-01-13",
+        "per_unit": 0.109,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00945B:2026-12-16",
+        "ticker": "00945B",
+        "name": "凱基美國非投等債",
+        "ex": "2026-12-16",
+        "pay": "2027-01-13",
+        "per_unit": 0.097,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00952:2026-12-16",
+        "ticker": "00952",
+        "name": "凱基台灣AI50",
+        "ex": "2026-12-16",
+        "pay": "2027-01-13",
+        "per_unit": 0.12,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00963:2026-12-16",
+        "ticker": "00963",
+        "name": "中信全球高股息",
+        "ex": "2026-12-16",
+        "pay": "2027-01-13",
+        "per_unit": 0.1,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00964:2026-12-16",
+        "ticker": "00964",
+        "name": "中信亞太高股息",
+        "ex": "2026-12-16",
+        "pay": "2027-01-13",
+        "per_unit": 0.08,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00971:2026-12-16",
+        "ticker": "00971",
+        "name": "野村美國研發龍頭",
+        "ex": "2026-12-16",
+        "pay": "2027-01-13",
+        "per_unit": 1.0,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00972:2026-12-16",
+        "ticker": "00972",
+        "name": "野村日本動能高息",
+        "ex": "2026-12-16",
+        "pay": "2027-01-13",
+        "per_unit": 0.22,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00981T:2026-12-16",
+        "ticker": "00981T",
+        "name": "平衡凱基雙核收息",
+        "ex": "2026-12-16",
+        "pay": "2027-01-13",
+        "per_unit": 0.082,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00991B:2026-12-16",
+        "ticker": "00991B",
+        "name": "貝萊德A級公司債",
+        "ex": "2026-12-16",
+        "pay": "2027-01-13",
+        "per_unit": 0.074,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00999A:2026-12-16",
+        "ticker": "00999A",
+        "name": "主動野村臺灣高息",
+        "ex": "2026-12-16",
+        "pay": "2027-01-13",
+        "per_unit": 0.132,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00710B:2026-12-17",
+        "ticker": "00710B",
+        "name": "復華彭博非投等債",
+        "ex": "2026-12-17",
+        "pay": "2027-01-14",
+        "per_unit": 0.39,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00711B:2026-12-17",
+        "ticker": "00711B",
+        "name": "復華彭博新興債",
+        "ex": "2026-12-17",
+        "pay": "2027-01-14",
+        "per_unit": 0.2,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00712:2026-12-17",
+        "ticker": "00712",
+        "name": "復華富時不動產",
+        "ex": "2026-12-17",
+        "pay": "2027-01-14",
+        "per_unit": 0.195,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      },
+      {
+        "id": "00929:2026-12-17",
+        "ticker": "00929",
+        "name": "復華台灣科技優息",
+        "ex": "2026-12-17",
+        "pay": "2027-01-14",
+        "per_unit": 0.38,
+        "currency": "TWD",
+        "source": "https://www.twse.com.tw/zh/products/securities/etf/products/div.html"
+      }
+    ],
+    "twse_checked_at": "2026-12-18T17:51:22+00:00",
+    "twse_processed_friday": "2026-12-18"
   },
   "update_status": {
     "successful_ids": [
@@ -2720,8 +5234,6 @@
       "DIS",
       "ETH",
       "FLRN",
-      "FUBON_NASDAQ100",
-      "FUBON_SP500",
       "GLDM",
       "IAUM",
       "IGLD",
@@ -2744,8 +5256,14 @@
       "YUANTA_DIV",
       "YUANTA_NEW"
     ],
-    "failed_ids": [],
-    "errors": {},
+    "failed_ids": [
+      "FUBON_NASDAQ100",
+      "FUBON_SP500"
+    ],
+    "errors": {
+      "FUBON_SP500": "NAV not verified from available published source",
+      "FUBON_NASDAQ100": "NAV not verified from available published source"
+    },
     "note": "An updated_at timestamp only confirms the file was refreshed, not every quote."
   },
   "notes": "Taiwan/US securities: Yahoo Finance delayed daily close; funds: official Fubon NAV or MoneyDJ published NAV; BTC/ETH: USD quotes converted using USD/TWD. Each quote may have a different timestamp. Previous verified values are retained when sources are unavailable."
