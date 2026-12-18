@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#10151f">
 <link rel="manifest" href="manifest.webmanifest">
-<title>MONO WEALTH V27.1218.223600</title>
+<title>MONO WEALTH V27.1218.225100</title>
 <style>
 :root{
   font-family:-apple-system,BlinkMacSystemFont,'Noto Sans TC',sans-serif;
@@ -822,7 +822,7 @@ body.risk-mode #market-risk{padding-top:12px;}
 <div class="hero-topline"><div><b class="hero-label" id="heroViewTitle">個人總資產</b> </div><div class="hero-actions"><div class="hero-icon-row"><button type="button" id="overviewRefreshButton" class="mini-refresh" aria-label="更新行情">↻</button><button type="button" id="dividendOpen" class="mini-refresh" aria-label="配息">息</button></div><span id="heroUpdatedAt">尚未更新</span><span id="overviewRefreshNote" role="status" aria-live="polite" hidden></span></div></div>
 <div id="heroOverviewContent"><div class="hero-total" id="heroModeSwitch" role="button" tabindex="0" aria-label="切換總資產、走勢與資產里程碑"><strong id="total">—</strong></div>
 <small id="heroBankNote"></small><div class="hero-summary" id="heroSummary"><button type="button" id="heroToggleView" class="summary-click" aria-label="切換期間盈虧"><small>預估損益 ›</small><strong id="heroPnlValue" data-opening-pnl>—</strong></button><div><small>報酬率</small><strong id="heroReturn" data-opening-pnl>—</strong></div><div><small>總投入成本</small><strong id="heroCost">—</strong></div></div>
-<div id="heroSavingsProgress" hidden><div id="heroSavingsProgressFill"></div></div><div class="hero-summary" id="heroSavingsSummary" hidden><div><small>資產目標</small><strong id="heroGoalAmount">$200,000</strong></div><div><small>完成進度</small><strong id="heroSavingsPercent">0.00%</strong></div><div><small>本月平均每日投入</small><strong id="heroSavingsRemaining">—</strong></div></div><div id="heroTrendWrap" hidden><div id="assetTrendCard" class="trend-card"><div class="trend-compact-title"><b id="trendPeriodTitle">資產走勢（30 日）</b><span id="trendObservationCount" class="trend-count">—</span></div><div class="trend-plot" id="assetTrendPlot"></div><div class="trend-footer"><small id="assetTrendCaption">使用實際歷史快照，不補造資料</small><div class="trend-controls"><button type="button" data-days="7">7 日</button><button type="button" data-days="30" class="selected">30 日</button><button type="button" data-days="90">90 日</button></div></div><svg id="miniTrendSvg" hidden></svg><span id="miniTrendHint" hidden></span></div></div><div class="hero-period-view" id="heroPeriodView" hidden><div class="period-metrics"><div class="period-metric" id="periodTodayReturn" role="button" tabindex="0" aria-label="點擊今日盈虧返回總覽"><small>今日盈虧 ↩</small><strong id="periodToday">—</strong><span id="periodTodayHint">—</span></div><div class="period-metric"><small>7 日累積盈虧</small><strong id="period7">—</strong><span id="period7Hint">—</span></div><div class="period-metric"><small>30 日累積盈虧</small><strong id="period30">—</strong><span id="period30Hint">—</span></div></div></div></div>
+<div id="heroSavingsProgress" hidden><div id="heroSavingsProgressFill"></div></div><div class="hero-summary" id="heroSavingsSummary" hidden><div><small>資產目標</small><strong id="heroGoalAmount">$200,000</strong></div><div><small>完成進度</small><strong id="heroSavingsPercent">0.00%</strong></div><div><small>本月平均每日投入</small><strong id="heroSavingsRemaining">—</strong></div></div><div id="heroTrendWrap" hidden><div id="assetTrendCard" class="trend-card"><div class="trend-compact-title"><b id="trendPeriodTitle">資產走勢（30 日）</b><span id="trendObservationCount" class="trend-count">—</span></div><div class="trend-plot" id="assetTrendPlot"></div><div class="trend-footer"><small id="assetTrendCaption">使用實際歷史快照，不補造資料</small><div class="trend-controls"><button type="button" data-days="7">7 日</button><button type="button" data-days="30" class="selected">30 日</button><button type="button" data-days="90">90 日</button></div></div><svg id="miniTrendSvg" hidden></svg><span id="miniTrendHint" hidden></span></div></div><div class="hero-period-view" id="heroPeriodView" hidden><div class="period-metrics"><div class="period-metric" id="periodTodayReturn" role="button" tabindex="0" aria-label="點擊今日盈虧返回總覽"><small>今日盈虧 <span aria-hidden="true" class="mono-return-inline">◀︎</span></small><strong id="periodToday">—</strong><span id="periodTodayHint">—</span></div><div class="period-metric"><small>7 日累積盈虧</small><strong id="period7">—</strong><span id="period7Hint">—</span></div><div class="period-metric"><small>30 日累積盈虧</small><strong id="period30">—</strong><span id="period30Hint">—</span></div></div></div></div>
 <div class="hero-data-note" id="heroDataNote" hidden><span id="pnl"></span><span id="coverage"></span><span id="periodFootnote"></span><span id="progresslabel"></span><div id="progress"></div></div>
 </div>
 
@@ -1183,15 +1183,15 @@ BTC/TWD 請輸入一枚 BTC 的台幣價格。
 </div>
 
 </section>
-<section id="dividends" class="hidden"><div class="card"><button id="dividendBack" type="button">‹ 返回總覽</button><h2>配息 <small>DIVIDENDS</small></h2><div id="dividendSummary"></div><div class="hero-icon-row"><button data-div-mode="upcoming">即將到來</button><button data-div-mode="received">我的股利</button><button data-div-mode="catalog">配息標的</button></div><div id="dividendBody"></div></div></section><section id="market-risk" class="hidden"><div class="risk-title">✦ MONO <span>MARKET RISK</span></div><h2>全球市場風險</h2><p class="risk-muted">六項指標 · 每項顯示資料日期</p><div class="risk-panel"><small>GLOBAL RISK MONITOR</small><h2 id="riskStatus">⚪ 資料檢查中</h2><p id="riskSummary">未取得足夠資料前，不提供推測燈號。</p><button id="riskRefresh">↻ 更新</button></div><div id="riskGrid" class="risk-grid"></div><div class="risk-panel"><b>風險判讀</b><p>同時觀察波動、信用市場、利率與槓桿壓力。風險燈號不是買賣指示。再次點擊「總覽」即可返回資產頁。</p></div></section>
+<section id="dividends" class="hidden"><div class="card"><header class="mono-dividend-head"><button id="dividendBack" type="button" class="mono-nav-icon mono-nav-return" aria-label="返回總覽"><span aria-hidden="true">◀︎</span></button><h2>配息 <small>DIVIDENDS</small></h2></header><div id="dividendSummary"></div><div class="hero-icon-row"><button data-div-mode="upcoming">即將到來</button><button data-div-mode="received">我的股利</button><button data-div-mode="catalog">配息標的</button></div><div id="dividendBody"></div></div></section><section id="market-risk" class="hidden"><div class="risk-title">✦ MONO <span>MARKET RISK</span></div><h2>全球市場風險</h2><p class="risk-muted">六項指標 · 每項顯示資料日期</p><div class="risk-panel"><small>GLOBAL RISK MONITOR</small><h2 id="riskStatus">⚪ 資料檢查中</h2><p id="riskSummary">未取得足夠資料前，不提供推測燈號。</p><button id="riskRefresh">↻ 更新</button></div><div id="riskGrid" class="risk-grid"></div><div class="risk-panel"><b>風險判讀</b><p>同時觀察波動、信用市場、利率與槓桿壓力。風險燈號不是買賣指示。再次點擊「總覽」即可返回資產頁。</p></div></section>
 <section id="holdings-market" class="hidden" aria-labelledby="watchHeading"><div class="card watch-card">
-<header class="watch-head"><div class="watch-nav"><button type="button" id="watchBack" aria-label="返回總覽">‹ 返回</button><button type="button" id="watchRadarTW" aria-label="台股市場雷達">台</button><button type="button" id="watchRadarUS" aria-label="美股市場雷達">美</button></div><h2 id="watchHeading" tabindex="-1">持倉行情</h2><button type="button" id="watchRefresh" aria-label="重新查價">↻</button></header>
+<header class="watch-head"><div class="watch-nav"><button type="button" id="watchBack" class="mono-nav-icon mono-nav-return" aria-label="返回總覽"><span aria-hidden="true">◀︎</span></button><button type="button" id="watchRadarTW" class="mono-nav-icon mono-nav-market" aria-label="台股市場雷達"><span aria-hidden="true">台</span></button><button type="button" id="watchRadarUS" class="mono-nav-icon mono-nav-market" aria-label="美股市場雷達"><span aria-hidden="true">美</span></button></div><h2 id="watchHeading" tabindex="-1">持倉行情</h2><button type="button" id="watchRefresh" class="mono-nav-icon mono-nav-refresh" aria-label="重新查價"><span aria-hidden="true">↻</span></button></header>
 <p id="watchStatus" class="watch-note" role="status" aria-live="polite"></p><p class="watch-note"><button type="button" id="taiexLiveOpen">加權即時連線</button> <span id="taiexLiveStatus" role="status"></span></p><div id="watchIndexGrid" class="watch-index-grid" aria-label="主要指數"></div>
 <div class="watch-columns"><span>持有標的</span><span>小走勢</span><button type="button" id="watchChangeSort" aria-label="按今日漲跌幅排序" title="按今日漲跌幅排序">最新價／漲跌<span id="watchChangeSortIcon" aria-hidden="true">↕</span></button><span>健康</span></div><div id="watchRows"></div>
 <p class="watch-note">點「漲跌」切換今日漲跌幅排序，沒有當日漲跌幅的標的排最後。股票、ETF 與指數行情可能延遲；顯示來源的報價時間，漲跌幅相對前一交易日收盤。加密貨幣顯示近 24 小時。基金、收藏及存款並非逐筆行情。</p>
 </div></section>
 <section id="portfolio-news" class="hidden" aria-labelledby="portfolioNewsTitle"><div class="card watch-card">
-<header class="watch-head"><button type="button" id="portfolioNewsBack" aria-label="返回總覽">‹ 返回</button><h2 id="portfolioNewsTitle" tabindex="-1">持倉新聞</h2><button type="button" id="portfolioNewsRefresh" aria-label="更新快訊">↻</button></header>
+<header class="watch-head"><button type="button" id="portfolioNewsBack" class="mono-nav-icon mono-nav-return" aria-label="返回總覽"><span aria-hidden="true">◀︎</span></button><h2 id="portfolioNewsTitle" tabindex="-1">持倉新聞</h2><button type="button" id="portfolioNewsRefresh" class="mono-nav-icon mono-nav-refresh" aria-label="更新快訊"><span aria-hidden="true">↻</span></button></header>
 <div class="portfolio-news-tools"><select id="portfolioNewsFilter" aria-label="篩選持倉新聞"><option value="all">全部持倉</option></select></div>
 <p class="portfolio-news-note">只顯示相關標題，最新在上。外文標題提供繁中翻譯。紅：重大｜黃：留意｜綠：普通</p>
 <p class="portfolio-news-note" id="portfolioNewsStatus" role="status" aria-live="polite"></p><div id="portfolioNewsItems"></div><button type="button" id="newsMore" hidden>顯示更多快訊</button>
@@ -1269,7 +1269,7 @@ BTC/TWD 請輸入一枚 BTC 的台幣價格。
     }
     return result;
   };
-  const build='V27.1218.223600';
+  const build='V27.1218.225100';
   document.addEventListener('DOMContentLoaded',()=>{
     document.title='MONO WEALTH '+build;
     const versionLabel=document.querySelector('h1 small');
@@ -1962,7 +1962,7 @@ if('serviceWorker' in navigator){
 <div id="candleStatus" class="candle-status" role="status" aria-live="polite"></div><div class="candle-panel" id="candleGraph"></div>
 <div class="candle-picker" id="candlePicker" hidden><button type="button" id="candlePrev" aria-label="前一根 K 線">‹</button><span id="candleDate"></span><button type="button" id="candleNext" aria-label="下一根 K 線">›</button></div>
 <div id="candleDetail" class="candle-detail" aria-live="polite"></div><div id="candleCredit" class="candle-credit"></div></dialog>
-<dialog id="watchHealthDialog"><form method="dialog"><button>關閉</button></form><h2 id="watchHealthName">技術健康燈</h2><p id="watchHealthWhy"></p><p class="watch-note" id="watchHealthDisclaimer">技術面觀察不等於資產安全或買賣建議；不衡量信用風險，也不保證未來走勢。</p></dialog><dialog id="assetDetailDialog"><button type="button" onclick="this.closest('dialog').close()">返回</button><div id="assetDetailBody"></div></dialog><script>
+<dialog id="watchHealthDialog"><form method="dialog"><button>關閉</button></form><h2 id="watchHealthName">技術健康燈</h2><p id="watchHealthWhy"></p><p class="watch-note" id="watchHealthDisclaimer">技術面觀察不等於資產安全或買賣建議；不衡量信用風險，也不保證未來走勢。</p></dialog><dialog id="assetDetailDialog"><button type="button" class="mono-nav-icon mono-nav-return" aria-label="返回持倉" onclick="this.closest('dialog').close()"><span aria-hidden="true">◀︎</span></button><div id="assetDetailBody"></div></dialog><script>
 addEventListener('DOMContentLoaded', () => {
   // Public instrument codes, not a holdings list. Prefer explicit metadata when available.
   const tickers = {
@@ -2517,6 +2517,32 @@ function getQuote(p,id,exact,cutoff,strict){
  }
  return validQuote(known)?known:null;
 }
+// Exact TWD A classes. Published NAV history (Fubon value?Fd=106A / 107A).
+const fubonIds={FUBON_SP500:'106A',FUBON_NASDAQ100:'107A'};
+const fubonSeed={
+ '2026-12-16':{FUBON_SP500:10.91,FUBON_NASDAQ100:10.80},
+ '2026-12-17':{FUBON_SP500:11.27,FUBON_NASDAQ100:11.27}
+};
+function officialFubon(q,id,exact){
+ return q?.date===exact&&validQuote(q)&&String(q.source||'').trim()==='富邦投信官方基金淨值 · '+fubonIds[id];
+}
+function fubonExact(p,id,exact){
+ for(const q of [feed.prices?.[id],...p.map(r=>r.prices?.[id])]){
+  if(officialFubon(q,id,exact))return q;
+ }
+ const value=fubonSeed[exact]?.[id];
+ if(value>0)return {value,date:exact,source:'富邦投信官方基金淨值 · '+fubonIds[id]};
+ return null;
+}
+function delayedFubon(p,id,yesterday){
+ const after=fubonExact(p,id,yesterday);if(!after)return null;
+ const dayBefore=priorDay(yesterday);
+ const earlier=fubonExact(p,id,dayBefore);
+ const usedYesterday=p.some(r=>r.date===yesterday&&officialFubon(r.prices?.[id],id,yesterday));
+ // Do not replay the same NAV change if it was already observed on the prior date.
+ if(usedYesterday)return {before:after,after};
+ return earlier?{before:earlier,after}:null;
+}
 function opening(asset,through,day){
  const tx=(state.trades||[]).filter(t=>t.asset===asset.id);
  const snaps=calendarSnapshots().filter(s=>dateValid(s.date)&&s.positions&&s.prices&&s.date<=through)
@@ -2545,7 +2571,7 @@ function opening(asset,through,day){
  return Math.max(0,q);
 }
 function result(day){
- const prev=priorDay(day),p=pools(day),rows=[],missing=[],closed=[],newBuys=[];
+ const prev=priorDay(day),p=pools(day),rows=[],missing=[],closed=[],newBuys=[],lagged=[];
  const periods={tw:sessionPair('tw',day),us:sessionPair('us',day)};
  for(const a of state.assets||[]){
   if(a.type==='bank')continue;
@@ -2557,18 +2583,28 @@ function result(day){
   if(!(q>1e-7)){if(position(a).q>0&&state.trades.some(t=>t.asset===a.id&&t.side==='buy'&&t.date>(dates?.start||prev)&&t.date<=day))newBuys.push(a.id);continue;}
   if(dates?.closed){closed.push(a.id);continue;}
   if(!dates){missing.push(a.id+'（交易日待核）');continue;}
-  const {start,end}=dates;
-  if(state.trades.some(t=>t.asset===a.id&&t.date>start&&t.date<=day&&(t.side==='sell'||t.estimated))){missing.push(a.id+'（期間有賣出或預估單）');continue;}
-  const strict=kind==='us'||kind==='tw';
-  const before=getQuote(p,a.id,start,day,strict),after=getQuote(p,a.id,end,day,strict);
+  let {start,end}=dates,usedLag=false;
+  const strict=kind==='us'||kind==='tw',fubon=nav&&Object.hasOwn(fubonIds,a.id);
+  let before=fubon?fubonExact(p,a.id,start):getQuote(p,a.id,start,day,strict);
+  let after=fubon?fubonExact(p,a.id,end):getQuote(p,a.id,end,day,strict);
+  if(fubon&&!after){
+   const approx=delayedFubon(p,a.id,prev);
+   if(approx){
+    ({before,after}=approx);start=before.date;end=after.date;usedLag=true;
+   }
+  }
+  const openingQty=usedLag&&start!==dates.start?opening(a,start,day):q;
+  if(openingQty===null||state.trades.some(t=>t.asset===a.id&&t.date>start&&t.date<=day&&(t.side==='sell'||t.estimated))){missing.push(a.id+'（期間部位待核）');continue;}
+  if(!(openingQty>1e-7)){newBuys.push(a.id);continue;}
   const fx0=a.currency==='USD'?Number(getQuote(p,'@FX',start,day,false)?.value):1;
   const fx1=a.currency==='USD'?Number(getQuote(p,'@FX',end,day,false)?.value):1;
   if(!before||!after||!(fx0>0&&fx1>0)||!['TWD','USD'].includes(a.currency)){missing.push(a.id);continue;}
-  const from=q*before.value*fx0,to=q*after.value*fx1,amount=to-from;
+  const from=openingQty*before.value*fx0,to=openingQty*after.value*fx1,amount=to-from;
   if(!Number.isFinite(amount)){missing.push(a.id);continue;}
-  rows.push({id:a.id,name:a.name,amount,start,end,from,to,fx:q*after.value*(fx1-fx0)});
+  if(usedLag)lagged.push(a.id);
+  rows.push({id:a.id,name:a.name,amount,start,end,from,to,usedLag,fx:openingQty*after.value*(fx1-fx0)});
  }
- return {day,prev,rows,missing,closed,newBuys,amount:rows.reduce((s,r)=>s+r.amount,0),base:rows.reduce((s,r)=>s+r.from,0)};
+ return {day,prev,rows,missing,closed,newBuys,lagged,amount:rows.reduce((s,r)=>s+r.amount,0),base:rows.reduce((s,r)=>s+r.from,0)};
 }
 const originalDaily=calendarDailyChanges;
 let currentModel=new Map();
@@ -2576,7 +2612,7 @@ calendarDailyChanges=function(){
  const all=originalDaily.apply(this,arguments);
  for(const k of Object.keys(all))if(k>=first)delete all[k];
  for(const [day,x] of currentModel){
-  if(x.rows.length&&!x.missing.length&&x.base>0){
+  if(x.rows.length&&!x.missing.length&&!x.lagged.length&&x.base>0){
    all[day]={amount:x.amount,pct:x.amount/x.base*100,previous:{date:x.prev,value:x.base},current:{date:day,value:x.base+x.amount},
      method:'按各市場收盤日、期初股數與參考匯率估算。非券商日結。',provisional:true};
   }
@@ -2591,7 +2627,7 @@ function decorate(){
   const cell=document.querySelector('[data-calendar-day="'+day+'"]');
   if(!cell)continue;
   const number=cell.querySelector('.calendar-amount');
-  if(x.rows.length&&x.missing.length&&calendarMode==='daily'&&number?.textContent==='—'){
+  if(x.rows.length&&(x.missing.length||x.lagged.length)&&calendarMode==='daily'&&number?.textContent==='—'){
    number.textContent='≈'+(x.amount>=0?'+':'−')+Math.round(Math.abs(x.amount)).toLocaleString('zh-TW');
     if(x.amount!==0){
      cell.classList.add(x.amount>0?'positive-day':'negative-day');
@@ -2599,7 +2635,7 @@ function decorate(){
     }
    let badge=cell.querySelector('.calendar-archive-dot');
    if(!badge){badge=document.createElement('span');badge.className='calendar-archive-dot';cell.append(badge);}
-   badge.textContent='部分 '+x.rows.length+' 檔';
+   badge.textContent=x.missing.length?'部分 '+x.rows.length+' 檔':'暫估';
   }
   if(calendarSelected!==day)continue;
   const detail=byId('calendarDetail');if(!detail)continue;
@@ -2611,13 +2647,13 @@ function decorate(){
    const signed=amount=>(amount<0?'−':amount>0?'+':'')+'NT$'+Math.abs(amount).toLocaleString('zh-TW',{minimumFractionDigits:2,maximumFractionDigits:2});
    const partial=Boolean(x.rows.length&&x.missing.length);
    const intro=detail.firstElementChild?.nextElementSibling;
-   if(partial&&intro?.tagName==='P'){
-    const total=tone(make('p','部分損益 '+signed(x.amount),'mono-market-close-total'),x.amount);
+   if((partial||x.lagged.length)&&intro?.tagName==='P'){
+    const total=tone(make('p',(partial?'部分損益 ':'暫估 ')+signed(x.amount),'mono-market-close-total'),x.amount);
     intro.replaceWith(total);
    }
    const sec=make('section',undefined,'mw-calendar-attribution mono-market-close-detail');
    sec.append(make('h4',x.rows.length?'這天哪些標的影響損益？':'暫無可核對的行情對'));
-   sec.append(make('p','依各市場實際報價日比較期初部位，含匯率；不含新買本金、股息或賣出損益。'+(partial?'部分損益不併入月總額。':''),'hint'));
+   sec.append(make('p','依各市場實際報價日比較期初部位，含匯率；不含新買本金、股息或賣出損益。'+(partial?'部分損益不併入月總額。':x.lagged.length?'沿用前一日已公布基金淨值，先不併入月總額。':''),'hint'));
    const ordered=x.rows.slice().sort((a,b)=>Math.abs(b.amount)-Math.abs(a.amount)||a.id.localeCompare(b.id));
    for(const [label,rows] of [['拖累損益',ordered.filter(r=>r.amount<0)],['拉高損益',ordered.filter(r=>r.amount>0)]]){
     if(!rows.length)continue;
@@ -2627,13 +2663,17 @@ function decorate(){
     for(const row of rows){
      const li=make('li'), left=make('span');
      left.append(make('b',row.name&&row.name!==row.id?row.name+' · '+row.id:row.id));
-     left.append(make('small',formatDay(row.start)+' → '+formatDay(row.end)+(Math.abs(row.fx)>=.005?' · 其中匯率 '+signed(row.fx):'')));
+     left.append(make('small',formatDay(row.start)+' → '+formatDay(row.end)+(row.usedLag?' · 沿用已公布淨值':'')+(Math.abs(row.fx)>=.005?' · 其中匯率 '+signed(row.fx):'')));
      li.append(left,tone(make('strong',signed(row.amount)),row.amount));
      list.append(li);
     }
     sec.append(list);
    }
    if(x.rows.length&&!ordered.some(r=>r.amount!==0))sec.append(make('p','各檔估值皆無變動。','hint'));
+   if(x.lagged.length){
+    const summary=x.rows.filter(r=>r.usedLag).map(r=>(r.name||r.id)+'（'+formatDay(r.start)+' → '+formatDay(r.end)+'，'+signed(r.amount)+'）');
+    sec.append(make('p','沿用基金淨值：'+summary.join('、'),'hint'));
+   }
    if(x.missing.length)sec.append(make('p','未計入：'+x.missing.join('、'),'hint'));
    if(x.newBuys.length)sec.append(make('p','比較起點尚未持有：'+x.newBuys.join('、'),'hint'));
    if(x.closed.length)sec.append(make('p','無新收盤：'+x.closed.join('、'),'hint'));
@@ -2699,7 +2739,7 @@ panel.addEventListener('toggle',()=>{if(panel.open)renderAudit();});
 
 </script>
 <dialog id="marketRadar" aria-labelledby="marketRadarTitle">
- <header class="radar-head"><button id="radarBack" type="button">‹ 返回</button><h2 id="marketRadarTitle">市場雷達</h2><button id="radarRefresh" type="button" aria-label="重新讀取市場資料">↻</button></header>
+ <header class="radar-head"><button id="radarBack" type="button" class="mono-nav-icon mono-nav-return" aria-label="返回持倉行情"><span aria-hidden="true">◀︎</span></button><h2 id="marketRadarTitle">市場雷達</h2><button id="radarRefresh" type="button" class="mono-nav-icon mono-nav-refresh" aria-label="重新讀取市場資料"><span aria-hidden="true">↻</span></button></header>
  <p id="radarStatus" class="radar-note" role="status"></p>
  <h3>大盤狀態</h3><div id="radarCards" class="radar-cards"></div>
  <h3>板塊資金流</h3>
@@ -2812,5 +2852,30 @@ panel.addEventListener('toggle',()=>{if(panel.open)renderAudit();});
  dlg.addEventListener('close',()=>{++seq;aborter?.abort();opener?.focus();});
 })();
 </script>
+
+<style id="mono-compact-navigation">
+.watch-head .watch-nav{gap:0}
+#holdings-market .watch-head,#portfolio-news .watch-head,#marketRadar .radar-head,#dividends .mono-dividend-head{
+ display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;column-gap:2px;min-height:44px
+}
+#holdings-market .watch-head h2,#portfolio-news .watch-head h2,#marketRadar .radar-head h2,#dividends .mono-dividend-head h2{grid-column:2;margin:0;text-align:center;font-size:16px;letter-spacing:.025em;white-space:nowrap}
+main .watch-head .mono-nav-icon,#marketRadar .mono-nav-icon,#dividends .mono-nav-icon,#assetDetailDialog .mono-nav-icon{
+ box-sizing:border-box;display:inline-grid;place-items:center;flex:none;width:44px;height:44px;min-width:44px;min-height:44px;
+ margin:0;padding:0;background:transparent;color:#c7ddf6;border:0;border-radius:8px;line-height:1;vertical-align:middle;
+}
+main .watch-head .mono-nav-refresh[hidden],#marketRadar .mono-nav-refresh[hidden]{display:none}
+.mono-nav-icon>span{box-sizing:border-box;display:grid;place-items:center;width:26px;height:24px;border:1px solid #34465c;border-radius:7px;background:#1b2634;color:#c7ddf6;font-weight:650;font-size:12px}
+.mono-nav-return>span{font-size:11px}
+.mono-nav-refresh>span{font-size:16px}
+.mono-nav-icon:hover>span,.mono-nav-icon:focus-visible>span{border-color:#809bbb;background:#2a3a50}
+.mono-nav-icon:focus-visible{outline:2px solid #a5cafa;outline-offset:-1px}
+.mono-return-inline{font-size:.72em;margin-inline-start:2px}
+.watch-head .mono-nav-refresh,#marketRadar .mono-nav-refresh{grid-column:3;justify-self:end}
+#holdings-market .watch-nav .mono-nav-icon{width:36px;min-width:36px}
+@media(max-width:350px){
+ #holdings-market .watch-nav .mono-nav-icon{width:32px;min-width:32px}
+ #holdings-market .watch-head h2{font-size:15px}
+}
+</style>
 </body>
 </html>
