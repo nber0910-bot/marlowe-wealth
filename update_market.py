@@ -81,11 +81,35 @@ def chart(symbol):
     if not valid:
         raise ValueError("No valid closing price")
     timestamp, value = valid[-1]
+    retrieved = utc_now()
+    closes = regular_session_closes(valid, zone, result.get("meta", {}), retrieved)
     return {
         "value": round(float(value), 6),
         "date": datetime.datetime.fromtimestamp(timestamp, zone).date().isoformat(),
-        "source": "Yahoo Finance daily close (delayed)",
+        "source": "Yahoo Finance daily bar (latest, may be intraday)",
+        "session_closes": closes,
     }
+
+
+def regular_session_closes(bars, zone, meta, retrieved):
+    """Only expose completed exchange-local daily bars to the calendar."""
+    local_day = retrieved.astimezone(zone).date()
+    regular = meta.get("currentTradingPeriod", {}).get("regular", {})
+    end = regular.get("end")
+    end_dt = (datetime.datetime.fromtimestamp(end, datetime.timezone.utc)
+              if isinstance(end, (int, float)) and 0 < end < 4102444800 else None)
+    # Publication cushion avoids taking the unsettled last bar at the closing tick.
+    closed_today = bool(end_dt and end_dt.astimezone(zone).date() == local_day
+                        and retrieved >= end_dt + datetime.timedelta(minutes=20))
+    if str(zone) not in {"America/New_York", "Asia/Taipei"}:
+        return []
+    result = {}
+    for ts, close in bars:
+        day = datetime.datetime.fromtimestamp(ts, zone).date()
+        if day < local_day or (day == local_day and closed_today):
+            result[day.isoformat()] = {"date":day.isoformat(),"value":round(float(close),6),
+                                       "source":"Yahoo Finance completed daily bar"}
+    return [result[d] for d in sorted(result)[-8:]]
 
 
 def update_price(asset_id, item):
@@ -114,6 +138,8 @@ def update_price(asset_id, item):
 # The ID "NVDA" must match the holding ID used by app.js.
 MARKET_SECURITIES = [
     ("009816", "009816.TW"),
+    ("2891", "2891.TW"), ("2412", "2412.TW"),
+    ("SCHD", "SCHD"), ("USMV", "USMV"), ("CRON", "CRON"),
     ("00646", "00646.TW"),
     ("00713", "00713.TW"),
     ("VOO", "VOO"),
