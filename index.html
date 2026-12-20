@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#10151f">
 <link rel="manifest" href="manifest.webmanifest">
-<title>MONO WEALTH V27.1220.104100</title>
+<title>MONO WEALTH V27.1220.113200</title>
 <style>
 :root{
   font-family:-apple-system,BlinkMacSystemFont,'Noto Sans TC',sans-serif;
@@ -786,11 +786,11 @@ body.risk-mode #market-risk{padding-top:12px;}
 #pnlCalendarCard .calendar-cell.negative-day{background:#102d25}
 #pnlCalendarCard .calendar-amount.negative,
 #calendarDetail>p.negative,
-#calendarDetail .mw-calendar-attribution .negative,
+#calendarDetail .mw-calendar-attribution .positive,
 #calendarDetail [data-pnl-direction="gain"]{color:#ff747e}
 #pnlCalendarCard .calendar-amount.positive,
 #calendarDetail>p.positive,
-#calendarDetail .mw-calendar-attribution .positive,
+#calendarDetail .mw-calendar-attribution .negative,
 #calendarDetail [data-pnl-direction="loss"]{color:#63c895}
 #calendarDetail .mono-market-close-total{margin:6px 0;font-size:16px;font-weight:650}
 #calendarDetail .mono-market-close-detail li span{overflow-wrap:anywhere}
@@ -1271,7 +1271,7 @@ BTC/TWD 請輸入一枚 BTC 的台幣價格。
     }
     return result;
   };
-  const build='V27.1220.104100';
+  const build='V27.1220.113200';
   document.addEventListener('DOMContentLoaded',()=>{
     document.title='MONO WEALTH '+build;
     const versionLabel=document.querySelector('h1 small');
