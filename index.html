@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#10151f">
 <link rel="manifest" href="manifest.webmanifest">
-<title>MONO WEALTH V27.1220.113200</title>
+<title>MONO WEALTH V28.1222.0110</title>
 <style>
 :root{
   font-family:-apple-system,BlinkMacSystemFont,'Noto Sans TC',sans-serif;
@@ -1108,6 +1108,26 @@ body.risk-mode #market-risk{padding-top:12px;}
 </p>
 </div>
 
+<details class="card" id="monoCloudSection">
+  <summary>私人雲端庫存（只讀）</summary>
+  <p id="monoCloudStatus" role="status">未連線。讀取雲端不會覆蓋這台裝置。</p>
+  <button id="monoCloudConnect" type="button" disabled>連接 Google</button>
+  <button id="monoCloudPick" type="button" disabled>選擇私人檔案</button>
+  <button id="monoCloudRefresh" type="button">讀取最新庫存</button>
+  <button id="monoCloudDisconnect" type="button">中斷連線</button>
+  <ul id="monoCloudRows"></ul>
+  <details>
+    <summary>初次設定</summary>
+    <form id="monoCloudConfig" autocomplete="off">
+      <p>只填網頁公開識別資料，不填 OAuth Secret、Token 或個人資料。</p>
+      <label>網頁 Client ID<input type="text" id="monoCloudClient" required></label>
+      <label>Google Cloud 專案編號<input type="text" id="monoCloudProject" inputmode="numeric" required></label>
+      <label>受網站限制的 Picker 金鑰<input type="password" id="monoCloudPicker" required></label>
+      <button type="submit">儲存網頁設定</button>
+    </form>
+  </details>
+</details>
+
 <div class="card">
 <h2>行情與估值</h2>
 <small id="feedstatus">—</small>
@@ -1271,7 +1291,7 @@ BTC/TWD 請輸入一枚 BTC 的台幣價格。
     }
     return result;
   };
-  const build='V27.1220.113200';
+  const build='V28.1222.0110';
   document.addEventListener('DOMContentLoaded',()=>{
     document.title='MONO WEALTH '+build;
     const versionLabel=document.querySelector('h1 small');
@@ -2959,6 +2979,111 @@ main .watch-head .mono-nav-refresh[hidden],#marketRadar .mono-nav-refresh[hidden
    '<small>'+(event.estimated?'發行商試算，金額尚未定案':'已公告，未確認入帳')+(event.currency==='USD'?' · 美國日期、稅前美元':'')+sourceLink(event)+'</small></div>').join(''):'<p>目前未找到持倉中已公告、尚未確認入帳的配息。</p>')+
    '<p class="hint">每週五晚間檢查 · 最近核對 '+safe(shownDate(digest.twse_checked_at))+' · <a href="'+source+'" target="_blank" rel="noopener noreferrer">證交所配息</a>。台灣上市 ETF 每週自動更新；美股顯示另行查核的發行商資料。</p>';
  };
+})();
+</script>
+<script>
+(function () {
+  'use strict';
+  const scope='https://www.googleapis.com/auth/drive.file';
+  const key='mono_cloud_web_public_config_v1'; // public OAuth configuration only; no file ID, token, or portfolio
+  let oauth=null, token=null, expires=0, fileId=null, last=null, busy=false, serial=0, cfg=null;
+  const $=(s)=>document.getElementById(s);
+  const safe=(m)=>{ $('monoCloudStatus').textContent=m; };
+  const number=(x)=>typeof x==='number'&&Number.isFinite(x)&&x>=0;
+  const ymd=(x)=>typeof x==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().slice(0,10)===x;
+  function validate(x,old){
+    if(x?.schema!=='mono-portfolio-v1'||x.mode!=='readonly-projection'||!Number.isSafeInteger(x.version)||x.version<1||typeof x.updatedAt!=='string'||!Number.isFinite(Date.parse(x.updatedAt)))throw Error('這不是有效的 MONO WEALTH 雲端版本');
+    if(old&&(x.version<old.version||(x.version===old.version&&JSON.stringify(x)!==JSON.stringify(old))))throw Error('雲端版本較舊或同版本內容有異，已保留原資料');
+    const {positions,bank}=x.data||{};
+    if(!Array.isArray(positions)||!positions.length||positions.length>5000||!number(bank?.balance)||bank.currency!=='TWD'||!ymd(bank.date))throw Error('雲端持倉或銀行資料不完整');
+    const seen=new Set();
+    for(const a of positions){
+      if(typeof a?.id!=='string'||!/^[A-Za-z0-9_.-]{1,64}$/.test(a.id)||seen.has(a.id)||!number(a.qty)||a.qty<=0||!['USD','TWD'].includes(a.currency)||!number(a.cost)||(a.costTwd!==null&&!number(a.costTwd)))throw Error('雲端持倉含重複或未核對項目');
+      seen.add(a.id);
+    }
+    return x;
+  }
+  if(typeof module==='object'&&module.exports){module.exports={validate};return;}
+  const local=(id,currency)=>{
+    const a=typeof state!=='undefined'&&state.assets?.find(a=>a.id===id);
+    if(!a||a.currency!==currency||typeof position!=='function'||typeof fixedCost!=='function')return null;
+    return {q:Number(position(a).q),cost:fixedCost(a)};
+  };
+  function render(x){
+    const out=$('monoCloudRows');out.replaceChildren();
+    const list=document.createDocumentFragment(),rows=x.data.positions;let differences=0, total=0, incomplete=0;
+    for(const a of rows){
+      const row=document.createElement('li'),here=local(a.id,a.currency);
+      const matched=!!here&&Math.abs(here.q-a.qty)<1e-8&&((here.cost===null&&a.costTwd===null)||(typeof here.cost==='number'&&a.costTwd!==null&&Math.abs(here.cost-a.costTwd)<0.005));
+      if(!matched) differences++;
+      if(a.costTwd===null)incomplete++;else total+=a.costTwd;
+      row.textContent=a.id+' · '+a.qty.toLocaleString('zh-TW',{maximumFractionDigits:8})+' 股／單位 · 台幣成本 '+(a.costTwd===null?'待確認':a.costTwd.toLocaleString('zh-TW',{maximumFractionDigits:2}))+(matched?'':' · 與本機不同');
+      list.append(row);
+    }
+    out.append(list);
+    const bank=typeof state!=='undefined'?state.bankReserve?.balance:null;
+    safe('雲端 v'+x.version+'，'+rows.length+' 檔，投入 '+(incomplete?'成本未齊全':'NT$'+total.toLocaleString('zh-TW',{maximumFractionDigits:2}))+'，銀行 NT$'+x.data.bank.balance.toLocaleString('zh-TW')+(bank===x.data.bank.balance?'':'（與本機不同）')+'；雲端列中有 '+differences+' 檔與本機不同。只讀，未覆蓋本機。');
+  }
+  async function get(base,params,access){
+    const url=new URL(base);for(const [k,v] of Object.entries(params))url.searchParams.set(k,v);
+    const r=await fetch(url,{method:'GET',headers:{Authorization:'Bearer '+access},cache:'no-store',redirect:'error',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(10000)});
+    if(!r.ok)throw Error(r.status===401?'Google 授權已到期，請重新連接':r.status===403||r.status===404?'請用 Google 選檔器重新選擇私人 portfolio.json':'Google Drive 暫時無法讀取');
+    return r.json();
+  }
+  async function read(){
+    if(busy||!fileId||!token||Date.now()>=expires)return;
+    busy=true;const current=serial,access=token;
+    try{
+      const base='https://www.googleapis.com/drive/v3/files/'+encodeURIComponent(fileId);
+      const m=await get(base,{fields:'id,name,mimeType,ownedByMe,shared,trashed,permissions(type,role)'},access);
+      if(m.id!==fileId||m.name!=='portfolio.json'||m.mimeType!=='application/json'||!m.ownedByMe||m.shared!==false||m.trashed||m.permissions?.length!==1||m.permissions[0].type!=='user'||m.permissions[0].role!=='owner')throw Error('只接受你的私人 portfolio.json');
+      const x=await get(base,{alt:'media'},access);
+      if(current!==serial)return;
+      last=validate(x,last);render(last);
+    }catch(e){if(current===serial)safe((last?'保留上次顯示：':'未同步：')+(e?.message||'無法讀取雲端'));}
+    finally{busy=false;}
+  }
+  function showPicker(){
+    const p=google.picker, view=new p.DocsView(p.ViewId.DOCS).setMimeTypes('application/json').setOwnedByMe(true);
+    new p.PickerBuilder().addView(view).setOAuthToken(token).setDeveloperKey(cfg.pickerKey).setAppId(cfg.projectNumber).setOrigin(location.origin).setCallback((res)=>{
+      if(res.action!==p.Action.PICKED)return;
+      const d=res.docs?.[0];
+      if(!d||d.name!=='portfolio.json'||typeof d.id!=='string'||!/^[A-Za-z0-9_-]+$/.test(d.id))return safe('請選私人 portfolio.json');
+      if(fileId!==d.id){last=null;$('monoCloudRows').replaceChildren();}
+      serial++;fileId=d.id;void read();
+    }).build().setVisible(true);
+  }
+  const load=(u)=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.async=true;s.onload=ok;s.onerror=()=>no(Error('Google 登入服務無法載入'));document.head.append(s);});
+  let setup;
+  function init(){
+    if(!cfg||setup)return;
+    setup=Promise.all([load('https://accounts.google.com/gsi/client'),load('https://apis.google.com/js/api.js')]).then(()=>new Promise((ok,no)=>gapi.load('picker',{callback:ok,onerror:no,timeout:10000,ontimeout:no}))).then(()=>{
+      oauth=google.accounts.oauth2.initTokenClient({client_id:cfg.clientId,scope,include_granted_scopes:false,callback:r=>{
+        if(r.error||typeof r.access_token!=='string'||!google.accounts.oauth2.hasGrantedAllScopes(r,scope))return safe('未取得選定檔案的 Google 權限');
+        token=r.access_token;expires=Date.now()+Math.max(0,Number(r.expires_in)-60)*1000;
+        if(fileId)void read();else {safe('已登入，請點「選擇私人檔案」');$('monoCloudPick').disabled=false;}
+      },error_callback:()=>safe('登入視窗未完成，可重新連接')});
+      $('monoCloudConnect').disabled=false;
+    }).catch(()=>{setup=null;safe('Google 登入服務無法載入');});
+  }
+  function mount(){
+    $('monoCloudConfig').addEventListener('submit',e=>{
+      e.preventDefault();
+      const clientId=$('monoCloudClient').value.trim(), projectNumber=$('monoCloudProject').value.trim(),pickerKey=$('monoCloudPicker').value.trim();
+      if(!/^[-.a-z0-9]+\.apps\.googleusercontent\.com$/i.test(clientId)||!/^\d{6,20}$/.test(projectNumber)||!/^AIza[\w-]{20,80}$/.test(pickerKey))return safe('請填 Google 網頁 Client ID、專案編號，以及限定網站的 Picker 金鑰');
+      cfg={clientId,projectNumber,pickerKey};try{localStorage.setItem(key,JSON.stringify(cfg));}catch(_){}
+      serial++;token=null;fileId=null;last=null;oauth=null;setup=null;$('monoCloudRows').replaceChildren();init();
+    });
+    try{const a=JSON.parse(localStorage.getItem(key)||'null');if(a?.clientId&&a?.pickerKey&&a?.projectNumber){cfg=a;$('monoCloudClient').value=a.clientId;$('monoCloudProject').value=a.projectNumber;$('monoCloudPicker').value=a.pickerKey;}}catch(_){}
+    $('monoCloudSection').addEventListener('toggle',()=>{if($('monoCloudSection').open)init();});
+    $('monoCloudConnect').addEventListener('click',()=>oauth?.requestAccessToken({prompt:''}));
+    $('monoCloudPick').addEventListener('click',()=>{if(token&&Date.now()<expires)showPicker();else safe('請先連接 Google');});
+    $('monoCloudRefresh').addEventListener('click',()=>{if(token&&fileId&&Date.now()<expires)void read();else safe('請先連接 Google 並選擇私人檔案');});
+    $('monoCloudDisconnect').addEventListener('click',()=>{serial++;const old=token;token=null;expires=0;fileId=null;last=null;$('monoCloudPick').disabled=true;$('monoCloudRows').replaceChildren();safe('已中斷本機連線，沒有變更資料');if(old&&oauth)google.accounts.oauth2.revoke(old,()=>{});});
+    setInterval(()=>{if(!document.hidden&&token&&fileId&&Date.now()<expires)void read();},60000);
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden&&token&&fileId&&Date.now()<expires)void read();});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
 })();
 </script>
 </body>
