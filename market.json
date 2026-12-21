@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-21T08:57:35+00:00",
+  "updated_at": "2026-12-21T11:17:45+00:00",
   "fx": {
-    "value": 33.030998,
+    "value": 33.027,
     "date": "2026-12-21",
     "source": "Yahoo Finance daily bar (latest, may be intraday)",
     "session_closes": []
@@ -337,16 +337,16 @@
       ]
     },
     "BTC": {
-      "value": 1498738.924263,
+      "value": 1489042.77174,
       "date": "2026-12-21",
       "source": "Coinbase Exchange USD spot · USD/TWD converted",
-      "retrieved_at": "2026-12-21T08:56:52+00:00",
-      "quote_time": "2026-12-21T08:56:51.506480+00:00",
+      "retrieved_at": "2026-12-21T11:17:14+00:00",
+      "quote_time": "2026-12-21T11:17:13.729476+00:00",
       "quote_type": "usd_spot_converted",
       "currency": "TWD",
       "pair": "btc_twd",
-      "usd_price": 45373.71,
-      "usd_twd": 33.030998,
+      "usd_price": 45085.62,
+      "usd_twd": 33.027,
       "fx_date": "2026-12-21",
       "usd_source": "Coinbase Exchange USD spot"
     },
@@ -373,16 +373,16 @@
       "source": "富邦投信官方基金淨值 · 107A"
     },
     "ETH": {
-      "value": 49365.156821,
+      "value": 49104.87387,
       "date": "2026-12-21",
       "source": "Coinbase Exchange USD spot · USD/TWD converted",
-      "retrieved_at": "2026-12-21T08:56:52+00:00",
-      "quote_time": "2026-12-21T08:56:50.559778+00:00",
+      "retrieved_at": "2026-12-21T11:17:14+00:00",
+      "quote_time": "2026-12-21T11:17:12.942544+00:00",
       "quote_type": "usd_spot_converted",
       "currency": "TWD",
       "pair": "eth_twd",
-      "usd_price": 1494.51,
-      "usd_twd": 33.030998,
+      "usd_price": 1486.81,
+      "usd_twd": 33.027,
       "fx_date": "2026-12-21",
       "usd_source": "Coinbase Exchange USD spot"
     },
@@ -1515,7 +1515,104 @@
       ]
     }
   },
-  "extended_prices": {},
+  "extended_prices": {
+    "SCHD": {
+      "value": 34.089,
+      "date": "2026-12-21",
+      "retrieved_at": "2026-12-21T11:14:52+00:00",
+      "source": "Yahoo Finance 5m delayed intraday (extended where available)"
+    },
+    "VOO": {
+      "value": 671.6417,
+      "date": "2026-12-21",
+      "retrieved_at": "2026-12-21T11:03:41+00:00",
+      "source": "Yahoo Finance 5m delayed intraday (extended where available)"
+    },
+    "NVDA": {
+      "value": 144.39,
+      "date": "2026-12-21",
+      "retrieved_at": "2026-12-21T11:16:40+00:00",
+      "source": "Yahoo Finance 5m delayed intraday (extended where available)"
+    },
+    "KO": {
+      "value": 93.04,
+      "date": "2026-12-21",
+      "retrieved_at": "2026-12-21T10:52:59+00:00",
+      "source": "Yahoo Finance 5m delayed intraday (extended where available)"
+    },
+    "SGOV": {
+      "value": 100.2998,
+      "date": "2026-12-21",
+      "retrieved_at": "2026-12-21T11:15:14+00:00",
+      "source": "Yahoo Finance 5m delayed intraday (extended where available)"
+    },
+    "SPHY": {
+      "value": 22.2407,
+      "date": "2026-12-21",
+      "retrieved_at": "2026-12-21T09:57:47+00:00",
+      "source": "Yahoo Finance 5m delayed intraday (extended where available)"
+    },
+    "IAUM": {
+      "value": 36.3103,
+      "date": "2026-12-21",
+      "retrieved_at": "2026-12-21T10:44:00+00:00",
+      "source": "Yahoo Finance 5m delayed intraday (extended where available)"
+    },
+    "GLDM": {
+      "value": 72.06,
+      "date": "2026-12-21",
+      "retrieved_at": "2026-12-21T10:35:00+00:00",
+      "source": "Yahoo Finance 5m delayed intraday (extended where available)"
+    },
+    "O": {
+      "value": 57.96,
+      "date": "2026-12-21",
+      "retrieved_at": "2026-12-21T11:10:19+00:00",
+      "source": "Yahoo Finance 5m delayed intraday (extended where available)"
+    },
+    "QQQM": {
+      "value": 280.0106,
+      "date": "2026-12-21",
+      "retrieved_at": "2026-12-21T11:14:23+00:00",
+      "source": "Yahoo Finance 5m delayed intraday (extended where available)"
+    },
+    "TSLA": {
+      "value": 401.1,
+      "date": "2026-12-21",
+      "retrieved_at": "2026-12-21T11:16:48+00:00",
+      "source": "Yahoo Finance 5m delayed intraday (extended where available)"
+    },
+    "AAPL": {
+      "value": 337.0597,
+      "date": "2026-12-21",
+      "retrieved_at": "2026-12-21T11:16:40+00:00",
+      "source": "Yahoo Finance 5m delayed intraday (extended where available)"
+    },
+    "DIS": {
+      "value": 129.32,
+      "date": "2026-12-21",
+      "retrieved_at": "2026-12-21T10:25:00+00:00",
+      "source": "Yahoo Finance 5m delayed intraday (extended where available)"
+    },
+    "MCD": {
+      "value": 280.5,
+      "date": "2026-12-21",
+      "retrieved_at": "2026-12-21T09:30:00+00:00",
+      "source": "Yahoo Finance 5m delayed intraday (extended where available)"
+    },
+    "NKE": {
+      "value": 31.3595,
+      "date": "2026-12-21",
+      "retrieved_at": "2026-12-21T11:16:41+00:00",
+      "source": "Yahoo Finance 5m delayed intraday (extended where available)"
+    },
+    "LOGI": {
+      "value": 98.72,
+      "date": "2026-12-21",
+      "retrieved_at": "2026-12-21T09:44:00+00:00",
+      "source": "Yahoo Finance 5m delayed intraday (extended where available)"
+    }
+  },
   "market_calendar": {
     "tw": {
       "2026-12-06": null,
@@ -1550,7 +1647,7 @@
       "date": "2026-12-10",
       "trailing_yield_pct": 1.1845136218678816,
       "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-21T08:57:32+00:00"
+      "retrieved_at": "2026-12-21T11:17:45+00:00"
     },
     "00713": {
       "history": [
@@ -1571,7 +1668,7 @@
       "date": "2026-09-21",
       "trailing_yield_pct": 5.188355986700137,
       "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-21T08:57:30+00:00"
+      "retrieved_at": "2026-12-21T11:17:42+00:00"
     },
     "VOO": {
       "history": [
@@ -1596,7 +1693,7 @@
       "date": "2026-09-28",
       "trailing_yield_pct": 1.107499607439995,
       "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-21T08:57:30+00:00"
+      "retrieved_at": "2026-12-21T11:17:42+00:00"
     },
     "NVDA": {
       "history": [
@@ -1621,7 +1718,7 @@
       "date": "2026-12-02",
       "trailing_yield_pct": 0.5381673945746538,
       "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-21T08:57:30+00:00"
+      "retrieved_at": "2026-12-21T11:17:42+00:00"
     },
     "KO": {
       "history": [
@@ -1646,7 +1743,7 @@
       "date": "2026-12-01",
       "trailing_yield_pct": 2.2702934976534643,
       "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-21T08:57:30+00:00"
+      "retrieved_at": "2026-12-21T11:17:43+00:00"
     },
     "SGOV": {
       "history": [
@@ -1707,7 +1804,7 @@
       "date": "2026-12-18",
       "trailing_yield_pct": 3.9804566359511755,
       "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-21T08:57:30+00:00"
+      "retrieved_at": "2026-12-21T11:17:43+00:00"
     },
     "VRIG": {
       "history": [
@@ -1764,7 +1861,7 @@
       "date": "2026-11-23",
       "trailing_yield_pct": 4.471479856402074,
       "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-21T08:57:30+00:00"
+      "retrieved_at": "2026-12-21T11:17:43+00:00"
     },
     "FLRN": {
       "history": [
@@ -1821,7 +1918,7 @@
       "date": "2026-12-01",
       "trailing_yield_pct": 4.226267880364109,
       "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-21T08:57:30+00:00"
+      "retrieved_at": "2026-12-21T11:17:43+00:00"
     },
     "SPSB": {
       "history": [
@@ -1878,7 +1975,7 @@
       "date": "2026-12-01",
       "trailing_yield_pct": 4.400135180804327,
       "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-21T08:57:30+00:00"
+      "retrieved_at": "2026-12-21T11:17:43+00:00"
     },
     "IGLD": {
       "history": [
@@ -1935,7 +2032,7 @@
       "date": "2026-12-01",
       "trailing_yield_pct": 26.065761114839063,
       "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-21T08:57:31+00:00"
+      "retrieved_at": "2026-12-21T11:17:43+00:00"
     },
     "QQQM": {
       "history": [
@@ -1960,7 +2057,7 @@
       "date": "2026-09-21",
       "trailing_yield_pct": 0.47160009195198394,
       "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-21T08:57:31+00:00"
+      "retrieved_at": "2026-12-21T11:17:44+00:00"
     },
     "AAPL": {
       "history": [
@@ -1985,7 +2082,7 @@
       "date": "2026-11-12",
       "trailing_yield_pct": 0.31679297972545656,
       "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-21T08:57:31+00:00"
+      "retrieved_at": "2026-12-21T11:17:44+00:00"
     },
     "DIS": {
       "history": [
@@ -2002,7 +2099,7 @@
       "date": "2026-12-16",
       "trailing_yield_pct": 1.3553284291871295,
       "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-21T08:57:31+00:00"
+      "retrieved_at": "2026-12-21T11:17:44+00:00"
     },
     "COKE": {
       "history": [
@@ -2027,7 +2124,7 @@
       "date": "2026-10-23",
       "trailing_yield_pct": 0.4465082910985978,
       "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-21T08:57:31+00:00"
+      "retrieved_at": "2026-12-21T11:17:44+00:00"
     },
     "MCD": {
       "history": [
@@ -2052,7 +2149,7 @@
       "date": "2026-12-01",
       "trailing_yield_pct": 2.6574663271592427,
       "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-21T08:57:31+00:00"
+      "retrieved_at": "2026-12-21T11:17:44+00:00"
     },
     "NKE": {
       "history": [
@@ -2077,7 +2174,7 @@
       "date": "2026-12-01",
       "trailing_yield_pct": 5.165354330708661,
       "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-21T08:57:31+00:00"
+      "retrieved_at": "2026-12-21T11:17:44+00:00"
     },
     "LOGI": {
       "history": [
@@ -2090,7 +2187,7 @@
       "date": "2026-09-21",
       "trailing_yield_pct": 1.7011210006853545,
       "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-21T08:57:31+00:00"
+      "retrieved_at": "2026-12-21T11:17:45+00:00"
     },
     "PAAA": {
       "history": [
@@ -2147,7 +2244,7 @@
       "date": "2026-11-30",
       "trailing_yield_pct": 4.64376341987117,
       "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-21T08:57:30+00:00"
+      "retrieved_at": "2026-12-21T11:17:43+00:00"
     },
     "SPHY": {
       "history": [
@@ -2204,7 +2301,7 @@
       "date": "2026-12-01",
       "trailing_yield_pct": 7.504496402877697,
       "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-21T08:57:30+00:00"
+      "retrieved_at": "2026-12-21T11:17:43+00:00"
     },
     "O": {
       "history": [
@@ -2261,7 +2358,7 @@
       "date": "2026-11-30",
       "trailing_yield_pct": 5.596835321582994,
       "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-21T08:57:31+00:00"
+      "retrieved_at": "2026-12-21T11:17:44+00:00"
     },
     "9917": {
       "history": [
@@ -2274,7 +2371,7 @@
       "date": "2026-06-24",
       "trailing_yield_pct": 5.121293396226415,
       "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-21T08:57:31+00:00"
+      "retrieved_at": "2026-12-21T11:17:44+00:00"
     },
     "2891": {
       "history": [
@@ -2287,7 +2384,7 @@
       "date": "2026-07-13",
       "trailing_yield_pct": 4.521227929859457,
       "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-21T08:57:29+00:00"
+      "retrieved_at": "2026-12-21T11:17:42+00:00"
     },
     "2412": {
       "history": [
@@ -2300,7 +2397,7 @@
       "date": "2026-07-09",
       "trailing_yield_pct": 3.0144927536231885,
       "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-21T08:57:29+00:00"
+      "retrieved_at": "2026-12-21T11:17:42+00:00"
     },
     "SCHD": {
       "history": [
@@ -2325,7 +2422,7 @@
       "date": "2026-12-09",
       "trailing_yield_pct": 3.091547326456488,
       "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-21T08:57:29+00:00"
+      "retrieved_at": "2026-12-21T11:17:42+00:00"
     },
     "USMV": {
       "history": [
@@ -2350,7 +2447,7 @@
       "date": "2026-12-15",
       "trailing_yield_pct": 1.4027818466178799,
       "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-21T08:57:29+00:00"
+      "retrieved_at": "2026-12-21T11:17:42+00:00"
     }
   },
   "indices": {
