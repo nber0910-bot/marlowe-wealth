@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#10151f">
 <link rel="manifest" href="manifest.webmanifest">
-<title>MONO WEALTH V28.1223.0045</title>
+<title>MONO WEALTH V28.1223.1930</title>
 <style>
 :root{
   font-family:-apple-system,BlinkMacSystemFont,'Noto Sans TC',sans-serif;
@@ -1317,7 +1317,7 @@ const monoIsStarred=id=>monoStarredEquities.has(String(id).trim().toUpperCase())
     }
     return result;
   };
-  const build='V28.1223.0045';
+  const build='V28.1223.1930';
   document.addEventListener('DOMContentLoaded',()=>{
     document.title='MONO WEALTH '+build;
     const versionLabel=document.querySelector('h1 small');
@@ -2663,14 +2663,93 @@ function result(day){
  }
  return {day,prev,rows,missing,closed,newBuys,lagged,amount:rows.reduce((s,r)=>s+r.amount,0),base:rows.reduce((s,r)=>s+r.from,0)};
 }
+
+// From Dec 22 onward use actual session dates, not the day the file was captured.
+const modernStart='2026-12-22';
+function datedPool(){
+ return [...(dailyMarketArchive.observations||[]),
+   ...(feed.updated_at?[{date:twDate(),captured_at:feed.updated_at,fx:feed.fx,prices:feed.prices}]:[])]
+   .filter(r=>r.prices&&r.captured_at&&Number.isFinite(Date.parse(r.captured_at)))
+   .sort((a,b)=>Date.parse(b.captured_at)-Date.parse(a.captured_at));
+}
+function datedQuote(pool,id,exact,strict){
+ if(!dateValid(exact))return null;
+ for(const r of pool){
+   const q=id==='@FX'?r.fx:r.prices[id];
+   if(strict){
+     const close=q?.session_closes?.find(v=>v.date===exact&&validQuote(v));
+     if(close)return {...close,capture:r.captured_at};
+   }else if(q?.date===exact&&validQuote(q))return {...q,capture:r.captured_at};
+ }
+ return null;
+}
+function navAsOf(pool,id,day){
+ for(let i=0;i<=10;i++){
+   const d=priorDay(day,i);
+   for(const r of pool){
+     const q=r.prices[id];
+     if(!validQuote(q)||q.date!==d)continue;
+     if(Object.hasOwn(fubonIds,id)&&!officialFubon(q,id,d))continue;
+     return {...q,capture:r.captured_at};
+   }
+ }
+ return null;
+}
+function displayCloseDay(kind,day){
+ const end=kind==='us'?priorDay(day):day;
+ for(let i=0;i<=10;i++){const d=priorDay(end,i),status=sessionStatus(kind,d);if(status===true)return d;if(status===null)return null;}
+ return null;
+}
+function modernResult(day,p){
+ const prev=priorDay(day),rows=[],missing=[],closed=[],newBuys=[],lagged=[];
+ const periods={tw:sessionPair('tw',day),us:sessionPair('us',day)};
+ for(const a of state.assets||[]){
+   if(a.type==='bank')continue;
+   const nav=a.type==='fund',coin=a.type==='crypto';
+   const kind=nav?'nav':coin?'crypto':a.currency==='USD'?'us':a.currency==='TWD'?'tw':null;
+   const dates=nav||coin?{start:prev,end:day}:periods[kind];
+   const q=opening(a,dates?.start||prev,day);
+   if(q===null){if(position(a).q>0||state.trades.some(t=>t.asset===a.id&&t.date===day))missing.push(a.id+'（期初股數待核）');continue;}
+   if(!(q>1e-7)){if(position(a).q>0&&state.trades.some(t=>t.asset===a.id&&t.side==='buy'&&t.date>(dates?.start||prev)&&t.date<=day))newBuys.push(a.id);continue;}
+   if(dates?.closed){closed.push(a.id);continue;}
+   if(!dates){missing.push(a.id+'（交易日待核）');continue;}
+   const strict=kind==='us'||kind==='tw';
+   const before=nav?navAsOf(p,a.id,dates.start):datedQuote(p,a.id,dates.start,strict);
+   const after=nav?navAsOf(p,a.id,dates.end):datedQuote(p,a.id,dates.end,strict);
+   const usedLag=!!(nav&&before&&after&&(before.date!==dates.start||after.date!==dates.end));
+   if(state.trades.some(t=>t.asset===a.id&&t.date>dates.start&&t.date<=day&&(t.side==='sell'||t.estimated))){missing.push(a.id+'（期間部位待核）');continue;}
+   const fx0=a.currency==='USD'?Number(datedQuote(p,'@FX',dates.start,false)?.value):1;
+   const fx1=a.currency==='USD'?Number(datedQuote(p,'@FX',dates.end,false)?.value):1;
+   if(!before||!after||!(fx0>0&&fx1>0)||!['TWD','USD'].includes(a.currency)){missing.push(a.id);continue;}
+   const from=q*before.value*fx0,to=q*after.value*fx1,amount=to-from;
+   if(!Number.isFinite(amount)){missing.push(a.id);continue;}
+   if(usedLag)lagged.push(a.id);
+   rows.push({id:a.id,name:a.name,amount,start:before.date,end:after.date,from,to,usedLag,fx:q*after.value*(fx1-fx0)});
+ }
+ const assets=new Map((state.assets||[]).map(a=>[a.id,a]));
+ const ids=[...new Set(p.flatMap(r=>Object.keys(r.prices||{})))];
+ const quotes=[];
+ for(const id of ids){
+   const a=assets.get(id);
+   const nav=a?.type==='fund'||/^(FUBON_|YUANTA_)/.test(id);
+   const coin=a?.type==='crypto'||['BTC','ETH'].includes(id);
+   const kind=nav?'nav':coin?'crypto':a?.currency==='TWD'||/^\d/.test(id)?'tw':'us';
+   const target=nav||coin?day:displayCloseDay(kind,day);
+   const q=nav?navAsOf(p,id,day):datedQuote(p,id,target,!coin);
+   if(q)quotes.push({id,value:q.value,date:q.date,source:q.source||'來源未記錄',capture:q.capture,lag:nav&&q.date!==day});
+ }
+ return {day,prev,rows,missing,closed,newBuys,lagged,quotes,amount:rows.reduce((sum,r)=>sum+r.amount,0),base:rows.reduce((sum,r)=>sum+r.from,0),modern:true};
+}
+
 const originalDaily=calendarDailyChanges;
 let currentModel=new Map();
 calendarDailyChanges=function(){
  const all=originalDaily.apply(this,arguments);
  for(const [day,x] of currentModel){
-  if(!all[day]&&x.rows.length&&!x.missing.length&&!x.lagged.length&&x.base>0){
+  if(x.modern)delete all[day]; // stale mixed-date comparisons must not appear complete
+  if(!all[day]&&x.rows.length&&!x.missing.length&&(x.modern||!x.lagged.length)&&x.base>0){
    all[day]={amount:x.amount,pct:x.amount/x.base*100,previous:{date:x.prev,value:x.base},current:{date:day,value:x.base+x.amount},
-     method:'按各市場收盤日、期初股數與參考匯率估算。非券商日結。',provisional:true};
+     method:'按各市場收盤日、期初股數與參考匯率估算。非券商日結。'+(x.modern&&x.lagged.length?' 基金沿用已公布淨值（暫估）。':''),provisional:true};
   }
  }
  return all;
@@ -2703,13 +2782,13 @@ function decorate(){
    const signed=amount=>(amount<0?'−':amount>0?'+':'')+'NT$'+Math.abs(amount).toLocaleString('zh-TW',{minimumFractionDigits:2,maximumFractionDigits:2});
    const partial=Boolean(x.rows.length&&x.missing.length);
    const intro=detail.firstElementChild?.nextElementSibling;
-   if((partial||x.lagged.length)&&intro?.tagName==='P'){
+   if((partial||(!x.modern&&x.lagged.length))&&intro?.tagName==='P'){
     const total=tone(make('p',(partial?'部分損益 ':'暫估 ')+signed(x.amount),'mono-market-close-total'),x.amount);
     intro.replaceWith(total);
    }
    const sec=make('section',undefined,'mw-calendar-attribution mono-market-close-detail');
    sec.append(make('h4',x.rows.length?'這天哪些標的影響損益？':'暫無可核對的行情對'));
-   sec.append(make('p','依各市場實際報價日比較期初部位，含匯率；不含新買本金、股息或賣出損益。'+(partial?'部分損益不併入月總額。':x.lagged.length?'沿用前一日已公布基金淨值，先不併入月總額。':''),'hint'));
+   sec.append(make('p','依各市場實際報價日比較期初部位，含匯率；不含新買本金、股息或賣出損益。'+(partial?'部分損益不併入月總額。':x.lagged.length?(x.modern?'基金沿用最近已公布淨值，列為暫估。':'沿用前一日已公布基金淨值，先不併入月總額。'):''),'hint'));
    const ordered=x.rows.slice().sort((a,b)=>Math.abs(b.amount)-Math.abs(a.amount)||a.id.localeCompare(b.id));
    for(const [label,rows] of [['拖累損益',ordered.filter(r=>r.amount<0)],['拉高損益',ordered.filter(r=>r.amount>0)]]){
     if(!rows.length)continue;
@@ -2736,12 +2815,33 @@ function decorate(){
    const summary=detail.firstElementChild?.nextElementSibling;
    if(summary?.tagName==='P')summary.after(sec);
    else detail.append(sec);
+    if(x.modern&&x.quotes.length){
+      const raw=[...detail.children].find(n=>n.tagName==='H4'&&n.textContent.includes('當日可得行情'));
+      const quoteBox=make('section',undefined,'mono-dated-quotes');
+      quoteBox.append(make('h4','▣ 當日行情（交易日配對）'),make('p','台股依台灣交易日、美股依台灣當日可得的最近收盤；基金顯示已公布淨值，幣價為當日觀測，非同步券商日結。','hint'));
+      for(const q of x.quotes){
+        const node=make('div',undefined,'calendar-archive-entry');
+        node.append(make('b',q.id),document.createTextNode('：'+new Intl.NumberFormat('zh-TW',{maximumFractionDigits:8}).format(q.value)),make('small','報價日期 '+q.date+' · '+q.source+(q.lag?' · 沿用已公布淨值':'')+(q.capture?' · 擷取 '+taiwanTime(q.capture):'')));
+        quoteBox.append(node);
+      }
+      if(raw){
+        const box=make('details');box.append(make('summary','原始封存行情（供核對）'));
+        raw.before(quoteBox,box);
+        let n=raw;while(n){const next=n.nextElementSibling;box.append(n);n=next;}
+      }else detail.append(quoteBox);
+    }
  }
 }
 const originalCalendar=renderCalendar;
 renderCalendar=function(){
  const saved=originalDaily();
  currentModel=twDate()>=first&&!saved[first]?new Map([[first,result(first)]]):new Map();
+ const p=datedPool(),today=twDate();
+ // Keep older calendar figures intact; rebuild newer days using dated public quotes only.
+ const prefix=calendarDate.getFullYear()+'-'+String(calendarDate.getMonth()+1).padStart(2,'0');
+ const recent=new Set([...p.map(r=>r.date).filter(d=>dateValid(d)&&d>=modernStart&&d<=today),today]);
+ for(let n=0;n<31;n++){const d=prefix+'-'+String(n+1).padStart(2,'0');if(dateValid(d)&&new Date(d+'T00:00:00Z').toISOString().slice(0,10)===d&&d>=modernStart&&d<=today)recent.add(d);}
+ for(const day of [...recent].sort())if(day>=modernStart&&day<=today)currentModel.set(day,modernResult(day,p));
  const r=originalCalendar.apply(this,arguments);decorate();return r;
 };
 renderCalendar();
