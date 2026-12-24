@@ -12526,6 +12526,1529 @@
       "kind": "latest_available_observation",
       "note": "Mixed quote dates; NOT verified synchronized closing P&L.",
       "formal": false
+    },
+    {
+      "date": "2026-12-25",
+      "captured_at": "2026-12-25T03:32:37.210634+08:00",
+      "market_updated_at": "2026-12-24T19:10:36+00:00",
+      "fx": {
+        "value": 32.987999,
+        "date": "2026-12-24",
+        "source": "Yahoo Finance daily bar (latest, may be intraday)",
+        "session_closes": []
+      },
+      "prices": {
+        "2330": {
+          "value": 2120.0,
+          "date": "2026-12-24",
+          "source": "Yahoo Finance daily bar (latest, may be intraday)",
+          "session_closes": [
+            {
+              "date": "2026-12-15",
+              "value": 2000.0,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-16",
+              "value": 2020.0,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-17",
+              "value": 2090.0,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-18",
+              "value": 2125.0,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-21",
+              "value": 2195.0,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-22",
+              "value": 2145.0,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-23",
+              "value": 2065.0,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-24",
+              "value": 2120.0,
+              "source": "Yahoo Finance completed daily bar"
+            }
+          ]
+        },
+        "9917": {
+          "value": 105.0,
+          "date": "2026-12-24",
+          "source": "Yahoo Finance daily bar (latest, may be intraday)",
+          "session_closes": [
+            {
+              "date": "2026-12-15",
+              "value": 105.5,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-16",
+              "value": 104.0,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-17",
+              "value": 105.0,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-18",
+              "value": 105.5,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-21",
+              "value": 106.0,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-22",
+              "value": 106.0,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-23",
+              "value": 104.5,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-24",
+              "value": 105.0,
+              "source": "Yahoo Finance completed daily bar"
+            }
+          ]
+        },
+        "009816": {
+          "value": 13.05,
+          "date": "2026-12-24",
+          "source": "Yahoo Finance daily bar (latest, may be intraday)",
+          "session_closes": [
+            {
+              "date": "2026-12-14",
+              "value": 12.84,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-15",
+              "value": 12.51,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-16",
+              "value": 12.75,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-17",
+              "value": 13.22,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-18",
+              "value": 13.2,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-22",
+              "value": 13.23,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-23",
+              "value": 12.75,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-24",
+              "value": 13.05,
+              "source": "Yahoo Finance completed daily bar"
+            }
+          ]
+        },
+        "00646": {
+          "value": 77.099998,
+          "date": "2026-12-24",
+          "source": "Yahoo Finance daily bar (latest, may be intraday)",
+          "session_closes": [
+            {
+              "date": "2026-12-14",
+              "value": 73.900002,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-15",
+              "value": 73.400002,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-16",
+              "value": 72.5,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-17",
+              "value": 73.199997,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-18",
+              "value": 74.800003,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-22",
+              "value": 76.650002,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-23",
+              "value": 76.25,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-24",
+              "value": 77.099998,
+              "source": "Yahoo Finance completed daily bar"
+            }
+          ]
+        },
+        "00713": {
+          "value": 57.799999,
+          "date": "2026-12-24",
+          "source": "Yahoo Finance daily bar (latest, may be intraday)",
+          "session_closes": [
+            {
+              "date": "2026-12-14",
+              "value": 59.25,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-15",
+              "value": 58.450001,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-16",
+              "value": 58.599998,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-17",
+              "value": 58.75,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-18",
+              "value": 59.099998,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-22",
+              "value": 58.0,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-23",
+              "value": 57.5,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-24",
+              "value": 57.799999,
+              "source": "Yahoo Finance completed daily bar"
+            }
+          ]
+        },
+        "VOO": {
+          "value": 680.679993,
+          "date": "2026-12-24",
+          "source": "Yahoo Finance daily bar (latest, may be intraday)",
+          "session_closes": [
+            {
+              "date": "2026-12-15",
+              "value": 633.02002,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-16",
+              "value": 639.830017,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-17",
+              "value": 660.950012,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-18",
+              "value": 670.700012,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-21",
+              "value": 672.5,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-22",
+              "value": 669.940002,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-23",
+              "value": 675.390015,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-24",
+              "value": 680.679993,
+              "source": "Yahoo Finance completed daily bar"
+            }
+          ]
+        },
+        "NVDA": {
+          "value": 141.830002,
+          "date": "2026-12-24",
+          "source": "Yahoo Finance daily bar (latest, may be intraday)",
+          "session_closes": [
+            {
+              "date": "2026-12-15",
+              "value": 119.220001,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-16",
+              "value": 123.279999,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-17",
+              "value": 137.770004,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-18",
+              "value": 141.220001,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-21",
+              "value": 141.440002,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-22",
+              "value": 134.929993,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-23",
+              "value": 140.809998,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-24",
+              "value": 141.830002,
+              "source": "Yahoo Finance completed daily bar"
+            }
+          ]
+        },
+        "BTC": {
+          "value": 1596040.542098,
+          "date": "2026-12-24",
+          "source": "Coinbase Exchange USD spot · USD/TWD converted",
+          "retrieved_at": "2026-12-24T19:09:56+00:00",
+          "quote_time": "2026-12-24T19:09:55.477359+00:00",
+          "quote_type": "usd_spot_converted",
+          "currency": "TWD",
+          "pair": "btc_twd",
+          "usd_price": 48382.46,
+          "usd_twd": 32.987999,
+          "fx_date": "2026-12-24",
+          "usd_source": "Coinbase Exchange USD spot"
+        },
+        "YUANTA_NEW": {
+          "value": 112.65,
+          "date": "2026-12-24",
+          "source": "元大投信官方基金淨值 · 元大新主流基金-新台幣A類型",
+          "source_url": "https://www.yuantafunds.com/myfund/information/1013"
+        },
+        "YUANTA_DIV": {
+          "value": 34.99,
+          "date": "2026-12-24",
+          "source": "元大投信官方基金淨值 · 元大台灣高股息優質龍頭基金-新台幣A類型不配息",
+          "source_url": "https://www.yuantafunds.com/myfund/information/1202"
+        },
+        "FUBON_SP500": {
+          "value": 11.42,
+          "date": "2026-12-18",
+          "source": "富邦投信官方基金淨值 · 106A"
+        },
+        "FUBON_NASDAQ100": {
+          "value": 11.44,
+          "date": "2026-12-18",
+          "source": "富邦投信官方基金淨值 · 107A"
+        },
+        "ETH": {
+          "value": 50722.677142,
+          "date": "2026-12-24",
+          "source": "Coinbase Exchange USD spot · USD/TWD converted",
+          "retrieved_at": "2026-12-24T19:09:56+00:00",
+          "quote_time": "2026-12-24T19:09:53.945850+00:00",
+          "quote_type": "usd_spot_converted",
+          "currency": "TWD",
+          "pair": "eth_twd",
+          "usd_price": 1537.61,
+          "usd_twd": 32.987999,
+          "fx_date": "2026-12-24",
+          "usd_source": "Coinbase Exchange USD spot"
+        },
+        "KO": {
+          "value": 94.07,
+          "date": "2026-12-24",
+          "source": "Yahoo Finance daily bar (latest, may be intraday)",
+          "session_closes": [
+            {
+              "date": "2026-12-15",
+              "value": 93.330002,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-16",
+              "value": 93.139999,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-17",
+              "value": 92.790001,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-18",
+              "value": 93.379997,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-21",
+              "value": 92.779999,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-22",
+              "value": 93.279999,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-23",
+              "value": 93.589996,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-24",
+              "value": 94.07,
+              "source": "Yahoo Finance completed daily bar"
+            }
+          ]
+        },
+        "SGOV": {
+          "value": 100.370003,
+          "date": "2026-12-24",
+          "source": "Yahoo Finance daily bar (latest, may be intraday)",
+          "session_closes": [
+            {
+              "date": "2026-12-15",
+              "value": 100.57,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-16",
+              "value": 100.580002,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-17",
+              "value": 100.580002,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-18",
+              "value": 100.290001,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-21",
+              "value": 100.300003,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-22",
+              "value": 100.300003,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-23",
+              "value": 100.330002,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-24",
+              "value": 100.370003,
+              "source": "Yahoo Finance completed daily bar"
+            }
+          ]
+        },
+        "GLDM": {
+          "value": 71.790001,
+          "date": "2026-12-24",
+          "source": "Yahoo Finance daily bar (latest, may be intraday)",
+          "session_closes": [
+            {
+              "date": "2026-12-15",
+              "value": 73.209999,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-16",
+              "value": 72.349998,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-17",
+              "value": 73.230003,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-18",
+              "value": 72.120003,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-21",
+              "value": 71.529999,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-22",
+              "value": 71.209999,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-23",
+              "value": 71.559998,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-24",
+              "value": 71.790001,
+              "source": "Yahoo Finance completed daily bar"
+            }
+          ]
+        },
+        "IGLD": {
+          "value": 17.59,
+          "date": "2026-12-24",
+          "source": "Yahoo Finance daily bar (latest, may be intraday)",
+          "session_closes": [
+            {
+              "date": "2026-12-15",
+              "value": 17.799999,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-16",
+              "value": 17.65,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-17",
+              "value": 17.889999,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-18",
+              "value": 17.639999,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-21",
+              "value": 17.51,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-22",
+              "value": 17.450001,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-23",
+              "value": 17.52,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-24",
+              "value": 17.59,
+              "source": "Yahoo Finance completed daily bar"
+            }
+          ]
+        },
+        "QQQM": {
+          "value": 280.380005,
+          "date": "2026-12-24",
+          "source": "Yahoo Finance daily bar (latest, may be intraday)",
+          "session_closes": [
+            {
+              "date": "2026-12-15",
+              "value": 257.950012,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-16",
+              "value": 263.01001,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-17",
+              "value": 274.839996,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-18",
+              "value": 279.049988,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-21",
+              "value": 279.209991,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-22",
+              "value": 275.609985,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-23",
+              "value": 278.890015,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-24",
+              "value": 280.380005,
+              "source": "Yahoo Finance completed daily bar"
+            }
+          ]
+        },
+        "TSLA": {
+          "value": 393.519989,
+          "date": "2026-12-24",
+          "source": "Yahoo Finance daily bar (latest, may be intraday)",
+          "session_closes": [
+            {
+              "date": "2026-12-15",
+              "value": 366.179993,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-16",
+              "value": 363.559998,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-17",
+              "value": 376.029999,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-18",
+              "value": 393.329987,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-21",
+              "value": 391.540009,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-22",
+              "value": 392.160004,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-23",
+              "value": 394.019989,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-24",
+              "value": 393.519989,
+              "source": "Yahoo Finance completed daily bar"
+            }
+          ]
+        },
+        "AAPL": {
+          "value": 345.670013,
+          "date": "2026-12-24",
+          "source": "Yahoo Finance daily bar (latest, may be intraday)",
+          "session_closes": [
+            {
+              "date": "2026-12-15",
+              "value": 327.679993,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-16",
+              "value": 326.570007,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-17",
+              "value": 328.730011,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-18",
+              "value": 337.76001,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-21",
+              "value": 342.01001,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-22",
+              "value": 341.540009,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-23",
+              "value": 342.429993,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-24",
+              "value": 345.670013,
+              "source": "Yahoo Finance completed daily bar"
+            }
+          ]
+        },
+        "DIS": {
+          "value": 136.270004,
+          "date": "2026-12-24",
+          "source": "Yahoo Finance daily bar (latest, may be intraday)",
+          "session_closes": [
+            {
+              "date": "2026-12-15",
+              "value": 129.720001,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-16",
+              "value": 126.239998,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-17",
+              "value": 126.370003,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-18",
+              "value": 129.119995,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-21",
+              "value": 130.729996,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-22",
+              "value": 132.149994,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-23",
+              "value": 134.940002,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-24",
+              "value": 136.270004,
+              "source": "Yahoo Finance completed daily bar"
+            }
+          ]
+        },
+        "COKE": {
+          "value": 226.660004,
+          "date": "2026-12-24",
+          "source": "Yahoo Finance daily bar (latest, may be intraday)",
+          "session_closes": [
+            {
+              "date": "2026-12-15",
+              "value": 207.330002,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-16",
+              "value": 211.889999,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-17",
+              "value": 213.440002,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-18",
+              "value": 223.960007,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-21",
+              "value": 218.850006,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-22",
+              "value": 223.210007,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-23",
+              "value": 223.699997,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-24",
+              "value": 226.660004,
+              "source": "Yahoo Finance completed daily bar"
+            }
+          ]
+        },
+        "VRIG": {
+          "value": 24.965,
+          "date": "2026-12-24",
+          "source": "Yahoo Finance daily bar (latest, may be intraday)",
+          "session_closes": [
+            {
+              "date": "2026-12-15",
+              "value": 25.055,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-16",
+              "value": 25.049999,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-17",
+              "value": 25.059999,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-18",
+              "value": 25.07,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-21",
+              "value": 24.955,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-22",
+              "value": 24.945,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-23",
+              "value": 24.955,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-24",
+              "value": 24.965,
+              "source": "Yahoo Finance completed daily bar"
+            }
+          ]
+        },
+        "FLRN": {
+          "value": 30.67,
+          "date": "2026-12-24",
+          "source": "Yahoo Finance daily bar (latest, may be intraday)",
+          "session_closes": [
+            {
+              "date": "2026-12-15",
+              "value": 30.73,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-16",
+              "value": 30.74,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-17",
+              "value": 30.74,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-18",
+              "value": 30.76,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-21",
+              "value": 30.77,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-22",
+              "value": 30.66,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-23",
+              "value": 30.65,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-24",
+              "value": 30.67,
+              "source": "Yahoo Finance completed daily bar"
+            }
+          ]
+        },
+        "SPSB": {
+          "value": 29.5,
+          "date": "2026-12-24",
+          "source": "Yahoo Finance daily bar (latest, may be intraday)",
+          "session_closes": [
+            {
+              "date": "2026-12-15",
+              "value": 29.620001,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-16",
+              "value": 29.610001,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-17",
+              "value": 29.58,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-18",
+              "value": 29.59,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-21",
+              "value": 29.58,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-22",
+              "value": 29.469999,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-23",
+              "value": 29.48,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-24",
+              "value": 29.5,
+              "source": "Yahoo Finance completed daily bar"
+            }
+          ]
+        },
+        "MCD": {
+          "value": 287.029999,
+          "date": "2026-12-24",
+          "source": "Yahoo Finance daily bar (latest, may be intraday)",
+          "session_closes": [
+            {
+              "date": "2026-12-15",
+              "value": 282.709991,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-16",
+              "value": 279.0,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-17",
+              "value": 279.679993,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-18",
+              "value": 282.600006,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-21",
+              "value": 281.540009,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-22",
+              "value": 283.910004,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-23",
+              "value": 284.839996,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-24",
+              "value": 287.029999,
+              "source": "Yahoo Finance completed daily bar"
+            }
+          ]
+        },
+        "NKE": {
+          "value": 33.290001,
+          "date": "2026-12-24",
+          "source": "Yahoo Finance daily bar (latest, may be intraday)",
+          "session_closes": [
+            {
+              "date": "2026-12-15",
+              "value": 33.799999,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-16",
+              "value": 33.59,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-17",
+              "value": 34.009998,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-18",
+              "value": 31.75,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-21",
+              "value": 32.389999,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-22",
+              "value": 32.619999,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-23",
+              "value": 33.009998,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-24",
+              "value": 33.290001,
+              "source": "Yahoo Finance completed daily bar"
+            }
+          ]
+        },
+        "LOGI": {
+          "value": 99.205002,
+          "date": "2026-12-24",
+          "source": "Yahoo Finance daily bar (latest, may be intraday)",
+          "session_closes": [
+            {
+              "date": "2026-12-15",
+              "value": 88.709999,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-16",
+              "value": 91.470001,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-17",
+              "value": 94.120003,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-18",
+              "value": 97.230003,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-21",
+              "value": 97.209999,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-22",
+              "value": 98.580002,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-23",
+              "value": 98.610001,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-24",
+              "value": 99.205002,
+              "source": "Yahoo Finance completed daily bar"
+            }
+          ]
+        },
+        "PAAA": {
+          "value": 51.290001,
+          "date": "2026-12-24",
+          "source": "Yahoo Finance daily bar (latest, may be intraday)",
+          "session_closes": [
+            {
+              "date": "2026-12-15",
+              "value": 51.419998,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-16",
+              "value": 51.41,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-17",
+              "value": 51.43,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-18",
+              "value": 51.23,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-21",
+              "value": 51.25,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-22",
+              "value": 51.25,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-23",
+              "value": 51.259998,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-24",
+              "value": 51.290001,
+              "source": "Yahoo Finance completed daily bar"
+            }
+          ]
+        },
+        "IAUM": {
+          "value": 36.169998,
+          "date": "2026-12-24",
+          "source": "Yahoo Finance daily bar (latest, may be intraday)",
+          "session_closes": [
+            {
+              "date": "2026-12-15",
+              "value": 36.880001,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-16",
+              "value": 36.450001,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-17",
+              "value": 36.889999,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-18",
+              "value": 36.34,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-21",
+              "value": 36.040001,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-22",
+              "value": 35.869999,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-23",
+              "value": 36.060001,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-24",
+              "value": 36.169998,
+              "source": "Yahoo Finance completed daily bar"
+            }
+          ]
+        },
+        "SPHY": {
+          "value": 22.209999,
+          "date": "2026-12-24",
+          "source": "Yahoo Finance daily bar (latest, may be intraday)",
+          "session_closes": [
+            {
+              "date": "2026-12-15",
+              "value": 22.139999,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-16",
+              "value": 22.139999,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-17",
+              "value": 22.18,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-18",
+              "value": 22.24,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-21",
+              "value": 22.290001,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-22",
+              "value": 22.139999,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-23",
+              "value": 22.17,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-24",
+              "value": 22.209999,
+              "source": "Yahoo Finance completed daily bar"
+            }
+          ]
+        },
+        "O": {
+          "value": 59.93,
+          "date": "2026-12-24",
+          "source": "Yahoo Finance daily bar (latest, may be intraday)",
+          "session_closes": [
+            {
+              "date": "2026-12-15",
+              "value": 58.490002,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-16",
+              "value": 57.98,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-17",
+              "value": 58.619999,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-18",
+              "value": 58.139999,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-21",
+              "value": 58.23,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-22",
+              "value": 58.900002,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-23",
+              "value": 59.099998,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-24",
+              "value": 59.93,
+              "source": "Yahoo Finance completed daily bar"
+            }
+          ]
+        },
+        "2891": {
+          "value": 56.400002,
+          "date": "2026-12-24",
+          "source": "Yahoo Finance daily bar (latest, may be intraday)",
+          "session_closes": [
+            {
+              "date": "2026-12-15",
+              "value": 55.299999,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-16",
+              "value": 54.599998,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-17",
+              "value": 54.599998,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-18",
+              "value": 52.799999,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-21",
+              "value": 55.299999,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-22",
+              "value": 55.099998,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-23",
+              "value": 55.200001,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-24",
+              "value": 56.400002,
+              "source": "Yahoo Finance completed daily bar"
+            }
+          ]
+        },
+        "2412": {
+          "value": 170.0,
+          "date": "2026-12-24",
+          "source": "Yahoo Finance daily bar (latest, may be intraday)",
+          "session_closes": [
+            {
+              "date": "2026-12-15",
+              "value": 172.5,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-16",
+              "value": 173.5,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-17",
+              "value": 171.0,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-18",
+              "value": 172.5,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-21",
+              "value": 172.5,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-22",
+              "value": 172.5,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-23",
+              "value": 169.5,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-24",
+              "value": 170.0,
+              "source": "Yahoo Finance completed daily bar"
+            }
+          ]
+        },
+        "SCHD": {
+          "value": 34.82,
+          "date": "2026-12-24",
+          "source": "Yahoo Finance daily bar (latest, may be intraday)",
+          "session_closes": [
+            {
+              "date": "2026-12-15",
+              "value": 33.040001,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-16",
+              "value": 33.169998,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-17",
+              "value": 33.689999,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-18",
+              "value": 34.189999,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-21",
+              "value": 34.189999,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-22",
+              "value": 34.34,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-23",
+              "value": 34.509998,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-24",
+              "value": 34.82,
+              "source": "Yahoo Finance completed daily bar"
+            }
+          ]
+        },
+        "USMV": {
+          "value": 103.220001,
+          "date": "2026-12-24",
+          "source": "Yahoo Finance daily bar (latest, may be intraday)",
+          "session_closes": [
+            {
+              "date": "2026-12-15",
+              "value": 97.949997,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-16",
+              "value": 98.389999,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-17",
+              "value": 100.129997,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-18",
+              "value": 101.370003,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-21",
+              "value": 101.559998,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-22",
+              "value": 101.790001,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-23",
+              "value": 102.330002,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-24",
+              "value": 103.220001,
+              "source": "Yahoo Finance completed daily bar"
+            }
+          ]
+        },
+        "CRON": {
+          "value": 2.93,
+          "date": "2026-12-24",
+          "source": "Yahoo Finance daily bar (latest, may be intraday)",
+          "session_closes": [
+            {
+              "date": "2026-12-15",
+              "value": 2.99,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-16",
+              "value": 2.93,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-17",
+              "value": 2.96,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-18",
+              "value": 2.94,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-21",
+              "value": 2.905,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-22",
+              "value": 2.89,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-23",
+              "value": 2.915,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-24",
+              "value": 2.93,
+              "source": "Yahoo Finance completed daily bar"
+            }
+          ]
+        }
+      },
+      "kind": "latest_available_observation",
+      "note": "Mixed quote dates; NOT verified synchronized closing P&L.",
+      "formal": false
     }
   ]
 }
