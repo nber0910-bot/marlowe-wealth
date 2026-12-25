@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T18:58:58+00:00",
+  "updated_at": "2026-12-25T18:52:02+00:00",
   "metrics": {
     "vix": {
       "value": 15.68,
@@ -8,11 +8,11 @@
       "unit": "index"
     },
     "dxy": {
-      "value": 106.064,
+      "value": 106.06,
       "date": "2026-12-24",
       "source": "Yahoo Finance · DX-Y.NYB (delayed)",
       "unit": "index",
-      "change_5d_pct": 0.013
+      "change_5d_pct": 0.009
     },
     "us10y": {
       "value": 5.02,
