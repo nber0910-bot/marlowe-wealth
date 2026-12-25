@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T10:36:18+00:00",
+  "updated_at": "2026-12-25T13:19:54+00:00",
   "fx": {
     "value": 32.992001,
     "date": "2026-12-25",
@@ -363,14 +363,380 @@
       "source_url": "https://www.yuantafunds.com/myfund/information/1202"
     },
     "FUBON_SP500": {
-      "value": 11.42,
-      "date": "2026-12-18",
-      "source": "富邦投信官方基金淨值 · 106A"
+      "date": "2026-12-23",
+      "value": 11.53,
+      "source": "富邦投信官方基金淨值 · 106A",
+      "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=106A",
+      "nav_history": [
+        {
+          "date": "2026-11-11",
+          "value": 11.8,
+          "source": "富邦投信官方基金淨值 · 106A",
+          "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=106A"
+        },
+        {
+          "date": "2026-11-12",
+          "value": 11.77,
+          "source": "富邦投信官方基金淨值 · 106A",
+          "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=106A"
+        },
+        {
+          "date": "2026-11-13",
+          "value": 11.7,
+          "source": "富邦投信官方基金淨值 · 106A",
+          "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=106A"
+        },
+        {
+          "date": "2026-11-16",
+          "value": 11.5,
+          "source": "富邦投信官方基金淨值 · 106A",
+          "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=106A"
+        },
+        {
+          "date": "2026-11-17",
+          "value": 11.37,
+          "source": "富邦投信官方基金淨值 · 106A",
+          "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=106A"
+        },
+        {
+          "date": "2026-11-18",
+          "value": 11.39,
+          "source": "富邦投信官方基金淨值 · 106A",
+          "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=106A"
+        },
+        {
+          "date": "2026-11-19",
+          "value": 11.16,
+          "source": "富邦投信官方基金淨值 · 106A",
+          "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=106A"
+        },
+        {
+          "date": "2026-11-20",
+          "value": 10.74,
+          "source": "富邦投信官方基金淨值 · 106A",
+          "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=106A"
+        },
+        {
+          "date": "2026-11-23",
+          "value": 11.22,
+          "source": "富邦投信官方基金淨值 · 106A",
+          "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=106A"
+        },
+        {
+          "date": "2026-11-24",
+          "value": 11.19,
+          "source": "富邦投信官方基金淨值 · 106A",
+          "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=106A"
+        },
+        {
+          "date": "2026-11-25",
+          "value": 11.25,
+          "source": "富邦投信官方基金淨值 · 106A",
+          "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=106A"
+        },
+        {
+          "date": "2026-11-27",
+          "value": 11.34,
+          "source": "富邦投信官方基金淨值 · 106A",
+          "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=106A"
+        },
+        {
+          "date": "2026-11-30",
+          "value": 11.42,
+          "source": "富邦投信官方基金淨值 · 106A",
+          "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=106A"
+        },
+        {
+          "date": "2026-12-01",
+          "value": 11.51,
+          "source": "富邦投信官方基金淨值 · 106A",
+          "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=106A"
+        },
+        {
+          "date": "2026-12-02",
+          "value": 11.53,
+          "source": "富邦投信官方基金淨值 · 106A",
+          "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=106A"
+        },
+        {
+          "date": "2026-12-03",
+          "value": 11.51,
+          "source": "富邦投信官方基金淨值 · 106A",
+          "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=106A"
+        },
+        {
+          "date": "2026-12-04",
+          "value": 11.36,
+          "source": "富邦投信官方基金淨值 · 106A",
+          "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=106A"
+        },
+        {
+          "date": "2026-12-07",
+          "value": 11.23,
+          "source": "富邦投信官方基金淨值 · 106A",
+          "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=106A"
+        },
+        {
+          "date": "2026-12-08",
+          "value": 11.3,
+          "source": "富邦投信官方基金淨值 · 106A",
+          "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=106A"
+        },
+        {
+          "date": "2026-12-09",
+          "value": 11.31,
+          "source": "富邦投信官方基金淨值 · 106A",
+          "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=106A"
+        },
+        {
+          "date": "2026-12-10",
+          "value": 10.99,
+          "source": "富邦投信官方基金淨值 · 106A",
+          "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=106A"
+        },
+        {
+          "date": "2026-12-11",
+          "value": 11.06,
+          "source": "富邦投信官方基金淨值 · 106A",
+          "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=106A"
+        },
+        {
+          "date": "2026-12-14",
+          "value": 10.9,
+          "source": "富邦投信官方基金淨值 · 106A",
+          "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=106A"
+        },
+        {
+          "date": "2026-12-15",
+          "value": 10.8,
+          "source": "富邦投信官方基金淨值 · 106A",
+          "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=106A"
+        },
+        {
+          "date": "2026-12-16",
+          "value": 10.91,
+          "source": "富邦投信官方基金淨值 · 106A",
+          "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=106A"
+        },
+        {
+          "date": "2026-12-17",
+          "value": 11.27,
+          "source": "富邦投信官方基金淨值 · 106A",
+          "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=106A"
+        },
+        {
+          "date": "2026-12-18",
+          "value": 11.42,
+          "source": "富邦投信官方基金淨值 · 106A",
+          "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=106A"
+        },
+        {
+          "date": "2026-12-21",
+          "value": 11.46,
+          "source": "富邦投信官方基金淨值 · 106A",
+          "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=106A"
+        },
+        {
+          "date": "2026-12-22",
+          "value": 11.45,
+          "source": "富邦投信官方基金淨值 · 106A",
+          "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=106A"
+        },
+        {
+          "date": "2026-12-23",
+          "value": 11.53,
+          "source": "富邦投信官方基金淨值 · 106A",
+          "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=106A"
+        }
+      ]
     },
     "FUBON_NASDAQ100": {
-      "value": 11.44,
-      "date": "2026-12-18",
-      "source": "富邦投信官方基金淨值 · 107A"
+      "date": "2026-12-23",
+      "value": 11.46,
+      "source": "富邦投信官方基金淨值 · 107A",
+      "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=107A",
+      "nav_history": [
+        {
+          "date": "2026-11-11",
+          "value": 11.58,
+          "source": "富邦投信官方基金淨值 · 107A",
+          "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=107A"
+        },
+        {
+          "date": "2026-11-12",
+          "value": 11.56,
+          "source": "富邦投信官方基金淨值 · 107A",
+          "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=107A"
+        },
+        {
+          "date": "2026-11-13",
+          "value": 11.4,
+          "source": "富邦投信官方基金淨值 · 107A",
+          "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=107A"
+        },
+        {
+          "date": "2026-11-16",
+          "value": 11.12,
+          "source": "富邦投信官方基金淨值 · 107A",
+          "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=107A"
+        },
+        {
+          "date": "2026-11-17",
+          "value": 11.03,
+          "source": "富邦投信官方基金淨值 · 107A",
+          "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=107A"
+        },
+        {
+          "date": "2026-11-18",
+          "value": 11.11,
+          "source": "富邦投信官方基金淨值 · 107A",
+          "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=107A"
+        },
+        {
+          "date": "2026-11-19",
+          "value": 10.87,
+          "source": "富邦投信官方基金淨值 · 107A",
+          "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=107A"
+        },
+        {
+          "date": "2026-11-20",
+          "value": 10.26,
+          "source": "富邦投信官方基金淨值 · 107A",
+          "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=107A"
+        },
+        {
+          "date": "2026-11-23",
+          "value": 10.93,
+          "source": "富邦投信官方基金淨值 · 107A",
+          "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=107A"
+        },
+        {
+          "date": "2026-11-24",
+          "value": 10.74,
+          "source": "富邦投信官方基金淨值 · 107A",
+          "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=107A"
+        },
+        {
+          "date": "2026-11-25",
+          "value": 10.73,
+          "source": "富邦投信官方基金淨值 · 107A",
+          "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=107A"
+        },
+        {
+          "date": "2026-11-27",
+          "value": 10.94,
+          "source": "富邦投信官方基金淨值 · 107A",
+          "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=107A"
+        },
+        {
+          "date": "2026-11-30",
+          "value": 11.08,
+          "source": "富邦投信官方基金淨值 · 107A",
+          "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=107A"
+        },
+        {
+          "date": "2026-12-01",
+          "value": 11.26,
+          "source": "富邦投信官方基金淨值 · 107A",
+          "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=107A"
+        },
+        {
+          "date": "2026-12-02",
+          "value": 11.22,
+          "source": "富邦投信官方基金淨值 · 107A",
+          "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=107A"
+        },
+        {
+          "date": "2026-12-03",
+          "value": 11.3,
+          "source": "富邦投信官方基金淨值 · 107A",
+          "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=107A"
+        },
+        {
+          "date": "2026-12-04",
+          "value": 11.02,
+          "source": "富邦投信官方基金淨值 · 107A",
+          "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=107A"
+        },
+        {
+          "date": "2026-12-07",
+          "value": 10.84,
+          "source": "富邦投信官方基金淨值 · 107A",
+          "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=107A"
+        },
+        {
+          "date": "2026-12-08",
+          "value": 10.94,
+          "source": "富邦投信官方基金淨值 · 107A",
+          "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=107A"
+        },
+        {
+          "date": "2026-12-09",
+          "value": 11.01,
+          "source": "富邦投信官方基金淨值 · 107A",
+          "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=107A"
+        },
+        {
+          "date": "2026-12-10",
+          "value": 10.66,
+          "source": "富邦投信官方基金淨值 · 107A",
+          "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=107A"
+        },
+        {
+          "date": "2026-12-11",
+          "value": 10.82,
+          "source": "富邦投信官方基金淨值 · 107A",
+          "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=107A"
+        },
+        {
+          "date": "2026-12-14",
+          "value": 10.66,
+          "source": "富邦投信官方基金淨值 · 107A",
+          "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=107A"
+        },
+        {
+          "date": "2026-12-15",
+          "value": 10.6,
+          "source": "富邦投信官方基金淨值 · 107A",
+          "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=107A"
+        },
+        {
+          "date": "2026-12-16",
+          "value": 10.8,
+          "source": "富邦投信官方基金淨值 · 107A",
+          "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=107A"
+        },
+        {
+          "date": "2026-12-17",
+          "value": 11.27,
+          "source": "富邦投信官方基金淨值 · 107A",
+          "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=107A"
+        },
+        {
+          "date": "2026-12-18",
+          "value": 11.44,
+          "source": "富邦投信官方基金淨值 · 107A",
+          "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=107A"
+        },
+        {
+          "date": "2026-12-21",
+          "value": 11.46,
+          "source": "富邦投信官方基金淨值 · 107A",
+          "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=107A"
+        },
+        {
+          "date": "2026-12-22",
+          "value": 11.34,
+          "source": "富邦投信官方基金淨值 · 107A",
+          "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=107A"
+        },
+        {
+          "date": "2026-12-23",
+          "value": 11.46,
+          "source": "富邦投信官方基金淨值 · 107A",
+          "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=107A"
+        }
+      ]
     },
     "ETH": {
       "value": 53517.974422,
@@ -1510,6 +1876,102 @@
         {
           "date": "2026-12-24",
           "value": 2.93,
+          "source": "Yahoo Finance completed daily bar"
+        }
+      ]
+    },
+    "TSM": {
+      "value": 348.109985,
+      "date": "2026-12-24",
+      "source": "Yahoo Finance daily bar (latest, may be intraday)",
+      "session_closes": [
+        {
+          "date": "2026-12-18",
+          "value": 355.059998,
+          "source": "Yahoo Finance completed daily bar"
+        },
+        {
+          "date": "2026-12-21",
+          "value": 358.040009,
+          "source": "Yahoo Finance completed daily bar"
+        },
+        {
+          "date": "2026-12-22",
+          "value": 347.089996,
+          "source": "Yahoo Finance completed daily bar"
+        },
+        {
+          "date": "2026-12-23",
+          "value": 349.850006,
+          "source": "Yahoo Finance completed daily bar"
+        },
+        {
+          "date": "2026-12-24",
+          "value": 348.109985,
+          "source": "Yahoo Finance completed daily bar"
+        }
+      ]
+    },
+    "BRK.B": {
+      "value": 587.840027,
+      "date": "2026-12-24",
+      "source": "Yahoo Finance daily bar (latest, may be intraday)",
+      "session_closes": [
+        {
+          "date": "2026-12-18",
+          "value": 576.169983,
+          "source": "Yahoo Finance completed daily bar"
+        },
+        {
+          "date": "2026-12-21",
+          "value": 577.73999,
+          "source": "Yahoo Finance completed daily bar"
+        },
+        {
+          "date": "2026-12-22",
+          "value": 584.169983,
+          "source": "Yahoo Finance completed daily bar"
+        },
+        {
+          "date": "2026-12-23",
+          "value": 585.419983,
+          "source": "Yahoo Finance completed daily bar"
+        },
+        {
+          "date": "2026-12-24",
+          "value": 587.840027,
+          "source": "Yahoo Finance completed daily bar"
+        }
+      ]
+    },
+    "ANT": {
+      "value": 157.050003,
+      "date": "2026-12-24",
+      "source": "Yahoo Finance daily bar (latest, may be intraday)",
+      "session_closes": [
+        {
+          "date": "2026-12-18",
+          "value": 155.070007,
+          "source": "Yahoo Finance completed daily bar"
+        },
+        {
+          "date": "2026-12-21",
+          "value": 148.5,
+          "source": "Yahoo Finance completed daily bar"
+        },
+        {
+          "date": "2026-12-22",
+          "value": 137.850006,
+          "source": "Yahoo Finance completed daily bar"
+        },
+        {
+          "date": "2026-12-23",
+          "value": 152.910004,
+          "source": "Yahoo Finance completed daily bar"
+        },
+        {
+          "date": "2026-12-24",
+          "value": 157.050003,
           "source": "Yahoo Finance completed daily bar"
         }
       ]
@@ -5217,12 +5679,16 @@
       "2891",
       "9917",
       "AAPL",
+      "ANT",
+      "BRK.B",
       "BTC",
       "COKE",
       "CRON",
       "DIS",
       "ETH",
       "FLRN",
+      "FUBON_NASDAQ100",
+      "FUBON_SP500",
       "GLDM",
       "IAUM",
       "IGLD",
@@ -5239,20 +5705,15 @@
       "SPHY",
       "SPSB",
       "TSLA",
+      "TSM",
       "USMV",
       "VOO",
       "VRIG",
       "YUANTA_DIV",
       "YUANTA_NEW"
     ],
-    "failed_ids": [
-      "FUBON_NASDAQ100",
-      "FUBON_SP500"
-    ],
-    "errors": {
-      "FUBON_SP500": "NAV not verified from available published source",
-      "FUBON_NASDAQ100": "NAV not verified from available published source"
-    },
+    "failed_ids": [],
+    "errors": {},
     "note": "An updated_at timestamp only confirms the file was refreshed, not every quote."
   },
   "notes": "Taiwan/US securities: Yahoo Finance delayed daily close; funds: official Fubon NAV or MoneyDJ published NAV; BTC/ETH: USD quotes converted using USD/TWD. Each quote may have a different timestamp. Previous verified values are retained when sources are unavailable."

@@ -128,6 +128,13 @@ def update_price(asset_id, item):
     previous = prices.get(asset_id, {})
     if not isinstance(previous, dict):
         previous = {}
+    if asset_id in ("FUBON_SP500", "FUBON_NASDAQ100") and isinstance(item.get("nav_history"), list):
+        expected = item.get("source")
+        if expected != ("富邦投信官方基金淨值 · "+("106A" if asset_id == "FUBON_SP500" else "107A")):
+            return False
+        history = {r["date"]: r for r in previous.get("nav_history", []) if r.get("source") == expected}
+        history.update({r["date"]: r for r in item["nav_history"] if r.get("source") == expected})
+        item = {**item, "nav_history": [history[d] for d in sorted(history)[-90:]]}
     if date >= previous.get("date", ""):
         prices[asset_id] = item
         return True
@@ -159,6 +166,7 @@ MARKET_SECURITIES = [
     ("QQQM", "QQQM"),
     ("TSLA", "TSLA"),
     ("AAPL", "AAPL"),
+    ("TSM", "TSM"), ("BRK.B", "BRK-B"), ("ANT", "ANT"),
     ("DIS", "DIS"),
     ("COKE", "COKE"),
     ("MCD", "MCD"), ("NKE", "NKE"), ("LOGI", "LOGI"), ("2330", "2330.TW"),
@@ -346,38 +354,38 @@ def parse_nav_date(value):
         return None
 
 
+def parse_official_fubon_nav(raw, asset_id, today):
+    # Verify the selected fund identity, not a similar fund in the menu.
+    import html
+    code, exact_name = FUBON_OFFICIAL[asset_id]
+    text = raw.decode('utf-8') if isinstance(raw, bytes) else raw
+    name = re.search(r'var\s+fundName\s*=\s*["\']([^"\']+)["\']', text)
+    if not name or normalize(html.unescape(name.group(1))) != normalize(exact_name):
+        raise ValueError('Official selected fund/share class mismatch: '+asset_id)
+    # The actual NAV history is a grid of adjacent date/value <p> cells.
+    # Never parse the NAV composition popup or unrelated date/number fragments.
+    rows = {}
+    for d, v in re.findall(r'<p>\s*(20\d{2}/\d{1,2}/\d{1,2})\s*</p>\s*<p>\s*(\d{1,3}\.\d{1,6})\s*</p>', text):
+        date = parse_nav_date(d)
+        value = float(v)
+        if not date or date > today or not math.isfinite(value) or value <= 0:
+            continue
+        if date in rows and rows[date] != value:
+            raise ValueError('Conflicting same-day official NAV')
+        rows[date] = value
+    if not rows:
+        raise ValueError('No verifiable dated NAV grid on official page')
+    source = '富邦投信官方基金淨值 · '+code
+    url = 'https://www.fubon.com/asset-management/fund/info/value?Fd='+code
+    history = [{'date':d,'value':rows[d],'source':source,'source_url':url} for d in sorted(rows)]
+    return {**history[-1], 'nav_history':history}
+
+
 def fetch_official_fubon_nav(asset_id):
-    from bs4 import BeautifulSoup
-    code,exact_name=FUBON_OFFICIAL[asset_id]
-    url='https://www.fubon.com/asset-management/fund/info/value?Fd='+code
-    soup=BeautifulSoup(download(url),'html.parser')
-    text=soup.get_text(' ',strip=True)
-    if normalize(exact_name) not in normalize(text):
-        raise ValueError('Official page fund/share class mismatch: '+asset_id)
-    # Parse dated rows. A row must contain exactly one date and a numeric NAV
-    # immediately after the date. Avoid NAV composition and other numeric fields.
-    observations=[]
-    for tr in soup.select('tr'):
-        cells=[c.get_text(' ',strip=True) for c in tr.find_all(['td','th'],recursive=False)]
-        for i,cell in enumerate(cells[:-1]):
-            d=parse_nav_date(cell)
-            if not d or len(cell.strip())>20:continue
-            for candidate in cells[i+1:i+3]:
-                m=re.fullmatch(r'\s*(\d{1,3}(?:\.\d{1,6})?)\s*',candidate)
-                if m:
-                    v=float(m.group(1))
-                    if 1<=v<=100:observations.append((d,v))
-                    break
-    # Some Fubon pages use date/value div layouts rather than <tr>.
-    if not observations:
-        pattern=r'(20\d{2}/\d{1,2}/\d{1,2})\s+(\d{1,3}\.\d{1,6})(?!\d)'
-        for d,v in re.findall(pattern,text):
-            date=parse_nav_date(d);value=float(v)
-            if date and 1<=value<=100:observations.append((date,value))
-    if not observations:raise ValueError('No verifiable dated NAV rows on official page')
-    date,value=max(observations)
-    if date>utc_now().date().isoformat():raise ValueError('Future NAV date')
-    return {'value':value,'date':date,'source':'富邦投信官方基金淨值 · '+code}
+    code, _ = FUBON_OFFICIAL[asset_id]
+    url = 'https://www.fubon.com/asset-management/fund/info/value?Fd='+code
+    return parse_official_fubon_nav(download(url+'&_='+str(int(utc_now().timestamp()))),
+                                    asset_id, utc_now().astimezone(ZoneInfo('Asia/Taipei')).date().isoformat())
 
 
 def fetch_official_yuanta_nav(asset_id):
@@ -428,6 +436,7 @@ def fetch_fund_navs():
                 cells=[cell.get_text(' ',strip=True) for cell in row.find_all(['td','th'],recursive=False)]
                 if len(cells)<3:continue
                 for asset_id,fund in FUNDS.items():
+                    if asset_id in FUBON_OFFICIAL: continue  # retain verified exact-class NAV on official-source failure
                     if asset_id in ('YUANTA_NEW', 'YUANTA_DIV') and asset_id in found and 'source_url' in found[asset_id]:
                         continue
                     target=normalize(fund['name'])

@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#10151f">
 <link rel="manifest" href="manifest.webmanifest">
-<title>MONO WEALTH V28.1223.1930</title>
+<title>MONO WEALTH V28.1225.2118</title>
 <style>
 :root{
   font-family:-apple-system,BlinkMacSystemFont,'Noto Sans TC',sans-serif;
@@ -1317,7 +1317,7 @@ const monoIsStarred=id=>monoStarredEquities.has(String(id).trim().toUpperCase())
     }
     return result;
   };
-  const build='V28.1223.1930';
+  const build='V28.1225.2118';
   document.addEventListener('DOMContentLoaded',()=>{
     document.title='MONO WEALTH '+build;
     const versionLabel=document.querySelector('h1 small');
@@ -2688,9 +2688,12 @@ function navAsOf(pool,id,day){
    const d=priorDay(day,i);
    for(const r of pool){
      const q=r.prices[id];
-     if(!validQuote(q)||q.date!==d)continue;
-     if(Object.hasOwn(fubonIds,id)&&!officialFubon(q,id,d))continue;
-     return {...q,capture:r.captured_at};
+     const candidates=Object.hasOwn(fubonIds,id)?[q,...(Array.isArray(q?.nav_history)?q.nav_history:[])]:[q];
+     for(const z of candidates){
+       if(!validQuote(z)||z.date!==d)continue;
+       if(Object.hasOwn(fubonIds,id)&&!officialFubon(z,id,d))continue;
+       return {...z,capture:r.captured_at};
+     }
    }
  }
  return null;
