@@ -1,22 +1,17 @@
 {
-  "updated_at": "2026-12-28T01:46:06+00:00",
+  "updated_at": "2026-12-28T06:38:04+00:00",
   "fx": {
-    "value": 33.033001,
+    "value": 33.028999,
     "date": "2026-12-28",
     "source": "Yahoo Finance daily bar (latest, may be intraday)",
     "session_closes": []
   },
   "prices": {
     "2330": {
-      "value": 2100.0,
+      "value": 2120.0,
       "date": "2026-12-28",
       "source": "Yahoo Finance daily bar (latest, may be intraday)",
       "session_closes": [
-        {
-          "date": "2026-12-15",
-          "value": 2000.0,
-          "source": "Yahoo Finance completed daily bar"
-        },
         {
           "date": "2026-12-16",
           "value": 2020.0,
@@ -51,19 +46,19 @@
           "date": "2026-12-24",
           "value": 2120.0,
           "source": "Yahoo Finance completed daily bar"
+        },
+        {
+          "date": "2026-12-28",
+          "value": 2120.0,
+          "source": "Yahoo Finance completed daily bar"
         }
       ]
     },
     "9917": {
-      "value": 105.5,
+      "value": 106.0,
       "date": "2026-12-28",
       "source": "Yahoo Finance daily bar (latest, may be intraday)",
       "session_closes": [
-        {
-          "date": "2026-12-15",
-          "value": 105.5,
-          "source": "Yahoo Finance completed daily bar"
-        },
         {
           "date": "2026-12-16",
           "value": 104.0,
@@ -98,19 +93,19 @@
           "date": "2026-12-24",
           "value": 105.0,
           "source": "Yahoo Finance completed daily bar"
+        },
+        {
+          "date": "2026-12-28",
+          "value": 106.0,
+          "source": "Yahoo Finance completed daily bar"
         }
       ]
     },
     "009816": {
-      "value": 12.85,
+      "value": 12.96,
       "date": "2026-12-28",
       "source": "Yahoo Finance daily bar (latest, may be intraday)",
       "session_closes": [
-        {
-          "date": "2026-12-14",
-          "value": 12.84,
-          "source": "Yahoo Finance completed daily bar"
-        },
         {
           "date": "2026-12-15",
           "value": 12.51,
@@ -145,19 +140,19 @@
           "date": "2026-12-24",
           "value": 13.05,
           "source": "Yahoo Finance completed daily bar"
+        },
+        {
+          "date": "2026-12-28",
+          "value": 12.96,
+          "source": "Yahoo Finance completed daily bar"
         }
       ]
     },
     "00646": {
-      "value": 77.199997,
+      "value": 77.150002,
       "date": "2026-12-28",
       "source": "Yahoo Finance daily bar (latest, may be intraday)",
       "session_closes": [
-        {
-          "date": "2026-12-14",
-          "value": 73.900002,
-          "source": "Yahoo Finance completed daily bar"
-        },
         {
           "date": "2026-12-15",
           "value": 73.400002,
@@ -192,6 +187,11 @@
           "date": "2026-12-24",
           "value": 77.099998,
           "source": "Yahoo Finance completed daily bar"
+        },
+        {
+          "date": "2026-12-28",
+          "value": 77.150002,
+          "source": "Yahoo Finance completed daily bar"
         }
       ]
     },
@@ -200,11 +200,6 @@
       "date": "2026-12-28",
       "source": "Yahoo Finance daily bar (latest, may be intraday)",
       "session_closes": [
-        {
-          "date": "2026-12-14",
-          "value": 59.25,
-          "source": "Yahoo Finance completed daily bar"
-        },
         {
           "date": "2026-12-15",
           "value": 58.450001,
@@ -238,6 +233,11 @@
         {
           "date": "2026-12-24",
           "value": 57.799999,
+          "source": "Yahoo Finance completed daily bar"
+        },
+        {
+          "date": "2026-12-28",
+          "value": 57.450001,
           "source": "Yahoo Finance completed daily bar"
         }
       ]
@@ -337,16 +337,16 @@
       ]
     },
     "BTC": {
-      "value": 1615249.004218,
+      "value": 1594416.795687,
       "date": "2026-12-28",
       "source": "Coinbase Exchange USD spot · USD/TWD converted",
-      "retrieved_at": "2026-12-28T01:45:33+00:00",
-      "quote_time": "2026-12-28T01:45:32.697317+00:00",
+      "retrieved_at": "2026-12-28T06:37:32+00:00",
+      "quote_time": "2026-12-28T06:37:31.532975+00:00",
       "quote_type": "usd_spot_converted",
       "currency": "TWD",
       "pair": "btc_twd",
-      "usd_price": 48898.04,
-      "usd_twd": 33.033001,
+      "usd_price": 48273.24,
+      "usd_twd": 33.028999,
       "fx_date": "2026-12-28",
       "usd_source": "Coinbase Exchange USD spot"
     },
@@ -739,16 +739,16 @@
       ]
     },
     "ETH": {
-      "value": 51737.277156,
+      "value": 51244.491948,
       "date": "2026-12-28",
       "source": "Coinbase Exchange USD spot · USD/TWD converted",
-      "retrieved_at": "2026-12-28T01:45:34+00:00",
-      "quote_time": "2026-12-28T01:45:31.771838+00:00",
+      "retrieved_at": "2026-12-28T06:37:32+00:00",
+      "quote_time": "2026-12-28T06:37:30.687370+00:00",
       "quote_type": "usd_spot_converted",
       "currency": "TWD",
       "pair": "eth_twd",
-      "usd_price": 1566.23,
-      "usd_twd": 33.033001,
+      "usd_price": 1551.5,
+      "usd_twd": 33.028999,
       "fx_date": "2026-12-28",
       "usd_source": "Coinbase Exchange USD spot"
     },
@@ -1646,15 +1646,10 @@
       ]
     },
     "2891": {
-      "value": 56.200001,
+      "value": 55.700001,
       "date": "2026-12-28",
       "source": "Yahoo Finance daily bar (latest, may be intraday)",
       "session_closes": [
-        {
-          "date": "2026-12-15",
-          "value": 55.299999,
-          "source": "Yahoo Finance completed daily bar"
-        },
         {
           "date": "2026-12-16",
           "value": 54.599998,
@@ -1689,19 +1684,19 @@
           "date": "2026-12-24",
           "value": 56.400002,
           "source": "Yahoo Finance completed daily bar"
+        },
+        {
+          "date": "2026-12-28",
+          "value": 55.700001,
+          "source": "Yahoo Finance completed daily bar"
         }
       ]
     },
     "2412": {
-      "value": 169.5,
+      "value": 169.0,
       "date": "2026-12-28",
       "source": "Yahoo Finance daily bar (latest, may be intraday)",
       "session_closes": [
-        {
-          "date": "2026-12-15",
-          "value": 172.5,
-          "source": "Yahoo Finance completed daily bar"
-        },
         {
           "date": "2026-12-16",
           "value": 173.5,
@@ -1735,6 +1730,11 @@
         {
           "date": "2026-12-24",
           "value": 170.0,
+          "source": "Yahoo Finance completed daily bar"
+        },
+        {
+          "date": "2026-12-28",
+          "value": 169.0,
           "source": "Yahoo Finance completed daily bar"
         }
       ]
@@ -2055,9 +2055,9 @@
       ],
       "last_distribution": 7.000001,
       "date": "2026-12-10",
-      "trailing_yield_pct": 1.238098761904762,
+      "trailing_yield_pct": 1.2264185849056606,
       "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-28T01:46:02+00:00"
+      "retrieved_at": "2026-12-28T06:38:00+00:00"
     },
     "00713": {
       "history": [
@@ -2082,7 +2082,7 @@
       "date": "2026-12-21",
       "trailing_yield_pct": 7.449956354221822,
       "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-28T01:46:00+00:00"
+      "retrieved_at": "2026-12-28T06:37:58+00:00"
     },
     "VOO": {
       "history": [
@@ -2107,7 +2107,7 @@
       "date": "2026-12-21",
       "trailing_yield_pct": 1.1313686430034386,
       "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-28T01:46:00+00:00"
+      "retrieved_at": "2026-12-28T06:37:58+00:00"
     },
     "NVDA": {
       "history": [
@@ -2132,7 +2132,7 @@
       "date": "2026-12-02",
       "trailing_yield_pct": 0.5358527739427092,
       "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-28T01:46:00+00:00"
+      "retrieved_at": "2026-12-28T06:37:58+00:00"
     },
     "KO": {
       "history": [
@@ -2157,7 +2157,7 @@
       "date": "2026-12-01",
       "trailing_yield_pct": 2.253640905708515,
       "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-28T01:46:00+00:00"
+      "retrieved_at": "2026-12-28T06:37:58+00:00"
     },
     "SGOV": {
       "history": [
@@ -2214,7 +2214,7 @@
       "date": "2026-12-18",
       "trailing_yield_pct": 3.655474634189261,
       "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-28T01:46:00+00:00"
+      "retrieved_at": "2026-12-28T06:37:58+00:00"
     },
     "VRIG": {
       "history": [
@@ -2271,7 +2271,7 @@
       "date": "2026-12-21",
       "trailing_yield_pct": 4.5784097736831555,
       "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-28T01:46:00+00:00"
+      "retrieved_at": "2026-12-28T06:37:59+00:00"
     },
     "FLRN": {
       "history": [
@@ -2328,7 +2328,7 @@
       "date": "2026-12-22",
       "trailing_yield_pct": 4.245190740136941,
       "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-28T01:46:00+00:00"
+      "retrieved_at": "2026-12-28T06:37:59+00:00"
     },
     "SPSB": {
       "history": [
@@ -2385,7 +2385,7 @@
       "date": "2026-12-22",
       "trailing_yield_pct": 4.433898305084746,
       "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-28T01:46:01+00:00"
+      "retrieved_at": "2026-12-28T06:37:59+00:00"
     },
     "IGLD": {
       "history": [
@@ -2442,7 +2442,7 @@
       "date": "2026-12-01",
       "trailing_yield_pct": 26.139852188743607,
       "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-28T01:46:01+00:00"
+      "retrieved_at": "2026-12-28T06:37:59+00:00"
     },
     "QQQM": {
       "history": [
@@ -2467,7 +2467,7 @@
       "date": "2026-12-21",
       "trailing_yield_pct": 0.5296383385113357,
       "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-28T01:46:01+00:00"
+      "retrieved_at": "2026-12-28T06:37:59+00:00"
     },
     "AAPL": {
       "history": [
@@ -2492,7 +2492,7 @@
       "date": "2026-11-12",
       "trailing_yield_pct": 0.30954377289302215,
       "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-28T01:46:01+00:00"
+      "retrieved_at": "2026-12-28T06:37:59+00:00"
     },
     "DIS": {
       "history": [
@@ -2509,7 +2509,7 @@
       "date": "2026-12-16",
       "trailing_yield_pct": 1.2842151233810781,
       "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-28T01:46:02+00:00"
+      "retrieved_at": "2026-12-28T06:38:00+00:00"
     },
     "COKE": {
       "history": [
@@ -2534,7 +2534,7 @@
       "date": "2026-10-23",
       "trailing_yield_pct": 0.44118943896250884,
       "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-28T01:46:02+00:00"
+      "retrieved_at": "2026-12-28T06:38:00+00:00"
     },
     "MCD": {
       "history": [
@@ -2559,7 +2559,7 @@
       "date": "2026-12-01",
       "trailing_yield_pct": 2.616451251146052,
       "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-28T01:46:02+00:00"
+      "retrieved_at": "2026-12-28T06:38:00+00:00"
     },
     "NKE": {
       "history": [
@@ -2584,7 +2584,7 @@
       "date": "2026-12-01",
       "trailing_yield_pct": 4.926404177638806,
       "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-28T01:46:02+00:00"
+      "retrieved_at": "2026-12-28T06:38:00+00:00"
     },
     "LOGI": {
       "history": [
@@ -2597,7 +2597,7 @@
       "date": "2026-09-21",
       "trailing_yield_pct": 1.667170664924611,
       "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-28T01:46:02+00:00"
+      "retrieved_at": "2026-12-28T06:38:00+00:00"
     },
     "PAAA": {
       "history": [
@@ -2650,7 +2650,7 @@
       "date": "2026-11-30",
       "trailing_yield_pct": 4.2288944388985295,
       "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-28T01:46:00+00:00"
+      "retrieved_at": "2026-12-28T06:37:58+00:00"
     },
     "SPHY": {
       "history": [
@@ -2707,7 +2707,7 @@
       "date": "2026-12-22",
       "trailing_yield_pct": 7.523638339650532,
       "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-28T01:46:00+00:00"
+      "retrieved_at": "2026-12-28T06:37:58+00:00"
     },
     "O": {
       "history": [
@@ -2764,7 +2764,7 @@
       "date": "2026-11-30",
       "trailing_yield_pct": 5.4296679459369255,
       "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-28T01:46:01+00:00"
+      "retrieved_at": "2026-12-28T06:37:59+00:00"
     },
     "9917": {
       "history": [
@@ -2775,9 +2775,9 @@
       ],
       "last_distribution": 5.428571,
       "date": "2026-06-24",
-      "trailing_yield_pct": 5.145564928909952,
+      "trailing_yield_pct": 5.121293396226415,
       "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-28T01:46:01+00:00"
+      "retrieved_at": "2026-12-28T06:37:59+00:00"
     },
     "2891": {
       "history": [
@@ -2788,9 +2788,9 @@
       ],
       "last_distribution": 2.500239,
       "date": "2026-07-13",
-      "trailing_yield_pct": 4.448823764255804,
+      "trailing_yield_pct": 4.488759344905578,
       "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-28T01:45:59+00:00"
+      "retrieved_at": "2026-12-28T06:37:57+00:00"
     },
     "2412": {
       "history": [
@@ -2801,9 +2801,9 @@
       ],
       "last_distribution": 5.2,
       "date": "2026-07-09",
-      "trailing_yield_pct": 3.0678466076696163,
+      "trailing_yield_pct": 3.076923076923077,
       "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-28T01:45:59+00:00"
+      "retrieved_at": "2026-12-28T06:37:58+00:00"
     },
     "SCHD": {
       "history": [
@@ -2828,7 +2828,7 @@
       "date": "2026-12-09",
       "trailing_yield_pct": 3.035611717403791,
       "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-28T01:45:59+00:00"
+      "retrieved_at": "2026-12-28T06:37:58+00:00"
     },
     "USMV": {
       "history": [
@@ -2853,7 +2853,7 @@
       "date": "2026-12-15",
       "trailing_yield_pct": 1.377639978902926,
       "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-28T01:45:59+00:00"
+      "retrieved_at": "2026-12-28T06:37:58+00:00"
     },
     "TSM": {
       "history": [
@@ -2878,20 +2878,15 @@
       "date": "2026-12-10",
       "trailing_yield_pct": 1.1714688390796948,
       "source": "Yahoo Finance cash distributions; not SEC yield",
-      "retrieved_at": "2026-12-28T01:46:01+00:00"
+      "retrieved_at": "2026-12-28T06:37:59+00:00"
     }
   },
   "indices": {
     "TWII": {
-      "value": 37380.53125,
+      "value": 37870.339844,
       "date": "2026-12-28",
       "source": "Yahoo Finance daily bar (latest, may be intraday)",
       "session_closes": [
-        {
-          "date": "2026-12-15",
-          "value": 36102.058594,
-          "source": "Yahoo Finance completed daily bar"
-        },
         {
           "date": "2026-12-16",
           "value": 36866.519531,
@@ -2926,9 +2921,14 @@
           "date": "2026-12-24",
           "value": 38040.019531,
           "source": "Yahoo Finance completed daily bar"
+        },
+        {
+          "date": "2026-12-28",
+          "value": 37870.339844,
+          "source": "Yahoo Finance completed daily bar"
         }
       ],
-      "change_pct": -1.7337
+      "change_pct": -0.4461
     },
     "SP500": {
       "value": 7430.930176,
@@ -3125,571 +3125,169 @@
   },
   "radar": {
     "TW": {
-      "date": "2026-12-24",
+      "date": "2026-12-28",
       "index": {
-        "value": 38040.02,
-        "change": 2.06,
-        "date": "2026-12-24"
+        "value": 37870.34,
+        "change": -0.45,
+        "date": "2026-12-28"
       },
       "sectors": [
         {
           "name": "水泥窯製",
-          "change": 1.32
+          "change": -0.43
         },
         {
           "name": "塑膠化工",
-          "change": 0.58
+          "change": -1.57
         },
         {
           "name": "機電",
-          "change": 2.4
+          "change": -0.25
         },
         {
           "name": "水泥",
-          "change": 1.93
+          "change": -0.37
         },
         {
           "name": "食品",
-          "change": 0.03
+          "change": -0.13
         },
         {
           "name": "塑膠",
-          "change": 0.47
+          "change": -1.38
         },
         {
           "name": "紡織纖維",
-          "change": 0.28
+          "change": -0.99
         },
         {
           "name": "電機機械",
-          "change": 1.89
+          "change": -1.37
         },
         {
           "name": "電器電纜",
-          "change": 0.81
+          "change": -1.68
         },
         {
           "name": "化學生技醫療",
-          "change": 0.29
+          "change": -1.59
         },
         {
           "name": "化學",
-          "change": 0.88
+          "change": -1.13
         },
         {
           "name": "生技醫療",
-          "change": 0.1
+          "change": -1.74
         },
         {
           "name": "玻璃陶瓷",
-          "change": 0.04
+          "change": -0.55
         },
         {
           "name": "造紙",
-          "change": 0.56
+          "change": -0.35
         },
         {
           "name": "鋼鐵",
-          "change": 0.13
+          "change": -0.75
         },
         {
           "name": "橡膠",
-          "change": 4.62
+          "change": -3.64
         },
         {
           "name": "汽車",
-          "change": 0.37
+          "change": -0.13
         },
         {
           "name": "電子工業",
-          "change": 2.42
+          "change": -0.23
         },
         {
           "name": "半導體",
-          "change": 2.17
+          "change": -0.34
         },
         {
           "name": "電腦及週邊設備",
-          "change": 3.5
+          "change": -0.12
         },
         {
           "name": "光電",
-          "change": 0.21
+          "change": 0.97
         },
         {
           "name": "通信網路",
-          "change": 1.52
+          "change": 0.14
         },
         {
           "name": "電子零組件",
-          "change": 4.15
+          "change": 0.27
         },
         {
           "name": "電子通路",
-          "change": 4.62
+          "change": 1.58
         },
         {
           "name": "資訊服務",
-          "change": -1.48
+          "change": -4.94
         },
         {
           "name": "其他電子",
-          "change": 2.27
+          "change": -0.61
         },
         {
           "name": "建材營造",
-          "change": 0.96
+          "change": -0.83
+        },
+        {
+          "name": "航運",
+          "change": -0.48
         },
         {
           "name": "觀光餐旅",
-          "change": 0.39
+          "change": -0.63
         },
         {
           "name": "金融保險",
-          "change": 0.83
+          "change": -1.49
         },
         {
           "name": "貿易百貨",
-          "change": 0.67
+          "change": -0.37
         },
         {
           "name": "油電燃氣",
-          "change": 1.96
+          "change": -3.66
         },
         {
           "name": "綠能環保",
-          "change": 0.72
+          "change": 0.57
         },
         {
           "name": "數位雲端",
-          "change": -0.21
+          "change": -5.12
         },
         {
           "name": "運動休閒",
-          "change": 0.17
+          "change": -0.56
         },
         {
           "name": "居家生活",
-          "change": 1.79
+          "change": -0.95
         },
         {
           "name": "其他",
-          "change": 0.58
+          "change": -0.79
         }
       ],
       "source": "來源：臺灣證券交易所盤後行情、三大法人買賣超與上市公司產業分類。不含上櫃市場。",
       "breadth": {
-        "up": 651,
-        "down": 321
+        "up": 260,
+        "down": 735
       },
-      "flows": {
-        "1": {
-          "label": "三大法人淨買賣估算：淨股數 × 當日成交均價（涵蓋 1045 檔上市股票）",
-          "start": "2026-12-24",
-          "end": "2026-12-24",
-          "rows": [
-            {
-              "name": "電腦及週邊設備",
-              "value": 8594193937.9
-            },
-            {
-              "name": "電子通路",
-              "value": 1765730452.74
-            },
-            {
-              "name": "橡膠",
-              "value": 193274897.82
-            },
-            {
-              "name": "其他電子",
-              "value": 957713618.92
-            },
-            {
-              "name": "半導體",
-              "value": 8050035929.61
-            },
-            {
-              "name": "水泥",
-              "value": 59261147.12
-            },
-            {
-              "name": "金融保險",
-              "value": -1848696267.73
-            },
-            {
-              "name": "電子零組件",
-              "value": 2551886444.82
-            },
-            {
-              "name": "通信網路",
-              "value": 1384565407.15
-            },
-            {
-              "name": "油電燃氣",
-              "value": 237860234.56
-            },
-            {
-              "name": "光電",
-              "value": 672069666.61
-            },
-            {
-              "name": "建材營造",
-              "value": 465732976.3
-            },
-            {
-              "name": "航運",
-              "value": -360331503.54
-            },
-            {
-              "name": "其他",
-              "value": -41295020.5
-            },
-            {
-              "name": "塑膠",
-              "value": 330319201.11
-            },
-            {
-              "name": "食品",
-              "value": 122159162.18
-            },
-            {
-              "name": "化學",
-              "value": -10665969.27
-            },
-            {
-              "name": "鋼鐵",
-              "value": 58258503.47
-            },
-            {
-              "name": "資訊服務",
-              "value": 197744251.13
-            },
-            {
-              "name": "汽車",
-              "value": 109714775.97
-            },
-            {
-              "name": "電機機械",
-              "value": -2181438813.9
-            },
-            {
-              "name": "生技醫療",
-              "value": 600373910.97
-            },
-            {
-              "name": "紡織纖維",
-              "value": 149063615.97
-            },
-            {
-              "name": "貿易百貨",
-              "value": -20172639.58
-            },
-            {
-              "name": "運動休閒",
-              "value": -8434831.4
-            },
-            {
-              "name": "綠能環保",
-              "value": -33958473.79
-            },
-            {
-              "name": "數位雲端",
-              "value": 48475801.0
-            },
-            {
-              "name": "電器電纜",
-              "value": -19171446.23
-            },
-            {
-              "name": "玻璃陶瓷",
-              "value": -79970956.55
-            },
-            {
-              "name": "居家生活",
-              "value": 13523388.48
-            },
-            {
-              "name": "觀光餐旅",
-              "value": -13694167.5
-            },
-            {
-              "name": "造紙",
-              "value": -11013412.95
-            }
-          ]
-        },
-        "5": {
-          "label": "三大法人淨買賣估算：逐日淨股數 × 當日成交均價（上市股票）",
-          "start": "2026-12-18",
-          "end": "2026-12-24",
-          "rows": [
-            {
-              "name": "光電",
-              "value": 429824251.44
-            },
-            {
-              "name": "其他",
-              "value": 183819628.05
-            },
-            {
-              "name": "其他電子",
-              "value": 9993405207.18
-            },
-            {
-              "name": "化學",
-              "value": 126021524.49
-            },
-            {
-              "name": "半導體",
-              "value": 41958930729.46
-            },
-            {
-              "name": "塑膠",
-              "value": -1306317623.61
-            },
-            {
-              "name": "居家生活",
-              "value": -16797914.42
-            },
-            {
-              "name": "建材營造",
-              "value": 1436195221.03
-            },
-            {
-              "name": "數位雲端",
-              "value": -46976098.01
-            },
-            {
-              "name": "橡膠",
-              "value": -320112749.78
-            },
-            {
-              "name": "水泥",
-              "value": 46603365.54
-            },
-            {
-              "name": "汽車",
-              "value": 287226949.48
-            },
-            {
-              "name": "油電燃氣",
-              "value": 1316120392.32
-            },
-            {
-              "name": "玻璃陶瓷",
-              "value": -2530769319.83
-            },
-            {
-              "name": "生技醫療",
-              "value": 5399310111.21
-            },
-            {
-              "name": "紡織纖維",
-              "value": 920106510.41
-            },
-            {
-              "name": "綠能環保",
-              "value": -342199884.68
-            },
-            {
-              "name": "航運",
-              "value": 2583197047.31
-            },
-            {
-              "name": "觀光餐旅",
-              "value": -46911826.75
-            },
-            {
-              "name": "貿易百貨",
-              "value": -292118000.93
-            },
-            {
-              "name": "資訊服務",
-              "value": 276624621.63
-            },
-            {
-              "name": "通信網路",
-              "value": 18531242993.39
-            },
-            {
-              "name": "造紙",
-              "value": -68540922.32
-            },
-            {
-              "name": "運動休閒",
-              "value": 450433977.69
-            },
-            {
-              "name": "金融保險",
-              "value": -18089180102.21
-            },
-            {
-              "name": "鋼鐵",
-              "value": 553194445.07
-            },
-            {
-              "name": "電器電纜",
-              "value": 16933212.62
-            },
-            {
-              "name": "電子通路",
-              "value": 4172031950.17
-            },
-            {
-              "name": "電子零組件",
-              "value": 1915507759.4
-            },
-            {
-              "name": "電機機械",
-              "value": 628271087.15
-            },
-            {
-              "name": "電腦及週邊設備",
-              "value": 26219990672.21
-            },
-            {
-              "name": "食品",
-              "value": 863599739.02
-            }
-          ]
-        },
-        "10": {
-          "label": "三大法人淨買賣估算：逐日淨股數 × 當日成交均價（上市股票）",
-          "start": "2026-12-11",
-          "end": "2026-12-24",
-          "rows": [
-            {
-              "name": "光電",
-              "value": 2510428500.97
-            },
-            {
-              "name": "其他",
-              "value": -229363156.15
-            },
-            {
-              "name": "其他電子",
-              "value": 15564756985.03
-            },
-            {
-              "name": "化學",
-              "value": 151318593.47
-            },
-            {
-              "name": "半導體",
-              "value": 30543655000.24
-            },
-            {
-              "name": "塑膠",
-              "value": -6878825156.07
-            },
-            {
-              "name": "居家生活",
-              "value": -121499626.06
-            },
-            {
-              "name": "建材營造",
-              "value": 2013420154.11
-            },
-            {
-              "name": "數位雲端",
-              "value": 367994842.15
-            },
-            {
-              "name": "橡膠",
-              "value": -412178357.89
-            },
-            {
-              "name": "水泥",
-              "value": -860058555.35
-            },
-            {
-              "name": "汽車",
-              "value": 811544958.39
-            },
-            {
-              "name": "油電燃氣",
-              "value": 1333322447.42
-            },
-            {
-              "name": "玻璃陶瓷",
-              "value": -5033712328.36
-            },
-            {
-              "name": "生技醫療",
-              "value": 7330480651.15
-            },
-            {
-              "name": "紡織纖維",
-              "value": 939935785.41
-            },
-            {
-              "name": "綠能環保",
-              "value": -145075548.52
-            },
-            {
-              "name": "航運",
-              "value": 1463971449.65
-            },
-            {
-              "name": "觀光餐旅",
-              "value": -198017348.49
-            },
-            {
-              "name": "貿易百貨",
-              "value": -796617996.69
-            },
-            {
-              "name": "資訊服務",
-              "value": 399347991.67
-            },
-            {
-              "name": "通信網路",
-              "value": 26824206224.9
-            },
-            {
-              "name": "造紙",
-              "value": -160739060.89
-            },
-            {
-              "name": "運動休閒",
-              "value": 232386914.47
-            },
-            {
-              "name": "金融保險",
-              "value": -23451123951.18
-            },
-            {
-              "name": "鋼鐵",
-              "value": 270293620.94
-            },
-            {
-              "name": "電器電纜",
-              "value": -449056866.73
-            },
-            {
-              "name": "電子通路",
-              "value": 4260159102.15
-            },
-            {
-              "name": "電子零組件",
-              "value": -2432438268.0
-            },
-            {
-              "name": "電機機械",
-              "value": 971680743.6
-            },
-            {
-              "name": "電腦及週邊設備",
-              "value": 37056638609.39
-            },
-            {
-              "name": "食品",
-              "value": 986785621.27
-            }
-          ]
-        }
-      },
-      "retrieved_at": "2026-12-24T08:22:32+00:00",
+      "retrieved_at": "2026-12-28T06:38:00+00:00",
+      "flows": {},
       "flow_sessions": {
         "2026-12-07": {
           "半導體": -9561514937.5,
@@ -4188,219 +3786,219 @@
       ]
     },
     "US": {
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "sectors": [
         {
           "name": "原物料 · XLB",
-          "change": 0.8528750017796183
+          "change": 0.8009781843472341
         },
         {
           "name": "通訊服務 · XLC",
-          "change": 0.3092030629797904
+          "change": 1.1536443508178174
         },
         {
           "name": "能源 · XLE",
-          "change": 0.15019593495302352
+          "change": 0.8395787122697618
         },
         {
           "name": "金融 · XLF",
-          "change": 0.5075761415806346
+          "change": 0.957332513010134
         },
         {
           "name": "工業 · XLI",
-          "change": 1.305171390069737
+          "change": 0.6063698500376358
         },
         {
           "name": "科技 · XLK",
-          "change": 1.2530749895998783
+          "change": 0.39540911892232966
         },
         {
           "name": "必需消費 · XLP",
-          "change": 0.5037060143621153
+          "change": 0.6852205843870252
         },
         {
           "name": "不動產 · XLRE",
-          "change": 0.9118320628286991
+          "change": 1.2028543422612392
         },
         {
           "name": "公用事業 · XLU",
-          "change": 0.5369703930002467
+          "change": 0.8328472158353861
         },
         {
           "name": "醫療保健 · XLV",
-          "change": 0.6882359665530746
+          "change": 0.9258201283760092
         },
         {
           "name": "非必需消費 · XLY",
-          "change": 0.33517633396569213
+          "change": 0.5290338600685507
         }
       ],
       "flows": {
         "1": {
           "label": "代表 ETF 推估淨申贖：每日發行股數增減 × 當日淨值",
-          "start": "2026-12-23",
-          "end": "2026-12-23",
+          "start": "2026-12-24",
+          "end": "2026-12-24",
           "rows": [
             {
               "name": "原物料 · XLB",
-              "value": 2465179.5
+              "value": -111821627.25
             },
             {
               "name": "通訊服務 · XLC",
-              "value": -116596939.0
+              "value": 0.0
             },
             {
               "name": "能源 · XLE",
-              "value": 209190749.4
+              "value": 12408651.2
             },
             {
               "name": "金融 · XLF",
-              "value": -613491370.05
+              "value": -804333112.8
             },
             {
               "name": "工業 · XLI",
-              "value": -84296490.0
+              "value": 16961527.7
             },
             {
               "name": "科技 · XLK",
-              "value": 684030962.0
+              "value": 25124476.2
             },
             {
               "name": "必需消費 · XLP",
-              "value": -419759281.25
+              "value": 93424702.35
             },
             {
               "name": "不動產 · XLRE",
-              "value": 6696534.0
+              "value": 56475696.25
             },
             {
               "name": "公用事業 · XLU",
-              "value": 106183004.9
+              "value": 24035526.9
             },
             {
               "name": "醫療保健 · XLV",
-              "value": -17977206.9
+              "value": 226795543.75
             },
             {
               "name": "非必需消費 · XLY",
-              "value": 35529691.8
+              "value": 125011795.65
             }
           ]
         },
         "5": {
           "label": "代表 ETF 推估淨申贖：每日發行股數增減 × 當日淨值",
-          "start": "2026-12-17",
-          "end": "2026-12-23",
+          "start": "2026-12-18",
+          "end": "2026-12-24",
           "rows": [
             {
               "name": "原物料 · XLB",
-              "value": 128880314.15
+              "value": -48363262.15
             },
             {
               "name": "通訊服務 · XLC",
-              "value": 497675131.4
+              "value": 514343094.2
             },
             {
               "name": "能源 · XLE",
-              "value": 254451293.8
+              "value": 272730587.9
             },
             {
               "name": "金融 · XLF",
-              "value": -919373115.5
+              "value": -1558318709.5
             },
             {
               "name": "工業 · XLI",
-              "value": -107449645.95
+              "value": 48572665.45
             },
             {
               "name": "科技 · XLK",
-              "value": 624866196.45
+              "value": 724427544.15
             },
             {
               "name": "必需消費 · XLP",
-              "value": 271427096.3
+              "value": 452867379.65
             },
             {
               "name": "不動產 · XLRE",
-              "value": 195930522.7
+              "value": 247984824.05
             },
             {
               "name": "公用事業 · XLU",
-              "value": -82519134.0
+              "value": -2965765.5
             },
             {
               "name": "醫療保健 · XLV",
-              "value": 562490765.3
+              "value": 887054997.65
             },
             {
               "name": "非必需消費 · XLY",
-              "value": 678773826.7
+              "value": 872991378.55
             }
           ]
         },
         "10": {
           "label": "代表 ETF 推估淨申贖：每日發行股數增減 × 當日淨值",
-          "start": "2026-12-10",
-          "end": "2026-12-23",
+          "start": "2026-12-11",
+          "end": "2026-12-24",
           "rows": [
             {
               "name": "原物料 · XLB",
-              "value": 39895674.95
+              "value": -56996953.0
             },
             {
               "name": "通訊服務 · XLC",
-              "value": 221479317.15
+              "value": 166719275.15
             },
             {
               "name": "能源 · XLE",
-              "value": -425929608.8
+              "value": -685388588.8
             },
             {
               "name": "金融 · XLF",
-              "value": -1280316351.05
+              "value": -2062770247.05
             },
             {
               "name": "工業 · XLI",
-              "value": -498011383.55
+              "value": -269854503.95
             },
             {
               "name": "科技 · XLK",
-              "value": 87674113.25
+              "value": 174496620.25
             },
             {
               "name": "必需消費 · XLP",
-              "value": -153852535.75
+              "value": -37945826.9
             },
             {
               "name": "不動產 · XLRE",
-              "value": 181015295.15
+              "value": 228815848.6
             },
             {
               "name": "公用事業 · XLU",
-              "value": -392114582.2
+              "value": -222247030.5
             },
             {
               "name": "醫療保健 · XLV",
-              "value": 560713065.5
+              "value": 778526319.35
             },
             {
               "name": "非必需消費 · XLY",
-              "value": 302037590.65
+              "value": 472785553.1
             }
           ]
         }
       },
       "source": "來源：State Street 每日 ETF 淨值與發行股數、Cboe VIX。板塊資金流為代表 ETF 申贖估計，非全市場資金流。",
       "index": {
-        "date": "2026-12-23",
-        "value": 7378.439941,
-        "change": 0.8249459003795367
+        "date": "2026-12-24",
+        "value": 7430.930176,
+        "change": 0.7114001797090763
       },
       "vix": {
-        "date": "2026-12-23",
-        "value": 15.68
+        "date": "2026-12-24",
+        "value": 14.82
       },
-      "retrieved_at": "2026-12-28T01:46:02+00:00"
+      "retrieved_at": "2026-12-28T06:38:00+00:00"
     }
   },
   "dividend_notices": {
