@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#10151f">
 <link rel="manifest" href="manifest.webmanifest">
-<title>MONO WEALTH V28.1225.2118</title>
+<title>MONO WEALTH V28.1228.1815</title>
 <style>
 :root{
   font-family:-apple-system,BlinkMacSystemFont,'Noto Sans TC',sans-serif;
@@ -816,6 +816,22 @@ body.risk-mode #market-risk{padding-top:12px;}
 .mono-starred-name .mono-name-text{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .mono-collection-star{flex:none;display:inline-block;font-size:.78em;line-height:1;vertical-align:baseline;color:#e7c86c;margin-left:2px}
 </style>
+
+<style id="mono-history-trend-css">
+.tabs [data-tab="calendar"]{touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none}
+#historyTrendView{background:linear-gradient(115deg,#131d2b,#0e151f);border:1px solid #30445d;border-radius:18px;padding:14px}
+.history-trend-heading{display:grid;grid-template-columns:36px minmax(0,1fr) 36px;align-items:center;gap:6px;margin-bottom:8px}
+.history-trend-heading h2{text-align:center;margin:0;font-size:18px;white-space:nowrap}
+.history-trend-heading h2 small{font-size:10px;font-weight:500;color:#91a5be;letter-spacing:.6px}
+#historyTrendBack{width:36px;height:36px;padding:0;border:1px solid #425970;border-radius:9px;background:transparent;color:#d5e4fa;font-size:20px;line-height:1}
+#historyTrendOpen{background:none;padding:6px 0;font-size:11px;color:#a6bad1;border:0;min-height:32px}
+#historyTrendView #assetTrendCard{margin:0!important;padding:0!important;background:transparent;border:0}
+#historyTrendView #assetTrendCard .trend-plot svg{height:145px!important;max-height:none!important;margin:8px 0 2px!important}
+#historyTrendView .trend-date-row{font-size:10px}
+#historyTrendView .trend-footer{flex-wrap:wrap}
+#historyTrendView .trend-controls button{min-height:32px;padding:5px 9px;font-size:12px}
+#historyTrendView #assetTrendCaption{min-width:130px;font-size:11px}
+</style>
 </head>
 
 <body>
@@ -828,9 +844,9 @@ body.risk-mode #market-risk{padding-top:12px;}
 <section id="overview" data-pnl-starting>
 <div class="card" id="valuationHero">
 <div class="hero-topline"><div><b class="hero-label" id="heroViewTitle">個人總資產</b> </div><div class="hero-actions"><div class="hero-icon-row"><button type="button" id="overviewRefreshButton" class="mini-refresh" aria-label="更新行情">↻</button><button type="button" id="dividendOpen" class="mini-refresh" aria-label="配息">息</button></div><span id="heroUpdatedAt">尚未更新</span><span id="overviewRefreshNote" role="status" aria-live="polite" hidden></span></div></div>
-<div id="heroOverviewContent"><div class="hero-total" id="heroModeSwitch" role="button" tabindex="0" aria-label="切換總資產、走勢與資產里程碑"><strong id="total">—</strong></div>
+<div id="heroOverviewContent"><div class="hero-total" id="heroModeSwitch" role="button" tabindex="0" aria-label="切換總資產與資產里程碑"><strong id="total">—</strong></div>
 <small id="heroBankNote"></small><div class="hero-summary" id="heroSummary"><button type="button" id="heroToggleView" class="summary-click" aria-label="切換期間盈虧"><small>預估損益 ›</small><strong id="heroPnlValue" data-opening-pnl>—</strong></button><div><small>報酬率</small><strong id="heroReturn" data-opening-pnl>—</strong></div><div><small>總投入成本</small><strong id="heroCost">—</strong></div></div>
-<div id="heroSavingsProgress" hidden><div id="heroSavingsProgressFill"></div></div><div class="hero-summary" id="heroSavingsSummary" hidden><div><small>資產目標</small><strong id="heroGoalAmount">$200,000</strong></div><div><small>完成進度</small><strong id="heroSavingsPercent">0.00%</strong></div><div><small>本月平均每日投入</small><strong id="heroSavingsRemaining">—</strong></div></div><div id="heroTrendWrap" hidden><div id="assetTrendCard" class="trend-card"><div class="trend-compact-title"><b id="trendPeriodTitle">資產走勢（30 日）</b><span id="trendObservationCount" class="trend-count">—</span></div><div class="trend-plot" id="assetTrendPlot"></div><div class="trend-footer"><small id="assetTrendCaption">使用實際歷史快照，不補造資料</small><div class="trend-controls"><button type="button" data-days="7">7 日</button><button type="button" data-days="30" class="selected">30 日</button><button type="button" data-days="90">90 日</button></div></div><svg id="miniTrendSvg" hidden></svg><span id="miniTrendHint" hidden></span></div></div><div class="hero-period-view" id="heroPeriodView" hidden><div class="period-metrics"><div class="period-metric" id="periodTodayReturn" role="button" tabindex="0" aria-label="點擊今日盈虧返回總覽"><small>今日盈虧 <span aria-hidden="true" class="mono-return-inline">&lt;</span></small><strong id="periodToday">—</strong><span id="periodTodayHint">—</span></div><div class="period-metric"><small>7 日累積盈虧</small><strong id="period7">—</strong><span id="period7Hint">—</span></div><div class="period-metric"><small>30 日累積盈虧</small><strong id="period30">—</strong><span id="period30Hint">—</span></div></div></div></div>
+<div id="heroSavingsProgress" hidden><div id="heroSavingsProgressFill"></div></div><div class="hero-summary" id="heroSavingsSummary" hidden><div><small>資產目標</small><strong id="heroGoalAmount">$200,000</strong></div><div><small>完成進度</small><strong id="heroSavingsPercent">0.00%</strong></div><div><small>本月平均每日投入</small><strong id="heroSavingsRemaining">—</strong></div></div><div class="hero-period-view" id="heroPeriodView" hidden><div class="period-metrics"><div class="period-metric" id="periodTodayReturn" role="button" tabindex="0" aria-label="點擊今日盈虧返回總覽"><small>今日盈虧 <span aria-hidden="true" class="mono-return-inline">&lt;</span></small><strong id="periodToday">—</strong><span id="periodTodayHint">—</span></div><div class="period-metric"><small>7 日累積盈虧</small><strong id="period7">—</strong><span id="period7Hint">—</span></div><div class="period-metric"><small>30 日累積盈虧</small><strong id="period30">—</strong><span id="period30Hint">—</span></div></div></div></div>
 <div class="hero-data-note" id="heroDataNote" hidden><span id="pnl"></span><span id="coverage"></span><span id="periodFootnote"></span><span id="progresslabel"></span><div id="progress"></div></div>
 </div>
 
@@ -1039,10 +1055,11 @@ body.risk-mode #market-risk{padding-top:12px;}
 
 <!-- CALENDAR: INDEPENDENT TAB -->
 <section id="calendar" class="hidden">
+<div id="historyTrendView" class="card hidden"><div class="history-trend-heading"><button type="button" id="historyTrendBack" aria-label="返回損益日曆">&lt;</button><h2>投資走勢 <small>TREND</small></h2><span aria-hidden="true"></span></div><div id="heroTrendWrap" hidden><div id="assetTrendCard" class="trend-card"><div class="trend-compact-title"><b id="trendPeriodTitle">資產走勢（30 日）</b><span id="trendObservationCount" class="trend-count">—</span></div><div class="trend-plot" id="assetTrendPlot"></div><div class="trend-footer"><small id="assetTrendCaption">使用實際歷史快照，不補造資料</small><div class="trend-controls"><button type="button" data-days="7">7 日</button><button type="button" data-days="30" class="selected">30 日</button><button type="button" data-days="90">90 日</button></div></div><svg id="miniTrendSvg" hidden></svg><span id="miniTrendHint" hidden></span></div></div></div>
 <div class="card" id="pnlCalendarCard">
 <div class="between">
 <h2>損益日曆</h2>
-<small>投資績效</small>
+<button type="button" class="history-trend-shortcut" id="historyTrendOpen" aria-label="開啟投資走勢">投資走勢 ›</button>
 </div>
 
 <div class="calendar-toolbar">
@@ -1231,7 +1248,7 @@ BTC/TWD 請輸入一枚 BTC 的台幣價格。
 <button data-tab="overview" class="active">總覽</button>
 <button data-tab="holdings">持倉</button>
 <button data-tab="trade">明細</button>
-<button data-tab="calendar">日曆</button>
+<button data-tab="calendar" title="雙擊開啟投資走勢" aria-label="歷史，雙擊開啟投資走勢">歷史</button>
 <button data-tab="settings">設定</button>
 </nav>
 
@@ -1267,6 +1284,72 @@ BTC/TWD 請輸入一枚 BTC 的台幣價格。
 #strategyClassOpen{margin-top:6px}
 </style>
 <script src="app.js?v=271212123800"></script>
+
+<script id="mono-history-trend">
+(() => {
+ const prevMode=updateHeroAssetMode;
+ updateHeroAssetMode=function(...args){
+   // The existing hero toggle's intermediate trend mode now skips to the milestone.
+   if(monoHeroMode==='trend')monoHeroMode='goal';
+   const result=prevMode.apply(this,args);
+   byId('heroTrendWrap').hidden=false; // Visibility is managed independently by History.
+   return result;
+ };
+ // Preserve the actual date geometry and snapshots. Connect missing dates with
+ // dashed segments, never synthesize points, prices, returns, or ledger entries.
+ renderAssetTrend=function(){
+   const plot=byId('assetTrendPlot'),caption=byId('assetTrendCaption');
+   const cutoff=new Date();cutoff.setDate(cutoff.getDate()-trendDays+1);
+   const cutoffDate=cutoff.toLocaleDateString('en-CA',{timeZone:'Asia/Taipei'});
+   const dateMs=d=>Date.parse(d+'T00:00:00Z');
+   const byDate=new Map();
+   for(const x of state.history?.snapshots||[]){
+     if(!dateValid(x.date)||x.date<cutoffDate||x.date>twDate()||!Number.isFinite(Number(x.value))||Number(x.value)<=0)continue;
+     const old=byDate.get(x.date);
+     if(!old||(!old.formal&&x.formal)||((!!old.formal===!!x.formal)&&String(x.observedAt||'')>=String(old.observedAt||'')))byDate.set(x.date,x);
+   }
+   const data=[...byDate.values()].sort((a,b)=>a.date.localeCompare(b.date));
+   byId('trendPeriodTitle').textContent='資產走勢（'+trendDays+' 日）';
+   byId('trendObservationCount').textContent=data.length+' 筆快照';
+   if(!data.length){plot.innerHTML='<div class="trend-empty">尚無資產快照。</div>';caption.textContent='不補造缺漏日期';return;}
+   const w=320,h=110,left=9,right=311,top=10,bottom=91;
+   const values=data.map(x=>Number(x.value)),min=Math.min(...values),max=Math.max(...values),span=max-min;
+   const begin=dateMs(data[0].date),finish=dateMs(data.at(-1).date),day=86400000;
+   const points=data.map(x=>({x:data.length===1?(left+right)/2:left+(dateMs(x.date)-begin)/Math.max(day,finish-begin)*(right-left),y:span?bottom-(Number(x.value)-min)/span*(bottom-top):(top+bottom)/2,date:x.date,value:Number(x.value)}));
+   const xy=p=>p.x.toFixed(2)+' '+p.y.toFixed(2),segments=[],dots=[];
+   let missing=0;
+   for(let i=1;i<points.length;i++){
+     const prev=points[i-1],cur=points[i],gap=Math.round((dateMs(cur.date)-dateMs(prev.date))/day)-1;
+     const color=cur.value>prev.value?'#fb7185':cur.value<prev.value?'#45c998':'#a5b4c9',path='M'+xy(prev)+' L'+xy(cur);
+     if(gap>0){missing+=gap;segments.push('<path class="trend-gap" d="'+path+'" fill="none" stroke="'+color+'" stroke-width="2" stroke-dasharray="4 3" stroke-linecap="round" opacity=".8"><title>'+safe(prev.date)+' 至 '+safe(cur.date)+'：缺 '+gap+' 日快照</title></path>');}
+     else segments.push('<path d="'+path+' L'+cur.x.toFixed(2)+' '+bottom+' L'+prev.x.toFixed(2)+' '+bottom+' Z" fill="'+color+'" opacity=".11"/><path class="trend-solid" d="'+path+'" fill="none" stroke="'+color+'" stroke-width="2.7" stroke-linecap="round"/>');
+   }
+   for(const p of points)dots.push('<circle class="trend-observed" cx="'+p.x.toFixed(2)+'" cy="'+p.y.toFixed(2)+'" r="1.8" fill="#b7c5d7"><title>'+safe(p.date)+' · '+money(p.value)+'</title></circle>');
+   const overall=values.at(-1)-values[0],color=overall>0?'#fb7185':overall<0?'#45c998':'#b7c5d7';
+   plot.innerHTML='<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="實際資產快照走勢，紅漲綠跌，虛線為缺日間隔"><path d="M'+left+' '+bottom+' H'+right+'" stroke="#2b3a50" stroke-width=".8"/>'+segments.join('')+dots.join('')+'</svg><div class="trend-date-row"><small>'+safe(data[0].date)+'</small><small>'+safe(data.at(-1).date)+'</small></div>';
+   caption.innerHTML='<span style="color:'+color+'">'+(data.length===1?'單筆快照':(overall>0?'▲ 市值增加':overall<0?'▼ 市值減少':'— 市值持平'))+'</span> · '+data.length+' 筆觀測'+(missing?' · 虛線：缺 '+missing+' 日':'')+' · 非扣除投入後的報酬';
+ };
+ const tab=document.querySelector('.tabs [data-tab="calendar"]'),calendar=byId('pnlCalendarCard'),trend=byId('historyTrendView');
+ let lastTap=0;
+ function showTrend(on){
+   calendar.classList.toggle('hidden',on);trend.classList.toggle('hidden',!on);
+   byId('heroTrendWrap').hidden=false;
+   if(on)renderAssetTrend();
+   window.scrollTo(0,0);
+ }
+ tab.addEventListener('click',()=>{
+   const now=performance.now();
+   if(!trend.classList.contains('hidden')){lastTap=0;showTrend(false);return;}
+   if(lastTap&&now-lastTap<=450){lastTap=0;showTrend(true);}
+   else{lastTap=now;showTrend(false);}
+ });
+ document.querySelectorAll('.tabs [data-tab]:not([data-tab="calendar"])').forEach(el=>el.addEventListener('click',()=>{lastTap=0;showTrend(false);}));
+ byId('historyTrendBack').addEventListener('click',()=>{lastTap=0;showTrend(false);});
+ byId('historyTrendOpen').addEventListener('click',()=>{lastTap=0;showTrend(true);});
+ updateHeroAssetMode();
+ renderAssetTrend();
+})();
+</script>
 <script id="mono-collection-merge">
 /* Asset presentation only: old collection categories are migrated to US equities.
    Strategy roles, ledgers, market values and quote symbols are not changed. */
@@ -1317,7 +1400,7 @@ const monoIsStarred=id=>monoStarredEquities.has(String(id).trim().toUpperCase())
     }
     return result;
   };
-  const build='V28.1225.2118';
+  const build='V28.1228.1815';
   document.addEventListener('DOMContentLoaded',()=>{
     document.title='MONO WEALTH '+build;
     const versionLabel=document.querySelector('h1 small');
