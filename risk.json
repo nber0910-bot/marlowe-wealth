@@ -1,29 +1,29 @@
 {
-  "updated_at": "2026-12-29T20:12:00+00:00",
+  "updated_at": "2026-12-30T19:44:55+00:00",
   "metrics": {
     "vix": {
-      "value": 15.43,
-      "date": "2026-12-28",
+      "value": 15.55,
+      "date": "2026-12-29",
       "source": "FRED · CBOE VIX",
       "unit": "index"
     },
     "dxy": {
-      "value": 106.805,
-      "date": "2026-12-29",
+      "value": 106.938,
+      "date": "2026-12-30",
       "source": "Yahoo Finance · DX-Y.NYB (delayed)",
       "unit": "index",
-      "change_5d_pct": 0.608
+      "change_5d_pct": 0.78
     },
     "us10y": {
       "value": 5.04,
-      "date": "2026-12-24",
+      "date": "2026-12-28",
       "source": "FRED · US Treasury 10Y",
       "unit": "%",
-      "change_5d": 0.05
+      "change_5d": 0.06
     },
     "hyspread": {
-      "value": 3.52,
-      "date": "2026-12-28",
+      "value": 3.51,
+      "date": "2026-12-29",
       "source": "FRED · ICE BofA US HY OAS",
       "unit": "percentage points"
     },
@@ -34,11 +34,11 @@
       "unit": "%"
     },
     "foreign": {
-      "value": 224.44,
-      "date": "2026-12-29",
+      "value": -164.41,
+      "date": "2026-12-30",
       "source": "TWSE · 三大法人買賣金額統計表",
       "unit": "億元",
-      "sum_5d": 440.77
+      "sum_5d": 434.47
     }
   },
   "errors": {}
