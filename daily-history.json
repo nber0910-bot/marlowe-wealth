@@ -30421,6 +30421,2084 @@
       "kind": "latest_available_observation",
       "note": "Mixed quote dates; NOT verified synchronized closing P&L.",
       "formal": false
+    },
+    {
+      "date": "2027-01-03",
+      "captured_at": "2027-01-03T02:57:55.826174+08:00",
+      "market_updated_at": "2027-01-02T18:42:11+00:00",
+      "fx": {
+        "value": 33.066799,
+        "date": "2026-12-31",
+        "source": "Yahoo Finance daily bar (latest, may be intraday)",
+        "session_closes": []
+      },
+      "prices": {
+        "2330": {
+          "value": 2150.0,
+          "date": "2026-12-31",
+          "source": "Yahoo Finance daily bar (latest, may be intraday)",
+          "session_closes": [
+            {
+              "date": "2026-12-21",
+              "value": 2195.0,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-22",
+              "value": 2145.0,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-23",
+              "value": 2065.0,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-24",
+              "value": 2120.0,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-28",
+              "value": 2120.0,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-29",
+              "value": 2140.0,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-30",
+              "value": 2175.0,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-31",
+              "value": 2150.0,
+              "source": "Yahoo Finance completed daily bar"
+            }
+          ]
+        },
+        "9917": {
+          "value": 110.5,
+          "date": "2026-12-31",
+          "source": "Yahoo Finance daily bar (latest, may be intraday)",
+          "session_closes": [
+            {
+              "date": "2026-12-21",
+              "value": 106.0,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-22",
+              "value": 106.0,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-23",
+              "value": 104.5,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-24",
+              "value": 105.0,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-28",
+              "value": 106.0,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-29",
+              "value": 107.0,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-30",
+              "value": 110.5,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-31",
+              "value": 110.5,
+              "source": "Yahoo Finance completed daily bar"
+            }
+          ]
+        },
+        "009816": {
+          "value": 13.3,
+          "date": "2026-12-31",
+          "source": "Yahoo Finance daily bar (latest, may be intraday)",
+          "session_closes": [
+            {
+              "date": "2026-12-21",
+              "value": 13.6,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-22",
+              "value": 13.23,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-23",
+              "value": 12.75,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-24",
+              "value": 13.05,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-28",
+              "value": 12.96,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-29",
+              "value": 13.3,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-30",
+              "value": 13.38,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-31",
+              "value": 13.3,
+              "source": "Yahoo Finance completed daily bar"
+            }
+          ]
+        },
+        "00646": {
+          "value": 76.349998,
+          "date": "2026-12-31",
+          "source": "Yahoo Finance daily bar (latest, may be intraday)",
+          "session_closes": [
+            {
+              "date": "2026-12-21",
+              "value": 76.199997,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-22",
+              "value": 76.650002,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-23",
+              "value": 76.25,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-24",
+              "value": 77.099998,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-28",
+              "value": 77.150002,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-29",
+              "value": 77.300003,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-30",
+              "value": 77.099998,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-31",
+              "value": 76.349998,
+              "source": "Yahoo Finance completed daily bar"
+            }
+          ]
+        },
+        "00713": {
+          "value": 58.349998,
+          "date": "2026-12-31",
+          "source": "Yahoo Finance daily bar (latest, may be intraday)",
+          "session_closes": [
+            {
+              "date": "2026-12-21",
+              "value": 58.400002,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-22",
+              "value": 58.0,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-23",
+              "value": 57.5,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-24",
+              "value": 57.799999,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-28",
+              "value": 57.450001,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-29",
+              "value": 57.849998,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-30",
+              "value": 58.299999,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-31",
+              "value": 58.349998,
+              "source": "Yahoo Finance completed daily bar"
+            }
+          ]
+        },
+        "VOO": {
+          "value": 665.01001,
+          "date": "2026-12-31",
+          "source": "Yahoo Finance daily bar (latest, may be intraday)",
+          "session_closes": [
+            {
+              "date": "2026-12-21",
+              "value": 672.5,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-22",
+              "value": 669.940002,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-23",
+              "value": 675.390015,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-24",
+              "value": 680.679993,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-28",
+              "value": 679.219971,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-29",
+              "value": 676.869995,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-30",
+              "value": 670.859985,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-31",
+              "value": 665.01001,
+              "source": "Yahoo Finance completed daily bar"
+            }
+          ]
+        },
+        "NVDA": {
+          "value": 134.850006,
+          "date": "2026-12-31",
+          "source": "Yahoo Finance daily bar (latest, may be intraday)",
+          "session_closes": [
+            {
+              "date": "2026-12-21",
+              "value": 141.440002,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-22",
+              "value": 134.929993,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-23",
+              "value": 140.809998,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-24",
+              "value": 141.830002,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-28",
+              "value": 141.850006,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-29",
+              "value": 140.110001,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-30",
+              "value": 136.669998,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-31",
+              "value": 134.850006,
+              "source": "Yahoo Finance completed daily bar"
+            }
+          ]
+        },
+        "BTC": {
+          "value": 1569259.677511,
+          "date": "2027-01-02",
+          "source": "Coinbase Exchange USD spot · USD/TWD converted",
+          "retrieved_at": "2027-01-02T18:41:29+00:00",
+          "quote_time": "2027-01-02T18:41:28.474730+00:00",
+          "quote_type": "usd_spot_converted",
+          "currency": "TWD",
+          "pair": "btc_twd",
+          "usd_price": 47457.26,
+          "usd_twd": 33.066799,
+          "fx_date": "2026-12-31",
+          "usd_source": "Coinbase Exchange USD spot"
+        },
+        "YUANTA_NEW": {
+          "value": 116.01,
+          "date": "2026-12-31",
+          "source": "元大投信官方基金淨值 · 元大新主流基金-新台幣A類型",
+          "source_url": "https://www.yuantafunds.com/myfund/information/1013"
+        },
+        "YUANTA_DIV": {
+          "value": 37.31,
+          "date": "2026-12-31",
+          "source": "元大投信官方基金淨值 · 元大台灣高股息優質龍頭基金-新台幣A類型不配息",
+          "source_url": "https://www.yuantafunds.com/myfund/information/1202"
+        },
+        "FUBON_SP500": {
+          "date": "2026-12-30",
+          "value": 11.44,
+          "source": "富邦投信官方基金淨值 · 106A",
+          "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=106A",
+          "nav_history": [
+            {
+              "date": "2026-11-11",
+              "value": 11.8,
+              "source": "富邦投信官方基金淨值 · 106A",
+              "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=106A"
+            },
+            {
+              "date": "2026-11-12",
+              "value": 11.77,
+              "source": "富邦投信官方基金淨值 · 106A",
+              "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=106A"
+            },
+            {
+              "date": "2026-11-13",
+              "value": 11.7,
+              "source": "富邦投信官方基金淨值 · 106A",
+              "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=106A"
+            },
+            {
+              "date": "2026-11-16",
+              "value": 11.5,
+              "source": "富邦投信官方基金淨值 · 106A",
+              "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=106A"
+            },
+            {
+              "date": "2026-11-17",
+              "value": 11.37,
+              "source": "富邦投信官方基金淨值 · 106A",
+              "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=106A"
+            },
+            {
+              "date": "2026-11-18",
+              "value": 11.39,
+              "source": "富邦投信官方基金淨值 · 106A",
+              "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=106A"
+            },
+            {
+              "date": "2026-11-19",
+              "value": 11.16,
+              "source": "富邦投信官方基金淨值 · 106A",
+              "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=106A"
+            },
+            {
+              "date": "2026-11-20",
+              "value": 10.74,
+              "source": "富邦投信官方基金淨值 · 106A",
+              "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=106A"
+            },
+            {
+              "date": "2026-11-23",
+              "value": 11.22,
+              "source": "富邦投信官方基金淨值 · 106A",
+              "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=106A"
+            },
+            {
+              "date": "2026-11-24",
+              "value": 11.19,
+              "source": "富邦投信官方基金淨值 · 106A",
+              "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=106A"
+            },
+            {
+              "date": "2026-11-25",
+              "value": 11.25,
+              "source": "富邦投信官方基金淨值 · 106A",
+              "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=106A"
+            },
+            {
+              "date": "2026-11-27",
+              "value": 11.34,
+              "source": "富邦投信官方基金淨值 · 106A",
+              "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=106A"
+            },
+            {
+              "date": "2026-11-30",
+              "value": 11.42,
+              "source": "富邦投信官方基金淨值 · 106A",
+              "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=106A"
+            },
+            {
+              "date": "2026-12-01",
+              "value": 11.51,
+              "source": "富邦投信官方基金淨值 · 106A",
+              "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=106A"
+            },
+            {
+              "date": "2026-12-02",
+              "value": 11.53,
+              "source": "富邦投信官方基金淨值 · 106A",
+              "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=106A"
+            },
+            {
+              "date": "2026-12-03",
+              "value": 11.51,
+              "source": "富邦投信官方基金淨值 · 106A",
+              "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=106A"
+            },
+            {
+              "date": "2026-12-04",
+              "value": 11.36,
+              "source": "富邦投信官方基金淨值 · 106A",
+              "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=106A"
+            },
+            {
+              "date": "2026-12-07",
+              "value": 11.23,
+              "source": "富邦投信官方基金淨值 · 106A",
+              "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=106A"
+            },
+            {
+              "date": "2026-12-08",
+              "value": 11.3,
+              "source": "富邦投信官方基金淨值 · 106A",
+              "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=106A"
+            },
+            {
+              "date": "2026-12-09",
+              "value": 11.31,
+              "source": "富邦投信官方基金淨值 · 106A",
+              "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=106A"
+            },
+            {
+              "date": "2026-12-10",
+              "value": 10.99,
+              "source": "富邦投信官方基金淨值 · 106A",
+              "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=106A"
+            },
+            {
+              "date": "2026-12-11",
+              "value": 11.06,
+              "source": "富邦投信官方基金淨值 · 106A",
+              "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=106A"
+            },
+            {
+              "date": "2026-12-14",
+              "value": 10.9,
+              "source": "富邦投信官方基金淨值 · 106A",
+              "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=106A"
+            },
+            {
+              "date": "2026-12-15",
+              "value": 10.8,
+              "source": "富邦投信官方基金淨值 · 106A",
+              "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=106A"
+            },
+            {
+              "date": "2026-12-16",
+              "value": 10.91,
+              "source": "富邦投信官方基金淨值 · 106A",
+              "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=106A"
+            },
+            {
+              "date": "2026-12-17",
+              "value": 11.27,
+              "source": "富邦投信官方基金淨值 · 106A",
+              "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=106A"
+            },
+            {
+              "date": "2026-12-18",
+              "value": 11.42,
+              "source": "富邦投信官方基金淨值 · 106A",
+              "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=106A"
+            },
+            {
+              "date": "2026-12-21",
+              "value": 11.46,
+              "source": "富邦投信官方基金淨值 · 106A",
+              "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=106A"
+            },
+            {
+              "date": "2026-12-22",
+              "value": 11.45,
+              "source": "富邦投信官方基金淨值 · 106A",
+              "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=106A"
+            },
+            {
+              "date": "2026-12-23",
+              "value": 11.53,
+              "source": "富邦投信官方基金淨值 · 106A",
+              "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=106A"
+            },
+            {
+              "date": "2026-12-24",
+              "value": 11.59,
+              "source": "富邦投信官方基金淨值 · 106A",
+              "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=106A"
+            },
+            {
+              "date": "2026-12-28",
+              "value": 11.56,
+              "source": "富邦投信官方基金淨值 · 106A",
+              "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=106A"
+            },
+            {
+              "date": "2026-12-29",
+              "value": 11.52,
+              "source": "富邦投信官方基金淨值 · 106A",
+              "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=106A"
+            },
+            {
+              "date": "2026-12-30",
+              "value": 11.44,
+              "source": "富邦投信官方基金淨值 · 106A",
+              "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=106A"
+            }
+          ]
+        },
+        "FUBON_NASDAQ100": {
+          "date": "2026-12-30",
+          "value": 11.32,
+          "source": "富邦投信官方基金淨值 · 107A",
+          "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=107A",
+          "nav_history": [
+            {
+              "date": "2026-11-11",
+              "value": 11.58,
+              "source": "富邦投信官方基金淨值 · 107A",
+              "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=107A"
+            },
+            {
+              "date": "2026-11-12",
+              "value": 11.56,
+              "source": "富邦投信官方基金淨值 · 107A",
+              "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=107A"
+            },
+            {
+              "date": "2026-11-13",
+              "value": 11.4,
+              "source": "富邦投信官方基金淨值 · 107A",
+              "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=107A"
+            },
+            {
+              "date": "2026-11-16",
+              "value": 11.12,
+              "source": "富邦投信官方基金淨值 · 107A",
+              "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=107A"
+            },
+            {
+              "date": "2026-11-17",
+              "value": 11.03,
+              "source": "富邦投信官方基金淨值 · 107A",
+              "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=107A"
+            },
+            {
+              "date": "2026-11-18",
+              "value": 11.11,
+              "source": "富邦投信官方基金淨值 · 107A",
+              "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=107A"
+            },
+            {
+              "date": "2026-11-19",
+              "value": 10.87,
+              "source": "富邦投信官方基金淨值 · 107A",
+              "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=107A"
+            },
+            {
+              "date": "2026-11-20",
+              "value": 10.26,
+              "source": "富邦投信官方基金淨值 · 107A",
+              "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=107A"
+            },
+            {
+              "date": "2026-11-23",
+              "value": 10.93,
+              "source": "富邦投信官方基金淨值 · 107A",
+              "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=107A"
+            },
+            {
+              "date": "2026-11-24",
+              "value": 10.74,
+              "source": "富邦投信官方基金淨值 · 107A",
+              "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=107A"
+            },
+            {
+              "date": "2026-11-25",
+              "value": 10.73,
+              "source": "富邦投信官方基金淨值 · 107A",
+              "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=107A"
+            },
+            {
+              "date": "2026-11-27",
+              "value": 10.94,
+              "source": "富邦投信官方基金淨值 · 107A",
+              "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=107A"
+            },
+            {
+              "date": "2026-11-30",
+              "value": 11.08,
+              "source": "富邦投信官方基金淨值 · 107A",
+              "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=107A"
+            },
+            {
+              "date": "2026-12-01",
+              "value": 11.26,
+              "source": "富邦投信官方基金淨值 · 107A",
+              "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=107A"
+            },
+            {
+              "date": "2026-12-02",
+              "value": 11.22,
+              "source": "富邦投信官方基金淨值 · 107A",
+              "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=107A"
+            },
+            {
+              "date": "2026-12-03",
+              "value": 11.3,
+              "source": "富邦投信官方基金淨值 · 107A",
+              "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=107A"
+            },
+            {
+              "date": "2026-12-04",
+              "value": 11.02,
+              "source": "富邦投信官方基金淨值 · 107A",
+              "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=107A"
+            },
+            {
+              "date": "2026-12-07",
+              "value": 10.84,
+              "source": "富邦投信官方基金淨值 · 107A",
+              "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=107A"
+            },
+            {
+              "date": "2026-12-08",
+              "value": 10.94,
+              "source": "富邦投信官方基金淨值 · 107A",
+              "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=107A"
+            },
+            {
+              "date": "2026-12-09",
+              "value": 11.01,
+              "source": "富邦投信官方基金淨值 · 107A",
+              "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=107A"
+            },
+            {
+              "date": "2026-12-10",
+              "value": 10.66,
+              "source": "富邦投信官方基金淨值 · 107A",
+              "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=107A"
+            },
+            {
+              "date": "2026-12-11",
+              "value": 10.82,
+              "source": "富邦投信官方基金淨值 · 107A",
+              "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=107A"
+            },
+            {
+              "date": "2026-12-14",
+              "value": 10.66,
+              "source": "富邦投信官方基金淨值 · 107A",
+              "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=107A"
+            },
+            {
+              "date": "2026-12-15",
+              "value": 10.6,
+              "source": "富邦投信官方基金淨值 · 107A",
+              "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=107A"
+            },
+            {
+              "date": "2026-12-16",
+              "value": 10.8,
+              "source": "富邦投信官方基金淨值 · 107A",
+              "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=107A"
+            },
+            {
+              "date": "2026-12-17",
+              "value": 11.27,
+              "source": "富邦投信官方基金淨值 · 107A",
+              "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=107A"
+            },
+            {
+              "date": "2026-12-18",
+              "value": 11.44,
+              "source": "富邦投信官方基金淨值 · 107A",
+              "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=107A"
+            },
+            {
+              "date": "2026-12-21",
+              "value": 11.46,
+              "source": "富邦投信官方基金淨值 · 107A",
+              "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=107A"
+            },
+            {
+              "date": "2026-12-22",
+              "value": 11.34,
+              "source": "富邦投信官方基金淨值 · 107A",
+              "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=107A"
+            },
+            {
+              "date": "2026-12-23",
+              "value": 11.46,
+              "source": "富邦投信官方基金淨值 · 107A",
+              "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=107A"
+            },
+            {
+              "date": "2026-12-24",
+              "value": 11.5,
+              "source": "富邦投信官方基金淨值 · 107A",
+              "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=107A"
+            },
+            {
+              "date": "2026-12-28",
+              "value": 11.47,
+              "source": "富邦投信官方基金淨值 · 107A",
+              "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=107A"
+            },
+            {
+              "date": "2026-12-29",
+              "value": 11.4,
+              "source": "富邦投信官方基金淨值 · 107A",
+              "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=107A"
+            },
+            {
+              "date": "2026-12-30",
+              "value": 11.32,
+              "source": "富邦投信官方基金淨值 · 107A",
+              "source_url": "https://www.fubon.com/asset-management/fund/info/value?Fd=107A"
+            }
+          ]
+        },
+        "ETH": {
+          "value": 49977.490677,
+          "date": "2027-01-02",
+          "source": "Coinbase Exchange USD spot · USD/TWD converted",
+          "retrieved_at": "2027-01-02T18:41:29+00:00",
+          "quote_time": "2027-01-02T18:41:27.686242+00:00",
+          "quote_type": "usd_spot_converted",
+          "currency": "TWD",
+          "pair": "eth_twd",
+          "usd_price": 1511.41,
+          "usd_twd": 33.066799,
+          "fx_date": "2026-12-31",
+          "usd_source": "Coinbase Exchange USD spot"
+        },
+        "KO": {
+          "value": 93.239998,
+          "date": "2026-12-31",
+          "source": "Yahoo Finance daily bar (latest, may be intraday)",
+          "session_closes": [
+            {
+              "date": "2026-12-21",
+              "value": 92.779999,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-22",
+              "value": 93.279999,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-23",
+              "value": 93.589996,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-24",
+              "value": 94.07,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-28",
+              "value": 94.860001,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-29",
+              "value": 94.699997,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-30",
+              "value": 94.110001,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-31",
+              "value": 93.239998,
+              "source": "Yahoo Finance completed daily bar"
+            }
+          ]
+        },
+        "SGOV": {
+          "value": 100.459999,
+          "date": "2026-12-31",
+          "source": "Yahoo Finance daily bar (latest, may be intraday)",
+          "session_closes": [
+            {
+              "date": "2026-12-21",
+              "value": 100.300003,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-22",
+              "value": 100.300003,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-23",
+              "value": 100.330002,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-24",
+              "value": 100.370003,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-28",
+              "value": 100.370003,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-29",
+              "value": 100.389999,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-30",
+              "value": 100.400002,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-31",
+              "value": 100.459999,
+              "source": "Yahoo Finance completed daily bar"
+            }
+          ]
+        },
+        "GLDM": {
+          "value": 70.589996,
+          "date": "2026-12-31",
+          "source": "Yahoo Finance daily bar (latest, may be intraday)",
+          "session_closes": [
+            {
+              "date": "2026-12-21",
+              "value": 71.529999,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-22",
+              "value": 71.209999,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-23",
+              "value": 71.559998,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-24",
+              "value": 71.790001,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-28",
+              "value": 71.050003,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-29",
+              "value": 70.010002,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-30",
+              "value": 69.589996,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-31",
+              "value": 70.589996,
+              "source": "Yahoo Finance completed daily bar"
+            }
+          ]
+        },
+        "IGLD": {
+          "value": 17.33,
+          "date": "2026-12-31",
+          "source": "Yahoo Finance daily bar (latest, may be intraday)",
+          "session_closes": [
+            {
+              "date": "2026-12-21",
+              "value": 17.51,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-22",
+              "value": 17.450001,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-23",
+              "value": 17.52,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-24",
+              "value": 17.59,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-28",
+              "value": 17.440001,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-29",
+              "value": 17.18,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-30",
+              "value": 17.07,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-31",
+              "value": 17.33,
+              "source": "Yahoo Finance completed daily bar"
+            }
+          ]
+        },
+        "QQQM": {
+          "value": 272.839996,
+          "date": "2026-12-31",
+          "source": "Yahoo Finance daily bar (latest, may be intraday)",
+          "session_closes": [
+            {
+              "date": "2026-12-21",
+              "value": 279.209991,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-22",
+              "value": 275.609985,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-23",
+              "value": 278.890015,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-24",
+              "value": 280.380005,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-28",
+              "value": 279.48999,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-29",
+              "value": 277.829987,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-30",
+              "value": 275.75,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-31",
+              "value": 272.839996,
+              "source": "Yahoo Finance completed daily bar"
+            }
+          ]
+        },
+        "TSLA": {
+          "value": 389.98999,
+          "date": "2026-12-31",
+          "source": "Yahoo Finance daily bar (latest, may be intraday)",
+          "session_closes": [
+            {
+              "date": "2026-12-21",
+              "value": 391.540009,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-22",
+              "value": 392.160004,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-23",
+              "value": 394.019989,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-24",
+              "value": 393.519989,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-28",
+              "value": 385.829987,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-29",
+              "value": 384.23999,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-30",
+              "value": 387.540009,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-31",
+              "value": 389.98999,
+              "source": "Yahoo Finance completed daily bar"
+            }
+          ]
+        },
+        "AAPL": {
+          "value": 337.329987,
+          "date": "2026-12-31",
+          "source": "Yahoo Finance daily bar (latest, may be intraday)",
+          "session_closes": [
+            {
+              "date": "2026-12-21",
+              "value": 342.01001,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-22",
+              "value": 341.540009,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-23",
+              "value": 342.429993,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-24",
+              "value": 345.670013,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-28",
+              "value": 343.76001,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-29",
+              "value": 343.399994,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-30",
+              "value": 339.980011,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-31",
+              "value": 337.329987,
+              "source": "Yahoo Finance completed daily bar"
+            }
+          ]
+        },
+        "DIS": {
+          "value": 133.119995,
+          "date": "2026-12-31",
+          "source": "Yahoo Finance daily bar (latest, may be intraday)",
+          "session_closes": [
+            {
+              "date": "2026-12-21",
+              "value": 130.729996,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-22",
+              "value": 132.149994,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-23",
+              "value": 134.940002,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-24",
+              "value": 136.270004,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-28",
+              "value": 135.300003,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-29",
+              "value": 135.5,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-30",
+              "value": 134.860001,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-31",
+              "value": 133.119995,
+              "source": "Yahoo Finance completed daily bar"
+            }
+          ]
+        },
+        "COKE": {
+          "value": 231.910004,
+          "date": "2026-12-31",
+          "source": "Yahoo Finance daily bar (latest, may be intraday)",
+          "session_closes": [
+            {
+              "date": "2026-12-21",
+              "value": 218.850006,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-22",
+              "value": 223.210007,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-23",
+              "value": 223.699997,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-24",
+              "value": 226.660004,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-28",
+              "value": 232.419998,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-29",
+              "value": 232.820007,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-30",
+              "value": 231.800003,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-31",
+              "value": 231.910004,
+              "source": "Yahoo Finance completed daily bar"
+            }
+          ]
+        },
+        "VRIG": {
+          "value": 24.985001,
+          "date": "2026-12-31",
+          "source": "Yahoo Finance daily bar (latest, may be intraday)",
+          "session_closes": [
+            {
+              "date": "2026-12-21",
+              "value": 24.955,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-22",
+              "value": 24.945,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-23",
+              "value": 24.955,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-24",
+              "value": 24.965,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-28",
+              "value": 24.969999,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-29",
+              "value": 24.98,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-30",
+              "value": 24.969999,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-31",
+              "value": 24.985001,
+              "source": "Yahoo Finance completed daily bar"
+            }
+          ]
+        },
+        "FLRN": {
+          "value": 30.700001,
+          "date": "2026-12-31",
+          "source": "Yahoo Finance daily bar (latest, may be intraday)",
+          "session_closes": [
+            {
+              "date": "2026-12-21",
+              "value": 30.77,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-22",
+              "value": 30.66,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-23",
+              "value": 30.65,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-24",
+              "value": 30.67,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-28",
+              "value": 30.67,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-29",
+              "value": 30.690001,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-30",
+              "value": 30.690001,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-31",
+              "value": 30.700001,
+              "source": "Yahoo Finance completed daily bar"
+            }
+          ]
+        },
+        "SPSB": {
+          "value": 29.440001,
+          "date": "2026-12-31",
+          "source": "Yahoo Finance daily bar (latest, may be intraday)",
+          "session_closes": [
+            {
+              "date": "2026-12-21",
+              "value": 29.58,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-22",
+              "value": 29.469999,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-23",
+              "value": 29.48,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-24",
+              "value": 29.5,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-28",
+              "value": 29.51,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-29",
+              "value": 29.51,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-30",
+              "value": 29.530001,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-31",
+              "value": 29.440001,
+              "source": "Yahoo Finance completed daily bar"
+            }
+          ]
+        },
+        "MCD": {
+          "value": 288.549988,
+          "date": "2026-12-31",
+          "source": "Yahoo Finance daily bar (latest, may be intraday)",
+          "session_closes": [
+            {
+              "date": "2026-12-21",
+              "value": 281.540009,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-22",
+              "value": 283.910004,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-23",
+              "value": 284.839996,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-24",
+              "value": 287.029999,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-28",
+              "value": 287.809998,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-29",
+              "value": 290.140015,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-30",
+              "value": 288.720001,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-31",
+              "value": 288.549988,
+              "source": "Yahoo Finance completed daily bar"
+            }
+          ]
+        },
+        "NKE": {
+          "value": 32.439999,
+          "date": "2026-12-31",
+          "source": "Yahoo Finance daily bar (latest, may be intraday)",
+          "session_closes": [
+            {
+              "date": "2026-12-21",
+              "value": 32.389999,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-22",
+              "value": 32.619999,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-23",
+              "value": 33.009998,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-24",
+              "value": 33.290001,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-28",
+              "value": 33.689999,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-29",
+              "value": 33.419998,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-30",
+              "value": 32.470001,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-31",
+              "value": 32.439999,
+              "source": "Yahoo Finance completed daily bar"
+            }
+          ]
+        },
+        "LOGI": {
+          "value": 97.730003,
+          "date": "2026-12-31",
+          "source": "Yahoo Finance daily bar (latest, may be intraday)",
+          "session_closes": [
+            {
+              "date": "2026-12-21",
+              "value": 97.209999,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-22",
+              "value": 98.580002,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-23",
+              "value": 98.610001,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-24",
+              "value": 99.209999,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-28",
+              "value": 99.849998,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-29",
+              "value": 100.040001,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-30",
+              "value": 99.800003,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-31",
+              "value": 97.730003,
+              "source": "Yahoo Finance completed daily bar"
+            }
+          ]
+        },
+        "PAAA": {
+          "value": 51.349998,
+          "date": "2026-12-31",
+          "source": "Yahoo Finance daily bar (latest, may be intraday)",
+          "session_closes": [
+            {
+              "date": "2026-12-21",
+              "value": 51.25,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-22",
+              "value": 51.25,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-23",
+              "value": 51.259998,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-24",
+              "value": 51.290001,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-28",
+              "value": 51.290001,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-29",
+              "value": 51.32,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-30",
+              "value": 51.32,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-31",
+              "value": 51.349998,
+              "source": "Yahoo Finance completed daily bar"
+            }
+          ]
+        },
+        "IAUM": {
+          "value": 35.580002,
+          "date": "2026-12-31",
+          "source": "Yahoo Finance daily bar (latest, may be intraday)",
+          "session_closes": [
+            {
+              "date": "2026-12-21",
+              "value": 36.040001,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-22",
+              "value": 35.869999,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-23",
+              "value": 36.060001,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-24",
+              "value": 36.169998,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-28",
+              "value": 35.790001,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-29",
+              "value": 35.279999,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-30",
+              "value": 35.060001,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-31",
+              "value": 35.580002,
+              "source": "Yahoo Finance completed daily bar"
+            }
+          ]
+        },
+        "SPHY": {
+          "value": 21.98,
+          "date": "2026-12-31",
+          "source": "Yahoo Finance daily bar (latest, may be intraday)",
+          "session_closes": [
+            {
+              "date": "2026-12-21",
+              "value": 22.290001,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-22",
+              "value": 22.139999,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-23",
+              "value": 22.17,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-24",
+              "value": 22.209999,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-28",
+              "value": 22.190001,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-29",
+              "value": 22.190001,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-30",
+              "value": 22.139999,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-31",
+              "value": 21.98,
+              "source": "Yahoo Finance completed daily bar"
+            }
+          ]
+        },
+        "O": {
+          "value": 57.68,
+          "date": "2026-12-31",
+          "source": "Yahoo Finance daily bar (latest, may be intraday)",
+          "session_closes": [
+            {
+              "date": "2026-12-21",
+              "value": 58.23,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-22",
+              "value": 58.900002,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-23",
+              "value": 59.099998,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-24",
+              "value": 59.93,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-28",
+              "value": 60.099998,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-29",
+              "value": 59.709999,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-30",
+              "value": 58.91,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-31",
+              "value": 57.68,
+              "source": "Yahoo Finance completed daily bar"
+            }
+          ]
+        },
+        "2891": {
+          "value": 57.900002,
+          "date": "2026-12-31",
+          "source": "Yahoo Finance daily bar (latest, may be intraday)",
+          "session_closes": [
+            {
+              "date": "2026-12-21",
+              "value": 55.299999,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-22",
+              "value": 55.099998,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-23",
+              "value": 55.200001,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-24",
+              "value": 56.400002,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-28",
+              "value": 55.700001,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-29",
+              "value": 57.400002,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-30",
+              "value": 58.299999,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-31",
+              "value": 57.900002,
+              "source": "Yahoo Finance completed daily bar"
+            }
+          ]
+        },
+        "2412": {
+          "value": 174.5,
+          "date": "2026-12-31",
+          "source": "Yahoo Finance daily bar (latest, may be intraday)",
+          "session_closes": [
+            {
+              "date": "2026-12-21",
+              "value": 172.5,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-22",
+              "value": 172.5,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-23",
+              "value": 169.5,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-24",
+              "value": 170.0,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-28",
+              "value": 169.0,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-29",
+              "value": 172.0,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-30",
+              "value": 175.0,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-31",
+              "value": 174.5,
+              "source": "Yahoo Finance completed daily bar"
+            }
+          ]
+        },
+        "SCHD": {
+          "value": 34.52,
+          "date": "2026-12-31",
+          "source": "Yahoo Finance daily bar (latest, may be intraday)",
+          "session_closes": [
+            {
+              "date": "2026-12-21",
+              "value": 34.189999,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-22",
+              "value": 34.34,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-23",
+              "value": 34.509998,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-24",
+              "value": 34.82,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-28",
+              "value": 34.93,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-29",
+              "value": 34.970001,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-30",
+              "value": 34.709999,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-31",
+              "value": 34.52,
+              "source": "Yahoo Finance completed daily bar"
+            }
+          ]
+        },
+        "USMV": {
+          "value": 102.099998,
+          "date": "2026-12-31",
+          "source": "Yahoo Finance daily bar (latest, may be intraday)",
+          "session_closes": [
+            {
+              "date": "2026-12-21",
+              "value": 101.559998,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-22",
+              "value": 101.790001,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-23",
+              "value": 102.330002,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-24",
+              "value": 103.220001,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-28",
+              "value": 103.25,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-29",
+              "value": 103.360001,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-30",
+              "value": 102.75,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-31",
+              "value": 102.099998,
+              "source": "Yahoo Finance completed daily bar"
+            }
+          ]
+        },
+        "CRON": {
+          "value": 2.875,
+          "date": "2026-12-31",
+          "source": "Yahoo Finance daily bar (latest, may be intraday)",
+          "session_closes": [
+            {
+              "date": "2026-12-21",
+              "value": 2.905,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-22",
+              "value": 2.89,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-23",
+              "value": 2.915,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-24",
+              "value": 2.93,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-28",
+              "value": 2.92,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-29",
+              "value": 2.915,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-30",
+              "value": 2.89,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-31",
+              "value": 2.875,
+              "source": "Yahoo Finance completed daily bar"
+            }
+          ]
+        },
+        "TSM": {
+          "value": 339.089996,
+          "date": "2026-12-31",
+          "source": "Yahoo Finance daily bar (latest, may be intraday)",
+          "session_closes": [
+            {
+              "date": "2026-12-21",
+              "value": 358.040009,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-22",
+              "value": 347.089996,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-23",
+              "value": 349.850006,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-24",
+              "value": 348.109985,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-28",
+              "value": 348.029999,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-29",
+              "value": 342.589996,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-30",
+              "value": 341.380005,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-31",
+              "value": 339.089996,
+              "source": "Yahoo Finance completed daily bar"
+            }
+          ]
+        },
+        "BRK.B": {
+          "value": 587.01001,
+          "date": "2026-12-31",
+          "source": "Yahoo Finance daily bar (latest, may be intraday)",
+          "session_closes": [
+            {
+              "date": "2026-12-21",
+              "value": 577.73999,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-22",
+              "value": 584.169983,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-23",
+              "value": 585.419983,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-24",
+              "value": 587.840027,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-28",
+              "value": 589.190002,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-29",
+              "value": 590.880005,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-30",
+              "value": 591.359985,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-31",
+              "value": 587.01001,
+              "source": "Yahoo Finance completed daily bar"
+            }
+          ]
+        },
+        "ANT": {
+          "value": 144.699997,
+          "date": "2026-12-31",
+          "source": "Yahoo Finance daily bar (latest, may be intraday)",
+          "session_closes": [
+            {
+              "date": "2026-12-21",
+              "value": 148.5,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-22",
+              "value": 137.850006,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-23",
+              "value": 152.910004,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-24",
+              "value": 157.050003,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-28",
+              "value": 154.160004,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-29",
+              "value": 150.339996,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-30",
+              "value": 153.369995,
+              "source": "Yahoo Finance completed daily bar"
+            },
+            {
+              "date": "2026-12-31",
+              "value": 144.699997,
+              "source": "Yahoo Finance completed daily bar"
+            }
+          ]
+        }
+      },
+      "kind": "latest_available_observation",
+      "note": "Mixed quote dates; NOT verified synchronized closing P&L.",
+      "formal": false
     }
   ]
 }
