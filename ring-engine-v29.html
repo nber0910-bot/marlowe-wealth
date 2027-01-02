@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#10151f">
 <link rel="manifest" href="manifest.webmanifest">
-<title>MONO WEALTH V28.0102.005600</title>
+<title>MONO WEALTH · RING MARKET</title>
 <style>
 :root{
   font-family:-apple-system,BlinkMacSystemFont,'Noto Sans TC',sans-serif;
@@ -841,7 +841,11 @@ body.risk-mode #market-risk{padding-top:12px;}
 .tabs[data-pill-ready]::before{content:"";position:absolute;z-index:0;top:var(--pill-y,5px);height:var(--pill-h,44px);width:var(--pill-w,20%);left:0;transform:translateX(var(--pill-x,5px));background:#2d405a;border-radius:999px;transition:transform .24s cubic-bezier(.22,.78,.3,1),width .24s cubic-bezier(.22,.78,.3,1);pointer-events:none}
 .tabs button:focus-visible{outline:1px solid #91bef5;outline-offset:-2px}
 @media(prefers-reduced-motion:reduce){.tabs[data-pill-ready]::before{transition:none}}
-</style></head>
+</style>
+<script id="ring-no-page-zoom">
+(()=>{const cancel=e=>{if(e.cancelable)e.preventDefault()};for(const type of ['gesturestart','gesturechange','gestureend'])document.addEventListener(type,cancel,{passive:false});document.addEventListener('touchmove',e=>{if(e.touches.length>1)cancel(e)},{passive:false});let last=0,x=0,y=0;document.addEventListener('touchend',e=>{if(e.changedTouches.length!==1)return;const t=e.changedTouches[0],now=Date.now(),interactive=e.target.closest?.('button,a,input,select,textarea,summary,[role="button"]');if(!interactive&&now-last<280&&Math.abs(t.clientX-x)<25&&Math.abs(t.clientY-y)<25)cancel(e);last=now;x=t.clientX;y=t.clientY},{passive:false});})();
+</script>
+</head>
 
 <body>
 <main>
@@ -1239,7 +1243,7 @@ BTC/TWD 請輸入一枚 BTC 的台幣價格。
 </section>
 <section id="dividends" class="hidden"><div class="card"><header class="mono-dividend-head"><button id="dividendBack" type="button" class="mono-nav-icon mono-nav-return" aria-label="返回總覽"><span aria-hidden="true">&lt;</span></button><h2>配息 <small>DIVIDENDS</small></h2></header><div id="dividendSummary"></div><div class="hero-icon-row"><button data-div-mode="upcoming">即將到來</button><button data-div-mode="received">我的股利</button><button data-div-mode="catalog">配息標的</button></div><div id="dividendBody"></div></div></section><section id="market-risk" class="hidden"><div class="risk-title">✦ MONO <span>MARKET RISK</span></div><h2>全球市場風險</h2><p class="risk-muted">六項指標 · 每項顯示資料日期</p><div class="risk-panel"><small>GLOBAL RISK MONITOR</small><h2 id="riskStatus">⚪ 資料檢查中</h2><p id="riskSummary">未取得足夠資料前，不提供推測燈號。</p><button id="riskRefresh">↻ 更新</button></div><div id="riskGrid" class="risk-grid"></div><div class="risk-panel"><b>風險判讀</b><p>同時觀察波動、信用市場、利率與槓桿壓力。風險燈號不是買賣指示。再次點擊「總覽」即可返回資產頁。</p></div></section>
 <section id="holdings-market" class="hidden" aria-labelledby="watchHeading"><div class="card watch-card">
-<header class="watch-head"><div class="watch-nav"><button type="button" id="watchBack" class="mono-nav-icon mono-nav-return" aria-label="返回總覽"><span aria-hidden="true">&lt;</span></button><button type="button" id="watchRadarTW" class="mono-nav-icon mono-nav-market" aria-label="台股市場雷達"><span aria-hidden="true">台</span></button><button type="button" id="watchRadarUS" class="mono-nav-icon mono-nav-market" aria-label="美股市場雷達"><span aria-hidden="true">美</span></button></div><h2 id="watchHeading" tabindex="-1">持倉行情</h2><button type="button" id="watchRefresh" class="mono-nav-icon mono-nav-refresh" aria-label="重新查價"><span aria-hidden="true">↻</span></button></header>
+<header class="watch-head"><button type="button" id="watchBack" class="mono-nav-icon mono-nav-return" aria-label="返回總覽"><span aria-hidden="true">&lt;</span></button><h2 id="watchHeading" tabindex="-1">持倉行情</h2><div class="watch-nav"><button type="button" id="watchRadarTW" class="mono-nav-icon mono-nav-market" aria-label="台股市場雷達"><span aria-hidden="true">台</span></button><button type="button" id="watchRadarUS" class="mono-nav-icon mono-nav-market" aria-label="美股市場雷達"><span aria-hidden="true">美</span></button><button type="button" id="watchRefresh" class="mono-nav-icon mono-nav-refresh" aria-label="重新查價"><span aria-hidden="true">↻</span></button></div></header>
 <p id="watchStatus" class="watch-note" role="status" aria-live="polite"></p><p class="watch-note"><button type="button" id="taiexLiveOpen">加權即時連線</button> <span id="taiexLiveStatus" role="status"></span></p><div id="watchIndexGrid" class="watch-index-grid" aria-label="主要指數"></div>
 <div class="watch-columns"><span>持有標的</span><span>小走勢</span><button type="button" id="watchChangeSort" aria-label="按今日漲跌幅排序" title="按今日漲跌幅排序">最新價／漲跌<span id="watchChangeSortIcon" aria-hidden="true">↕</span></button><span>健康</span></div><div id="watchRows"></div>
 <p class="watch-note">點「漲跌」切換今日漲跌幅排序，沒有當日漲跌幅的標的排最後。股票、ETF 與指數行情可能延遲；顯示來源的報價時間，漲跌幅相對前一交易日收盤。加密貨幣顯示近 24 小時。基金、收藏及存款並非逐筆行情。</p>
@@ -3346,9 +3350,65 @@ function calendar(year,month,day){
 function dividendUpcoming(){try{const prev=divMode;divMode='upcoming';renderDividends();const out={summary:byId('dividendSummary').textContent,items:[...byId('dividendBody').children].map(el=>({title:el.querySelector('b')?.textContent||'',text:[...el.querySelectorAll('p,small')].map(p=>p.textContent),link:el.querySelector('a')?.href||null}))};divMode=prev;return clone(out)}catch(e){return null}}
 function getHistory(id){const h=[];for(const r of dailyMarketArchive.observations||[]){const p=r.prices?.[id];if(validQuote(p)&&dateValid(p.date))h.push({date:p.date,value:Number(p.value),source:p.source});}return clone([...new Map(h.map(x=>[x.date,x])).values()].sort((a,b)=>a.date.localeCompare(b.date)));}
 function exportState(){return clone({...state,archivedSavings:savingsRead(),exported_at:new Date().toISOString()});}
-window.ringEngine={read,calendar,getHistory,dividendUpcoming,exportState,refresh:async()=>{await Promise.allSettled([loadFeed(true,true),loadDailyMarketArchive(),loadHistoricalArchive(),loadCalendarBackup()]);return read();},restore:x=>{localStorage.setItem('marlowe_wealth_v2',JSON.stringify(x));localStorage.setItem('mono_wealth_savings_v1',JSON.stringify({entries:x.archivedSavings||[]}));location.reload();},showLegacy:kind=>{document.body.dataset.ringTool=kind;document.querySelectorAll('.tabs').forEach(el=>el.style.display='none');if(kind==='watch')byId('watchOpen')?.click();else if(kind==='news')document.querySelector('#newsOpen')?.click();else if(kind==='dividend')byId('dividendOpen')?.click();else return;},legacyDetail:()=>byId('calendarDetail')?.textContent};
-document.addEventListener('click',e=>{if(document.body.dataset.ringTool&&e.target.closest('#watchBack,#portfolioNewsBack,#dividendBack')){e.preventDefault();e.stopImmediatePropagation();delete document.body.dataset.ringTool;parent.postMessage({type:'ring-legacy-close'},location.origin)}},true);
+window.ringEngine={read,calendar,getHistory,dividendUpcoming,exportState,refresh:async()=>{await Promise.allSettled([loadFeed(true,true),loadDailyMarketArchive(),loadHistoricalArchive(),loadCalendarBackup()]);return read();},restore:x=>{localStorage.setItem('marlowe_wealth_v2',JSON.stringify(x));localStorage.setItem('mono_wealth_savings_v1',JSON.stringify({entries:x.archivedSavings||[]}));location.reload();},showLegacy:(kind,theme='dark',color='tw',anim=true)=>{document.documentElement.dataset.ringTheme=theme==='light'?'light':'dark';document.documentElement.dataset.ringColor=color==='intl'?'intl':'tw';document.documentElement.dataset.ringAnim=anim?'on':'off';document.body.dataset.ringTool=kind;document.querySelectorAll('.tabs').forEach(el=>el.style.display='none');if(kind==='watch')byId('watchOpen')?.click();else if(kind==='news')document.querySelector('#newsOpen')?.click();else if(kind==='dividend')byId('dividendOpen')?.click();else return;},legacyDetail:()=>byId('calendarDetail')?.textContent};
+document.addEventListener('click',e=>{if(document.body.dataset.ringTool&&e.target.closest('#watchBack,#portfolioNewsBack,#dividendBack')){e.preventDefault();parent.postMessage({type:'ring-legacy-close'},location.origin);setTimeout(()=>{delete document.body.dataset.ringTool},0)}},true);
 window.addEventListener('wealth:feed-loaded',()=>parent.postMessage({type:'ring-feed'},location.origin));parent.postMessage({type:'ring-ready'},location.origin);
 })();
-</script></body>
+</script><style id="ring-market-theme">:root[data-ring-theme]{--ring-bg:#10161E;--ring-top:#1A2A3B;--ring-text:#eff5fd;--ring-muted:#9aacc0;--ring-line:#283646;--ring-soft:#1b2836;--ring-active:#30475d;--ring-blue:#aed5ff;--ring-up:#f39192;--ring-down:#6dc9ab;background:var(--ring-bg);color:var(--ring-text);font-variant-numeric:tabular-nums;-webkit-text-size-adjust:100%;touch-action:manipulation}
+:root[data-ring-theme=light]{--ring-bg:#fff;--ring-top:#e9f4ff;--ring-text:#172739;--ring-muted:#64778d;--ring-line:#e4ebf3;--ring-soft:#f0f4f8;--ring-active:#e2effe;--ring-blue:#397bc5;--ring-up:#cf515a;--ring-down:#208c72}
+:root[data-ring-theme][data-ring-color=intl]{--ring-up:#6dc9ab;--ring-down:#f39192}
+:root[data-ring-theme=light][data-ring-color=intl]{--ring-up:#208c72;--ring-down:#cf515a}
+body[data-ring-tool]{margin:0;color:var(--ring-text);background:var(--ring-bg);overflow-x:hidden;touch-action:manipulation;line-height:1.35}
+body[data-ring-tool] main{max-width:440px;min-height:100dvh;padding:max(14px,env(safe-area-inset-top)) 18px calc(22px + env(safe-area-inset-bottom));background:linear-gradient(155deg,var(--ring-top),var(--ring-bg) 225px);margin:0 auto}
+body[data-ring-tool] main>header:first-child,body[data-ring-tool] .tabs{display:none!important}
+body[data-ring-tool] .watch-card{margin:0;padding:0;border:none;border-radius:0;background:transparent;box-shadow:none;container-type:normal}
+body[data-ring-tool] #holdings-market .watch-head,body[data-ring-tool] #portfolio-news .watch-head{position:relative;display:grid;grid-template-columns:minmax(96px,1fr) auto minmax(96px,1fr);gap:4px;align-items:center;min-height:44px;margin:0 0 12px}
+body[data-ring-tool] #holdings-market .watch-head h2,body[data-ring-tool] #portfolio-news .watch-head h2{font-size:17px;font-weight:700;margin:0;grid-column:2;grid-row:1;white-space:nowrap;text-align:center;color:var(--ring-text);letter-spacing:0}
+body[data-ring-tool] #holdings-market .watch-nav{grid-column:3;grid-row:1;display:flex;justify-content:flex-end;align-items:center;gap:3px}
+body[data-ring-tool] #holdings-market .watch-nav .mono-nav-icon,body[data-ring-tool] #holdings-market .watch-head .mono-nav-icon,body[data-ring-tool] #portfolio-news .watch-head .mono-nav-icon,body[data-ring-tool] #marketRadar .mono-nav-icon{display:grid;place-items:center;border:0;background:var(--ring-soft);border-radius:50%;width:34px;min-width:34px;height:36px;min-height:36px;margin:0;padding:0;color:var(--ring-blue)}
+body[data-ring-tool] #watchBack,body[data-ring-tool] #portfolioNewsBack{justify-self:start;grid-column:1;grid-row:1}
+body[data-ring-tool] #holdings-market .watch-head .mono-nav-refresh{grid-column:auto;grid-row:auto}
+body[data-ring-tool] .watch-head .mono-nav-icon>span,body[data-ring-tool] #marketRadar .mono-nav-icon>span{display:grid;place-items:center;background:none;border:0;color:var(--ring-blue);font-size:13px;width:100%;height:100%;border-radius:50%}
+body[data-ring-tool] .watch-head .mono-nav-refresh>span{font-size:19px}
+body[data-ring-tool] small,body[data-ring-tool] .hint,body[data-ring-tool] .muted,body[data-ring-tool] .watch-note,body[data-ring-tool] .watch-columns,body[data-ring-tool] .watch-row small,body[data-ring-tool] .watch-index time,body[data-ring-tool] .portfolio-news-note,body[data-ring-tool] .portfolio-news-meta{color:var(--ring-muted)}
+body[data-ring-tool] .watch-note,body[data-ring-tool] .portfolio-news-note{font-size:12px;line-height:1.45;margin:7px 0}
+body[data-ring-tool] #taiexLiveOpen,body[data-ring-tool] #newsMore{background:var(--ring-soft);color:var(--ring-blue);border:0;border-radius:99px;padding:9px 12px;font-size:12px}
+body[data-ring-tool] .watch-index-grid{gap:7px;margin:12px 0;grid-template-columns:repeat(2,minmax(0,1fr))}
+body[data-ring-tool] .watch-index{background:var(--ring-soft);border:0;border-radius:13px;padding:11px 10px;color:var(--ring-text);min-height:61px;gap:7px;box-shadow:none}
+body[data-ring-tool] .watch-index:nth-child(-n+2){grid-column:span 2;border:0}
+body[data-ring-tool] .watch-index b{font-size:13px;line-height:1.3}body[data-ring-tool] .watch-index strong{font-size:15px;font-weight:700}body[data-ring-tool] .watch-index small{font-size:11px;line-height:1.3}
+body[data-ring-tool] .watch-columns,body[data-ring-tool] .watch-row{grid-template-columns:minmax(0,1.22fr) minmax(34px,.43fr) minmax(0,1fr) 42px;gap:5px;border-color:var(--ring-line);padding:9px 0}
+body[data-ring-tool] .watch-columns{font-size:10px}
+body[data-ring-tool] .watch-title b,body[data-ring-tool] .watch-quote b{font-size:14px;color:var(--ring-text)}
+body[data-ring-tool] .watch-row .watch-meta,body[data-ring-tool] .watch-row small{font-size:10px}
+body[data-ring-tool] #watchChangeSort{color:var(--ring-muted)}
+body[data-ring-tool] #watchChangeSortIcon{color:var(--ring-blue)}
+body[data-ring-tool] .watch-up,body[data-ring-tool] .watch-row small.watch-up,body[data-ring-tool] #marketRadar .radar-up{color:var(--ring-up)!important}
+body[data-ring-tool] .watch-down,body[data-ring-tool] .watch-row small.watch-down,body[data-ring-tool] #marketRadar .radar-down{color:var(--ring-down)!important}
+body[data-ring-tool] .portfolio-news-tools{margin:8px 0}
+body[data-ring-tool] select,body[data-ring-tool] input,body[data-ring-tool] textarea{font-size:16px!important;background:var(--ring-soft);color:var(--ring-text);border:1px solid var(--ring-line);border-radius:13px}
+body[data-ring-tool] .portfolio-news-card,body[data-ring-tool] .portfolio-event-row,body[data-ring-tool] .portfolio-events{border-color:var(--ring-line)}
+body[data-ring-tool] .portfolio-news-card{padding:11px 20px 11px 0}
+body[data-ring-tool] .portfolio-news-card a,body[data-ring-tool] .portfolio-event-title{color:var(--ring-text);font-size:15px;line-height:1.4}
+body[data-ring-tool] .portfolio-event-when,body[data-ring-tool] .news-tag{color:var(--ring-blue)}
+body[data-ring-tool] #marketRadar,body[data-ring-tool] #indexCandlesDialog,body[data-ring-tool] #watchHealthDialog,body[data-ring-tool] dialog{background:var(--ring-bg);color:var(--ring-text);border:1px solid var(--ring-line);border-radius:18px;max-width:min(440px,calc(100% - 22px));overflow-x:hidden}
+body[data-ring-tool] #marketRadar .radar-stat,body[data-ring-tool] #marketRadar .radar-heat li{background:var(--ring-soft);border:0;border-radius:12px;color:var(--ring-text)}
+body[data-ring-tool] #marketRadar .radar-list li{border-color:var(--ring-line)}
+body[data-ring-tool] .candle-head button,body[data-ring-tool] #candleRange button,body[data-ring-tool] .candle-picker button,body[data-ring-tool] #marketRadar .radar-range button{background:var(--ring-soft);border:0;color:var(--ring-blue);border-radius:99px}
+body[data-ring-tool] #candleRange button[aria-pressed=true],body[data-ring-tool] #marketRadar .radar-range button[aria-pressed=true]{background:var(--ring-active);color:var(--ring-blue)}
+body[data-ring-tool] .candle-detail,body[data-ring-tool] .candle-status,body[data-ring-tool] .candle-credit,body[data-ring-tool] #marketRadar .radar-note,body[data-ring-tool] #marketRadar .radar-stat small{color:var(--ring-muted)}
+html[data-ring-anim=off] body[data-ring-tool] *{animation:none!important;transition:none!important}
+@media(max-width:350px){body[data-ring-tool] main{padding-inline:12px}body[data-ring-tool] #holdings-market .watch-head,body[data-ring-tool] #portfolio-news .watch-head{grid-template-columns:minmax(92px,1fr) auto minmax(92px,1fr)}body[data-ring-tool] #holdings-market .watch-nav .mono-nav-icon{width:29px;min-width:29px}body[data-ring-tool] #holdings-market .watch-head h2{font-size:15px}body[data-ring-tool] .watch-index strong{font-size:13px}}
+/* Override the older V28 compact-toolbar specificity and eliminate edge clipping. */
+body[data-ring-tool] #holdings-market .watch-head,body[data-ring-tool] #portfolio-news .watch-head{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);column-gap:3px;width:100%;max-width:100%}
+body[data-ring-tool] #holdings-market .watch-head .watch-nav{min-width:0;justify-content:flex-end;gap:3px}
+body[data-ring-tool] #holdings-market .watch-head .mono-nav-icon,
+body[data-ring-tool] #portfolio-news .watch-head .mono-nav-icon{box-sizing:border-box;width:32px!important;min-width:32px!important;height:34px;min-height:34px;border:0!important;background:var(--ring-soft)!important;border-radius:50%;padding:0!important}
+body[data-ring-tool] #holdings-market .watch-head .mono-nav-icon>span,
+body[data-ring-tool] #portfolio-news .watch-head .mono-nav-icon>span,
+body[data-ring-tool] #marketRadar .radar-head .mono-nav-icon>span{box-sizing:border-box;width:100%!important;max-width:100%;height:100%!important;background:transparent!important;border:0!important;border-radius:50%;color:var(--ring-blue)!important}
+body[data-ring-tool] #holdings-market .watch-head .mono-nav-icon:hover>span,body[data-ring-tool] #portfolio-news .watch-head .mono-nav-icon:hover>span{background:var(--ring-active)!important}
+body[data-ring-tool] #watchRefresh{justify-self:auto}
+body[data-ring-tool] .watch-row .watch-lamp{width:100%;min-width:0;max-width:100%;min-height:44px}
+</style></body>
 </html>
